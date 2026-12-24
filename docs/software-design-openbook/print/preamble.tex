@@ -65,9 +65,12 @@
   title={#1},fonttitle=\bfseries,coltitle=black,
   colbacktitle=white,titlerule=0.4pt
 }
-\newenvironment{uml}{\small\begin{tcolorbox}[
-  colback=codebg,colframe=black!35,boxrule=0.4pt,arc=1pt,
-  left=4pt,right=4pt,top=3pt,bottom=3pt]\ttfamily}
+\newenvironment{uml}{%
+  \begin{tcolorbox}[
+    colback=codebg,colframe=black!35,boxrule=0.4pt,arc=1pt,
+    left=4pt,right=4pt,top=2pt,bottom=2pt]
+  \small\ttfamily\obeyspaces\obeylines
+  \setlength{\baselineskip}{10pt}}
 {\end{tcolorbox}}
 \newenvironment{compact}{\small}{}
 
