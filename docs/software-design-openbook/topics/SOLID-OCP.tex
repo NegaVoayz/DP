@@ -19,30 +19,33 @@
 \subsection*{最小反例与正例}
 \begin{center}
 \begin{tikzpicture}[font=\scriptsize,node distance=0.4cm]
+  \node[font=\bfseries] (badlabel) at (-1.7,0.45) {反例};
   \node[umlbox] (bad) at (0,0) {Canvas};
-  \node[umlclass] (badshape) at (2.6,0) {
+  \node[umlclass] (badshape) at (2.8,0) {
     Shape\nodepart{two}+type};
-  \node[umlbox] (bc) at (5.3,1.15) {Circle};
-  \node[umlbox] (bs) at (5.3,-1.15) {Square};
-  \node[umlbox] (bt) at (8.0,0) {Triangle};
+  \node[umlbox] (bc) at (5.8,1.0) {Circle};
+  \node[umlbox] (bs) at (5.8,0) {Square};
+  \node[umlbox] (bt) at (5.8,-1.0) {Triangle};
   \draw[umldep] (bad) --
     node[above,fill=white,inner sep=1pt]{switch(type)} (badshape);
-  \draw[umldep] (bad.north) -- ++(0,1.15) -- (bc.north);
-  \draw[umldep] (bad.south) -- ++(0,-1.15) -- (bs.south);
-  \draw[umldep] (bad.east) -- ++(0.5,0) |- (bt.north);
+  \draw[umlherit] (bc.west) -- (badshape.35);
+  \draw[umlherit] (bs.west) -- (badshape.0);
+  \draw[umlherit] (bt.west) -- (badshape.-35);
 
-  \node[umlbox] (canvas) at (0,-2.2) {Canvas};
-  \node[umlbox] (shape) at (2.2,-2.2) {Shape};
-  \node[umlbox] (circle) at (4.4,-1.55) {Circle};
-  \node[umlbox] (square) at (4.4,-2.2) {Square};
-  \node[umlbox] (triangle) at (4.4,-2.85) {Triangle};
-  \node[umlbox] (client) at (6.8,-2.2) {Client};
-  \node[umlbox] (server) at (9.2,-2.2) {ServerInterface};
+  \node[font=\bfseries] (goodlabel) at (-1.7,-2.55) {正例};
+  \node[umlbox] (canvas) at (0,-3.0) {Canvas};
+  \node[umlclass] (shape) at (2.8,-3.0) {
+    Shape\nodepart{two}+draw()};
+  \node[umlbox] (circle) at (5.8,-2.15) {Circle};
+  \node[umlbox] (square) at (5.8,-3.0) {Square};
+  \node[umlbox] (triangle) at (5.8,-3.85) {Triangle};
+  \node[umlbox] (client) at (8.6,-3.0) {Client};
+  \node[umlbox] (server) at (11.3,-3.0) {ServerInterface};
   \draw[umldep] (canvas) --
     node[above,fill=white,inner sep=1pt]{draw()} (shape);
-  \draw[umlherit] (circle) -- (shape);
-  \draw[umlherit] (square) -- (shape);
-  \draw[umlherit] (triangle) -- (shape);
+  \draw[umlherit] (circle.west) -- (shape.35);
+  \draw[umlherit] (square.west) -- (shape.0);
+  \draw[umlherit] (triangle.west) -- (shape.-35);
   \draw[umldep] (client) --
     node[above,fill=white,inner sep=1pt]{使用} (server);
 \end{tikzpicture}
