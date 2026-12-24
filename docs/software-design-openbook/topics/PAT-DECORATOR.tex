@@ -25,24 +25,27 @@ Decorator 在运行时给\Term{单个对象动态叠加职责}。Component 定�
 \end{itemize}
 
 \begin{center}
-\begin{tikzpicture}[node distance=0.8cm]
-  \node[umlclass] (component) at (0,1.3) {Component\nodepart{two}
-    +operation()};
-  \node[umlbox] (client) at (-3.5,1.3) {Client};
-  \node[umlclass] (concrete) at (-3.2,-1.1) {ConcreteComponent
-    \nodepart{two}+operation()};
-  \node[umlclass3] (decorator) at (3,1.3) {Decorator\nodepart{two}
-    -component : Component\nodepart{three}+operation()};
-  \node[umlclass] (cd) at (3,-1.1) {ConcreteDecorator\nodepart{two}
-    +operation()};
-  \draw[umldep] (client) -- node[above,font=\scriptsize]{使用} (component);
-  \draw[umlherit] (concrete) -- (component);
-  \draw[umlrealize] (decorator) -- (component);
-  \draw[umlherit] (cd) -- (decorator);
-  \draw[umlassoc] (component.east) to[out=-20,in=200]
-    node[below,pos=0.15,font=\scriptsize]{component}
-    node[above,pos=0.15,font=\scriptsize]{1}
-    node[above,pos=0.85,font=\scriptsize]{1} (decorator.west);
+\begin{tikzpicture}[node distance=1.2cm]
+  \node[umlclass] (component) at (0,0.9)
+    {Component\nodepart{two}+operation()};
+  \node[umlbox] (client) at (-4,0.9) {Client};
+  \node[umlclass] (concrete) at (-2.8,-0.9)
+    {ConcreteComponent\nodepart{two}+operation()};
+  \node[umlclass3] (decorator) at (4.2,0.9)
+    {Decorator\nodepart{two}-component : Component
+      \nodepart{three}+operation()};
+  \node[umlclass] (cd) at (4.2,-0.9)
+    {ConcreteDecorator\nodepart{two}+operation()};
+  \draw[umldep] (client) -- node[above,fill=white,inner sep=1.5pt,
+    font=\scriptsize]{使用} (component);
+  \draw[umlherit] (concrete.north east) -- (component.south west);
+  \draw[umlrealize] (decorator.north west)
+    to[out=110,in=70] node[above,fill=white,inner sep=1.5pt,
+      font=\scriptsize]{实现} (component.north east);
+  \draw[umlherit] (cd.north) -- (decorator.south);
+  \draw[umlassoc] (decorator.west) -- node[below,pos=0.5,fill=white,
+    inner sep=2pt,font=\scriptsize,align=center]{component\\1 : 0..1}
+    (component.east);
 \end{tikzpicture}
 \end{center}
 
