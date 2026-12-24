@@ -1,0 +1,51 @@
+\Topic{PAT-SELECTION}{设计模式选型总则}{pat-selection}{P0}
+{2026《考试内容》pp.1--2；2025《复习.md》§2}
+
+\begin{compact}
+\begin{answerbox}{30 秒答案}
+先找题目中的\Term{变化轴}，再选模式：稳定对象结构上增加操作选 Visitor；一对多状态通知选 Observer；算法可替换选
+  Strategy；遍历方式需隐藏选 Iterator；旧接口不可改选 Adapter；部分与整体同义选 Composite；请求需存储、排队或撤销选
+  Command；给单个对象动态叠加职责选 Decorator。答案必须写出\Term{角色、持有/委托关系、客户端依赖的抽象}，不能只报模式名。
+\end{answerbox}
+
+\subsection*{题干识别词}
+\begin{itemize}
+  \item \Term{新增操作、元素类型稳定、双分派}：Visitor。
+  \item \Term{状态变化、多个视图、发布订阅、动态订阅}：Observer。
+  \item \Term{随时切换、计费规则、解码算法、消除 switch}：Strategy。
+  \item \Term{隐藏数组/链表、多种遍历、按需生成}：Iterator。
+  \item \Term{第三方库、遗留类、接口不匹配、不能改旧类}：Adapter。
+  \item \Term{树形结构、容器与叶子统一操作、递归}：Composite。
+  \item \Term{撤销重做、宏命令、队列、延迟执行}：Command。
+  \item \Term{动态叠加、包装流、运行时组装功能}：Decorator。
+\end{itemize}
+
+\subsection*{通用角色与结构}
+模式图至少画出：客户端依赖的\Term{抽象/接口}、实现该抽象的\Term{具体类}，以及\Term{持有并委托}的关系。选型不是目的；
+  要说明哪种变化被隔离、新增时修改哪一处。
+
+\begin{uml}
+Client --> Abstraction : 只依赖抽象
+Abstraction <|.. ConcreteA
+Abstraction <|.. ConcreteB
+Context o--> Abstraction : 持有、委托
+\end{uml}
+
+\subsection*{答题步骤}
+\begin{enumerate}
+  \item 用一句话写出需求中的\Term{变化点}与\Term{稳定点}。
+  \item 按识别词选模式，并写出该模式的\Term{意图}。
+  \item 将题目名词映射为标准角色，避免自造角色后漏画接口。
+  \item 用 UML 标出继承/实现、持有/委托及关键操作。
+  \item 补一句：新增什么时只需改哪里；再指出一项代价。
+\end{enumerate}
+
+\begin{warnbox}{易错点}
+\begin{itemize}
+  \item 只写“使用某模式”，没有角色和 UML，通常无法完整得分。
+  \item 把 Context 画成依赖具体策略，重新引入类型分支。
+  \item 把“类多、层多”当优点；模式必须由真实变化点支撑。
+\end{itemize}
+\end{warnbox}
+
+\end{compact}

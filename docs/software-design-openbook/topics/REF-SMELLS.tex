@@ -1,0 +1,68 @@
+\begingroup
+\footnotesize
+\setlength{\parskip}{0pt}
+\titlespacing*{\subsection}{0pt}{4pt}{1pt}
+\lstset{aboveskip=2pt,belowskip=2pt}
+\setlist{itemsep=0pt,topsep=1pt,parsep=0pt}
+\renewcommand{\arraystretch}{1.02}
+\Topic{REF-SMELLS}{代码坏味道诊断}{ref-smells}{P0}
+{2026 refactoring.pdf p.9--33；开卷复习手册 p.18；2025 复习.md 仅补答题骨架}
+
+\begin{answerbox}{30 秒答案}
+坏味道是“代码可能难以变化”的症状，不是机械规则。先引用代码证据，再说明它导致重复变化、耦合或职责混乱，最后给出一个能恢复行为、缩小变化范围的重构手法。
+  今年不需要写完整改后代码。
+\end{answerbox}
+
+\subsection*{题干识别词}
+\begin{itemize}
+  \item “这段代码有什么设计问题”“新增类型/规则要改哪些地方”。
+  \item 复制粘贴、长方法、深层 if/for、公有字段、长参数列表。
+  \item 一个类知道另一个类太多细节；同一规则散落多处。
+\end{itemize}
+
+\textbf{答题步骤：引用代码证据，写诊断、后果与手法，再给验证边界。}
+{\small
+\begin{longtable}{p{0.27\textwidth}p{0.34\textwidth}p{0.30\textwidth}}
+\toprule
+可见证据 & 坏味道与后果 & 首选动作 \\
+\midrule
+\endhead
+两段过程仅参数不同 & 重复代码：规则修改扩散 & 提取函数，保留变化参数 \\
+方法含多段意图、深循环 & 过长/过深：难读难测 & 按意图提取，提前处理异常 \\
+接口混有细节与高层操作 & 抽象层次不一致 & 隐藏底层步骤，统一接口 \\
+公有字段、全局变量 & 封装破坏、测试互相污染 & 私有化并受控更新、显式注入 \\
+金额、日期只用 int/String & 基本类型过载、校验分散 & 提取 Money/Date 值对象 \\
+同一规则散落多个类 & 霰弹式修改 & 移动方法与字段，集中规则 \\
+一组修改原因反复落在某类 & 发散式变化 & 按变化原因拆分职责 \\
+频繁读取他人数据来算结果 & 特性依恋：行为放错位置 & 把方法移到信息专家 \\
+两个类互访私有细节 & 过分亲密：表示变化扩散 & 缩小可见性，提供意图接口 \\
+继承体系与 switch 同步增加 & 平行修改：违反 OCP & 组合、多态或 Strategy \\
+子类拒绝大量父操作 & 继承契约可疑 & 检查 LSP，考虑委托替代继承 \\
+连续 set 后调用，再读回数据 & 准备/收尾分散，易忘字段 & 构造器建立有效对象，封装执行 \\
+\bottomrule
+\end{longtable}
+}
+
+\subsection*{最小诊断示例}
+\begin{lstlisting}[language=Java]
+// 坏味道：同一计价规则在两个输出入口重复
+String text(int days, boolean vip) {
+    int fee = vip ? days * 80 : days * 100;
+    return "Fee=" + fee;
+}
+String html(int days, boolean vip) {
+    int fee = vip ? days * 80 : days * 100;
+    return "<b>" + fee + "</b>";
+}
+\end{lstlisting}
+证据：金额计算重复。后果：新增身份价格时两处容易漏改。动作：提取唯一计价规则，两个出口只负责格式化；用原断言保持两种输出。
+
+\textbf{评分点：}症状、坏味道名称、后果、手法四者一致；引用具体行、字段或分支，不堆模式名；说明变化会集中到哪里，以及怎样验证行为不变。
+
+\textbf{易错点：}“长方法都拆”：先看职责；深模块未必需要很多小方法；“重复都提取”：偶然相似、未来可能分化的规则不要硬合并；只写
+  Strategy/Factory，不说明谁持有什么、什么保持不变。
+
+\textbf{相关考点：}\IndexLink{ref-definition}{REF-DEFINITION}；
+  \IndexLink{ref-moves}{REF-MOVES}；\IndexLink{ref-to-pattern}{REF-TO-PATTERN}；
+  \IndexLink{solid-srp}{SOLID-SRP}。
+\endgroup

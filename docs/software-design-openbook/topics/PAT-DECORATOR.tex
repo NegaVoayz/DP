@@ -1,0 +1,66 @@
+\Topic{PAT-DECORATOR}{装饰器模式 Decorator}{pat-decorator}{P0}
+{2026《Decorator》pp.10--32；2025《复习.md》§1.8}
+
+\begin{compact}
+\begin{answerbox}{30 秒答案}
+Decorator 在运行时给\Term{单个对象动态叠加职责}。Component 定义统一接口；ConcreteComponent 完成核心功能；
+  Decorator 实现同一接口并持有 Component；ConcreteDecorator 在转发前后增加边框、滚动、日志、压缩等行为。
+  包装可嵌套且对客户端透明；它叠加职责，而 Strategy 替换算法。
+\end{answerbox}
+
+\subsection*{题干识别词}
+\begin{itemize}
+  \item Java I/O 流叠加压缩、缓冲、加密；UI 组件叠加边框与滚动。
+  \item 功能可运行时添加、移除或换顺序，不能修改原组件。
+  \item 用继承会为每种组件与功能组合产生大量子类。
+\end{itemize}
+
+\subsection*{角色与结构}
+\begin{itemize}
+  \item \Term{Component}：声明被包装者与装饰者共同的接口。
+  \item \Term{ConcreteComponent}：实现核心功能。
+  \item \Term{Decorator}：实现 Component，持有另一个 Component 并转发。
+  \item \Term{ConcreteDecorator}：在委托前后增加具体职责。
+  \item \Term{Client}：只依赖 Component，通过嵌套装配组合功能。
+\end{itemize}
+
+\begin{uml}
+Component : +operation()
+Decorator : -component : Component
+Decorator : +operation()
+Component <|.. ConcreteComponent
+Component <|.. Decorator
+Decorator <|-- ConcreteDecorator
+Decorator o--> Component : 转发
+ConcreteDecorator --> ConcreteComponent : 可嵌套包装
+\end{uml}
+
+\subsection*{答题步骤}
+\begin{enumerate}
+  \item 找出核心组件与需要动态叠加的一项项职责。
+  \item 保证装饰者与被装饰者实现同一 Component 接口。
+  \item 让 Decorator 持有 Component，并在具体装饰器中先/后委托。
+  \item 用嵌套构造表达叠加顺序，说明客户端仍只看见 Component。
+  \item 补一句收益与代价：避免子类爆炸，但增加小对象和包装层。
+\end{enumerate}
+
+\subsection*{最小 Java 骨架}
+\begin{lstlisting}
+abstract class Decorator implements Component {
+    protected final Component component;
+    Decorator(Component component) { this.component = component; }
+    public void operation() { component.operation(); }
+}
+\end{lstlisting}
+
+\begin{warnbox}{代价与易错点}
+\begin{itemize}
+  \item Decorator 与 Adapter 都包装对象，但 Adapter 转换接口，Decorator 保持接口。
+  \item 装饰层数越多，对象和调试层次越多，可能增加分配与 GC 成本。
+  \item 具体装饰器必须实现 Component 的全部方法，否则透明性被破坏。
+  \item 只有一个装饰器且无共性时可省略抽象 Decorator，但会重复转发样板。
+  \item 不要用 Decorator 给整个类永久加功能；它的粒度是对象实例。
+\end{itemize}
+\end{warnbox}
+
+\end{compact}

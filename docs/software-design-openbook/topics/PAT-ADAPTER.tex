@@ -1,0 +1,64 @@
+\Topic{PAT-ADAPTER}{适配器模式 Adapter}{pat-adapter}{P0}
+{2026《Adapter》pp.17--23、31--32；2025《复习.md》§1.5}
+
+\begin{compact}
+\begin{answerbox}{30 秒答案}
+Adapter 把一个已有类的接口转换成客户端期望的接口，同时\Term{不修改 Adaptee}。Client 依赖 Target；Adapter
+  实现 Target，并在内部调用 Adaptee 的具体接口。对象适配用组合，类适配用继承；考试优先对象适配。它解决“接口不匹配”，不同于
+  Facade 的“简化接口”。
+\end{answerbox}
+
+\subsection*{题干识别词}
+\begin{itemize}
+  \item 第三方库、遗留系统或外部服务的接口不能修改。
+  \item 客户端需要统一接口，但旧类方法名、参数或返回结构不同。
+  \item 直连旧接口造成类型分支、契约渗透或难以替换。
+\end{itemize}
+
+\subsection*{角色与结构}
+\begin{itemize}
+  \item \Term{Client}：依赖 Target，按期望接口工作。
+  \item \Term{Target}：客户端期望的接口或类。
+  \item \Term{Adaptee}：已有但接口不匹配的被适配者。
+  \item \Term{Adapter}：实现 Target，持有并调用 Adaptee。
+\end{itemize}
+
+\begin{uml}
+Target : +request()
+Adaptee : +specificRequest()
+Adapter : -adaptee : Adaptee
+Adapter : +request()
+Target <|.. Adapter
+Adapter o--> Adaptee : specificRequest()
+Client --> Target : 使用
+\end{uml}
+
+\subsection*{答题步骤}
+\begin{enumerate}
+  \item 指出“不能改的旧接口”是 Adaptee，“客户端需要的接口”是 Target。
+  \item 新增 Adapter 实现 Target，并用字段持有 Adaptee。
+  \item 在 Adapter 的 \texttt{request()} 中完成名称、参数或数据转换并委托。
+  \item 画出 Client 只依赖 Target，Adapter 同时连接 Target 与 Adaptee。
+  \item 说明改造后旧实现可替换、旧细节不渗透到客户端。
+\end{enumerate}
+
+\subsection*{最小 Java 骨架}
+\begin{lstlisting}
+interface Target { void request(); }
+class Adapter implements Target {
+    private final Adaptee adaptee;
+    Adapter(Adaptee adaptee) { this.adaptee = adaptee; }
+    public void request() { adaptee.specificRequest(); }
+}
+\end{lstlisting}
+
+\begin{warnbox}{代价与易错点}
+\begin{itemize}
+  \item 类适配依赖继承，受单继承限制；对象适配可包装多个被适配者。
+  \item 双向适配要同时提供两个方向的接口，不能只画普通单向 Adapter。
+  \item Adapter 转换已有接口；Decorator 保持同接口并叠加新职责。
+  \item 适配器不是越多越好：无真实不匹配时属于多余层次。
+\end{itemize}
+\end{warnbox}
+
+\end{compact}

@@ -1,0 +1,70 @@
+\begingroup
+\footnotesize
+\setlength{\parskip}{0pt}
+\titlespacing*{\subsection}{0pt}{4pt}{1pt}
+\lstset{aboveskip=2pt,belowskip=2pt}
+\setlist{itemsep=0pt,topsep=1pt,parsep=0pt}
+\renewcommand{\arraystretch}{1.02}
+\Topic{REF-MOVES}{重构手法与安全步骤}{ref-moves}{P0}
+{2026 refactoring.pdf p.6--8、34--38；开卷复习手册 p.17--18}
+
+\begin{answerbox}{30 秒答案}
+选择重构手法时先问“哪段知识放错了位置”。提取函数消除重复，移动方法让行为靠近数据，重命名与封装改善接口，多态或 Strategy 隔离类型分支。
+  每一步都保持外部行为不变，并由现有测试保护。
+\end{answerbox}
+
+\subsection*{题干识别词}
+\begin{itemize}
+  \item “规划可独立验证的重构步骤”“说明每一步解决什么”。
+  \item “把计费移到 Rental”“以多态取代条件”“消除重复代码”。
+  \item “怎样安全地改”“失败后如何恢复”。
+\end{itemize}
+
+\subsection*{手法速查}
+{\small
+\begin{longtable}{p{0.24\textwidth}p{0.39\textwidth}p{0.28\textwidth}}
+\toprule
+手法 & 使用信号与动作 & 必须保持 \\
+\midrule
+\endhead
+Extract Function & 方法含多个意图；按意图命名提取 & 顺序、短路、副作用不变 \\
+Move Method & 频繁访问他类数据；移到信息专家 & 调用结果与异常不变 \\
+Inline Class/Method & 空壳、无职责间接层；合并回调用处 & 对外接口保持稳定 \\
+Rename & 名称不能表达意图；改为业务动词/名词 & 不改行为，仅改理解路径 \\
+Encapsulate Field & 公有数据可被任意修改 & 校验与更新时机不变 \\
+Introduce Parameter Object & 多个参数总一起出现 & 校验、默认值不变 \\
+Replace Conditional
+  with Polymorphism & 同类类型分支反复出现 & 各旧类型结果完全一致 \\
+Extract Strategy & 算法独立变化并需要切换 & Context 原调用契约不变 \\
+\bottomrule
+\end{longtable}
+}
+
+\subsection*{答题步骤：影片租赁}
+\begin{enumerate}
+  \item \textbf{特征测试}：固定单笔金额、总额、积分、文本与 HTML 输出。
+  \item \textbf{提取函数}：先抽出单笔计费，保持循环和格式不动。
+  \item \textbf{移动方法}：把依赖“天数与影片”的计算移入 Rental。
+  \item \textbf{消除重复}：两个出口共用同一金额结果。
+  \item \textbf{多态替代条件}：价格规则由影片类型对象承担，Context 不分支。
+  \item 每步重新运行同一回归集；失败停止，回退到最近绿色版本。
+\end{enumerate}
+
+\subsection*{最小模板}
+\begin{uml}
+Rental --> PriceRule : charge(days)
+PriceRule <|-- RegularPrice
+PriceRule <|-- NewReleasePrice
+Receipt --> Rental : amount()
+\end{uml}
+关键不是类图变复杂，而是新增价格规则时不再修改 Receipt 的多个出口。
+
+\textbf{评分点：}步骤顺序合理，每步可独立编译、测试和回退；手法与坏味道对应，说明职责移动方向；明确保留输出格式、金额、积分及异常等行为。
+
+\textbf{易错点：}一次完成“提取类、改接口、换模式”，无法定位行为差异；先改测试期望再改实现，把行为变化伪装成重构；为消除短 if
+  链强行引入多层对象，增加认知成本。
+
+\textbf{相关考点：}\IndexLink{ref-smells}{REF-SMELLS}；\IndexLink{ref-to-pattern}
+  {REF-TO-PATTERN}；\IndexLink{tdd-cycle}{TDD-CYCLE}；\IndexLink{pat-strategy}
+  {PAT-STRATEGY}。
+\endgroup

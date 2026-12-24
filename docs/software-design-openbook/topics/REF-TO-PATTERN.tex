@@ -1,0 +1,78 @@
+\begingroup
+\footnotesize
+\setlength{\parskip}{0pt}
+\titlespacing*{\subsection}{0pt}{4pt}{1pt}
+\lstset{aboveskip=2pt,belowskip=2pt}
+\setlist{itemsep=0pt,topsep=1pt,parsep=0pt}
+\renewcommand{\arraystretch}{1.02}
+\Topic{REF-TO-PATTERN}{从坏味道到设计模式}{ref-to-pattern}{P0}
+{2026 refactoring.pdf p.8、15、27--28；开卷复习手册 p.17--18；2025 复习.md 仅补模式骨架}
+
+\begin{answerbox}{30 秒答案}
+模式是变化被反复证明后才引入的结构方案，不是坏味道的自动答案。先指出变化轴，再选能隔离该变化的模式：算法切换用 Strategy，一对多通知用
+  Observer，类型分支用多态，请求历史与撤销用 Command。最后说明保留的契约与新增的代价。
+\end{answerbox}
+
+\subsection*{题干识别词}
+\begin{itemize}
+  \item “指出坏味道，并说明可引入哪种模式及原因”。
+  \item “新增一种类型/算法会修改哪些地方”“哪些职责应重新分配”。
+  \item “是否应该用设计模式”“会不会过度设计”。
+\end{itemize}
+
+\textbf{答题步骤：找变化轴，选隔离变化的模式，写职责迁移与代价。}
+{\small
+\begin{longtable}{p{0.28\textwidth}p{0.25\textwidth}p{0.38\textwidth}}
+\toprule
+代码证据 & 候选方案 & 选择理由与边界 \\
+\midrule
+\endhead
+同一算法有多个可替换实现 & Strategy & Context 只依赖算法接口；分支少且固定时不值得 \\
+按类型 switch 计算不同结果 & 多态 & 各类型自己负责行为；新增类型少改调用方 \\
+新增功能要塞进稳定节点类 & Visitor & 操作多变、结构稳定；新增节点会修改 Visitor \\
+多个出口需要重复格式化 & 简单复用/Decorator & 先提取公共算法；只有动态叠加才用装饰器 \\
+一类状态变化，多视图随之更新 & Observer & Subject 不知道具体观察者；避免通知循环 \\
+多类随同一类型平行增加 & 多态/组合 & 检查是否可用 is-a；不能保留错误继承 \\
+按钮动作需排队、日志、撤销 & Command & 把请求封装为对象；单个按钮不必硬用 \\
+旧类不能改，客户端接口却要统一 & Adapter & 转换接口而非扩展算法；勿与 Facade 混淆 \\
+\bottomrule
+\end{longtable}
+}
+
+\subsection*{最小模板}
+\begin{lstlisting}[language=Java]
+// 变化轴：计费算法，而非 Context 的每次调用
+interface PricingStrategy {
+    long charge(Order order);
+}
+final class Cart {
+    private PricingStrategy strategy;
+    long checkout(Order order) {
+        return strategy.charge(order);
+    }
+    void setStrategy(PricingStrategy next) {
+        strategy = next;
+    }
+}
+\end{lstlisting}
+
+\begin{uml}
+Cart --> PricingStrategy
+PricingStrategy <|-- PerTaskStrategy
+PricingStrategy <|-- PerHourStrategy
+\end{uml}
+
+\subsection*{答题句式}
+“这里的坏味道是 $\times\times$，证据是 $\times\times$，导致 $\times\times$ 变化扩散。引入
+  $\times\times$ 后，由 $\times\times$ 承担变化部分，$\times\times$ 保持稳定；外部调用及结果不变。
+  代价是增加 $\times\times$ 个对象/一层间接，因此只在 $\times\times$ 条件成立时使用。”
+
+\textbf{评分点：}变化轴、模式角色、职责迁移三者对应；能解释为什么不是另一个相似模式；提到适用前提和成本，而非“模式越多越好”。
+
+\textbf{易错点：}看到 if 就用 Strategy；固定简单分支可直接保留；看到包装就用 Decorator；接口不匹配首先是
+  Adapter；只画类名，不写谁委托谁、哪条行为保持不变。
+
+\textbf{相关考点：}\IndexLink{ref-smells}{REF-SMELLS}；\IndexLink{solid-ocp}
+  {SOLID-OCP}；\IndexLink{pat-strategy}{PAT-STRATEGY}；\IndexLink{pat-command}
+  {PAT-COMMAND}。
+\endgroup

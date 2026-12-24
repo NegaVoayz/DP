@@ -1,0 +1,66 @@
+\Topic{PAT-STRATEGY}{策略模式 Strategy}{pat-strategy}{P0}
+{2026《strategy》pp.13--23；2025《复习.md》§1.3、§2}
+
+\begin{compact}
+\begin{answerbox}{30 秒答案}
+Strategy 适用于\Term{同一目标拥有多种可替换算法}的场景。Context 只持有 Strategy 接口并委托调用；每种算法由一个
+  ConcreteStrategy 实现。新增或切换算法时增加具体策略，不修改 Context，从而消除类型分支并支持运行时替换。若算法少且永不变化，
+  则不必过度设计。
+\end{answerbox}
+
+\subsection*{题干识别词}
+\begin{itemize}
+  \item 多种计费、折扣、排序、解码或路径规则可随时切换。
+  \item 新增一种规则不想修改主体类，也不想扩充继承体系。
+  \item 算法需要独立命名、复用、测试；可用具名类或 lambda。
+\end{itemize}
+
+\subsection*{角色与结构}
+\begin{itemize}
+  \item \Term{Context}：维持对 Strategy 的引用，向客户端提供稳定接口。
+  \item \Term{Strategy}：声明统一算法接口。
+  \item \Term{ConcreteStrategy}：各自实现一种算法，互不修改 Context。
+  \item \Term{Client}：选择并装配具体策略，选择责任被转移而非消失。
+\end{itemize}
+
+\begin{uml}
+Context : -strategy : Strategy
+Context : +setStrategy(s)
+Context : +contextInterface()
+Strategy : +algorithmInterface()
+Strategy <|.. ConcreteStrategyA
+Strategy <|.. ConcreteStrategyB
+Context o--> Strategy : 委托
+\end{uml}
+
+\subsection*{答题步骤}
+\begin{enumerate}
+  \item 找出稳定目标与可变算法，分别映射为 Context 和 Strategy。
+  \item 为每种算法建立 ConcreteStrategy，避免继续使用类型 \texttt{switch}。
+  \item 画出 Context \textbf{只依赖 Strategy 接口}的持有/委托关系。
+  \item 说明算法可在运行时替换，也可用 lambda 表达简单策略。
+  \item 补一句代价：客户端必须知道可选策略并决定使用哪一个。
+\end{enumerate}
+
+\subsection*{最小 Java 骨架}
+\begin{lstlisting}
+interface PricingStrategy { double price(double amount); }
+class Cart {
+    private PricingStrategy strategy;
+    void setStrategy(PricingStrategy s) { strategy = s; }
+    double checkout(double amount) {
+        return strategy.price(amount);
+    }
+}
+\end{lstlisting}
+
+\begin{warnbox}{代价与易错点}
+\begin{itemize}
+  \item Context 指向 ConcreteStrategy 会重新耦合具体算法。
+  \item 把 Task 的计费规则做成子类，容易造成继承组合爆炸。
+  \item 策略过多时，客户端选择和装配成本上升。
+  \item Strategy 是\Term{替换算法}；Decorator 是\Term{叠加职责}，不可混淆。
+\end{itemize}
+\end{warnbox}
+
+\end{compact}

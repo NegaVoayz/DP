@@ -1,0 +1,79 @@
+\begingroup
+\footnotesize
+\setlength{\parskip}{0pt}
+\titlespacing*{\subsection}{0pt}{4pt}{1pt}
+\lstset{aboveskip=2pt,belowskip=2pt}
+\setlist{itemsep=0pt,topsep=1pt,parsep=0pt}
+\renewcommand{\arraystretch}{1.02}
+\Topic{TDD-TESTABILITY}{可测试性与依赖注入}{tdd-testability}{P0}
+{2026 tdd.pdf p.13--16、23--25、29--32；开卷复习手册 p.19--20；SOLID-2.pdf p.19--20}
+
+\begin{answerbox}{30 秒答案}
+可测试必须同时满足“控制输入、观测输出”。随机数、时钟、全局状态和类内 new 使输入不可控；只打印或只写库使输出不可观测。先抽出接口形成接缝，再用
+  DI 从外部传入依赖：生产传真实实现，测试传替身；业务结果应返回给可断言的位置。
+\end{answerbox}
+
+\subsection*{题干识别词}
+\begin{itemize}
+  \item “哪里无法自动化测试”“为什么难以替换数据库/时钟”。
+  \item 控制输入、观测输出、接缝、DI、IoC、隐藏依赖。
+  \item Math.random、LocalDateTime.now、System.out、静态工具、类内 new。
+\end{itemize}
+
+\textbf{答题步骤：逐行标注输入、输出或依赖问题，再画接缝与注入。}
+{\small
+\begin{longtable}{p{0.29\textwidth}p{0.29\textwidth}p{0.33\textwidth}}
+\toprule
+代码信号 & 破坏条件 & 改造动作 \\
+\midrule
+\endhead
+随机数、当前时间、环境变量 & 输入不可控 & 抽接口/Clock，由外部注入 \\
+静态方法、全局单例 & 依赖写死 & 改为实例协作者，显式传入 \\
+类内 new 数据库/网络/文件 & 无替换接缝 & 依赖抽象，构造器或 setter 注入 \\
+只打印、只写数据库 & 输出不可观测 & 返回结果，展示/持久化移到外层 \\
+行为依赖真实外部系统 & 测试慢且有副作用 & 单元用替身，保留少量集成测试 \\
+\bottomrule
+\end{longtable}
+}
+
+\subsection*{最小改造：掷骰子}
+\begin{lstlisting}[language=Java]
+interface RandomSource {
+    int nextInt(int bound);
+}
+
+final class DiceGame {
+    private final RandomSource random;
+    DiceGame(RandomSource random) {
+        this.random = random;
+    }
+    boolean play() {
+        int a = random.nextInt(6) + 1;
+        int b = random.nextInt(6) + 1;
+        return a + b > 7;
+    }
+}
+\end{lstlisting}
+测试注入固定发生器；界面负责打印。构造器注入适合必需且生命周期稳定的依赖，setter 适合可选/可变依赖。
+
+\begin{uml}
+DiceGame --> RandomSource
+RandomSource <|-- DefaultRandom
+RandomSource <|-- FixedRandom
+Test --> DiceGame : 创建
+Test --> FixedRandom : 创建并注入
+\end{uml}
+
+\subsection*{DI 与 DIP 的得分句}
+DI 是把依赖从外部传入的装配手段；DIP 要求高层策略与底层细节都依赖抽象。只把具体类作为参数传入，虽然形式上是注入，业务仍可能耦合该类。IoC
+  强调“不负责创建的对象由外部传入”，不要把 new 换成服务定位器就声称完成解耦。
+
+\textbf{评分点：}每条不可测点标明是输入、输出还是依赖获取问题；给出接口、注入点、生产实现与测试替身；说明返回值/断言出口，不只写“加 Mock”。
+
+\textbf{易错点：}把私有字段改成 public 来测试，破坏封装；让业务类继续 new 具体实现，只新增一个从不使用的接口；为所有简单对象注入，
+  造成无意义的参数和装配层。
+
+\textbf{相关考点：}\IndexLink{tdd-cycle}{TDD-CYCLE}；\IndexLink{tdd-doubles}
+  {TDD-DOUBLES}；\IndexLink{solid-dip}{SOLID-DIP}；\IndexLink{arch-layered}
+  {ARCH-LAYERED}。
+\endgroup

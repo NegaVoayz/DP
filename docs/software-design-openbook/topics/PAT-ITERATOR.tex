@@ -1,0 +1,67 @@
+\Topic{PAT-ITERATOR}{迭代器模式 Iterator}{pat-iterator}{P0}
+{2026《Iterator》pp.21--26；2025《复习.md》§1.4}
+
+\begin{compact}
+\begin{answerbox}{30 秒答案}
+Iterator 把\Term{遍历职责从聚合对象中分离}，让客户端只依赖迭代接口而不接触数组、链表或树等内部表示。Iterator 声明
+  \texttt{hasNext/next}，ConcreteIterator 保存遍历状态；Aggregate 提供数据并创建迭代器。它支持多种、
+  按需或并行遍历；斐波那契等按需数列甚至可以没有 Aggregate。
+\end{answerbox}
+
+\subsection*{题干识别词}
+\begin{itemize}
+  \item 不暴露集合内部结构，却要统一遍历。
+  \item 同一集合需要正序、逆序、指定起点或八方向遍历。
+  \item 按需生成元素、遍历无限数列，而不是预先存入容器。
+\end{itemize}
+
+\subsection*{角色与结构}
+\begin{itemize}
+  \item \Term{Iterator}：声明 \texttt{hasNext()} 与 \texttt{next()}。
+  \item \Term{ConcreteIterator}：保存当前位置、起点、方向等遍历状态。
+  \item \Term{Aggregate}：声明创建迭代器的接口，如 \texttt{iterator()}。
+  \item \Term{ConcreteAggregate}：实现数据源，创建具体迭代器。
+  \item \Term{Client}：只使用 Iterator，不知道聚合的内部表示。
+\end{itemize}
+
+\begin{uml}
+Aggregate~T~ : +iterator() Iterator~T~
+Iterator~T~ : +hasNext() boolean
+Iterator~T~ : +next() T
+Aggregate~T~ <|.. ConcreteAggregate~T~
+Iterator~T~ <|.. ConcreteIterator~T~
+ConcreteAggregate~T~ ..> ConcreteIterator~T~ : create
+ConcreteIterator~T~ --> ConcreteAggregate~T~ : 读取数据
+Client --> Iterator~T~ : 遍历
+\end{uml}
+
+\subsection*{答题步骤}
+\begin{enumerate}
+  \item 明确必须隐藏的内部表示，以及需要哪些遍历方式。
+  \item 将 \texttt{hasNext/next} 放进 Iterator，将遍历状态放进 ConcreteIterator。
+  \item 让 ConcreteAggregate 创建并返回 ConcreteIterator。
+  \item 画出 Client 只依赖 Iterator 的关系，避免客户端直接访问数据容器。
+  \item 若为按需数列，说明 \texttt{next()} 如何计算，无需强造 Aggregate。
+\end{enumerate}
+
+\subsection*{最小 Java 骨架}
+\begin{lstlisting}
+interface Iterator<T> {
+    boolean hasNext();
+    T next();
+}
+interface Iterable<T> {
+    Iterator<T> iterator();
+}
+\end{lstlisting}
+
+\begin{warnbox}{代价与易错点}
+\begin{itemize}
+  \item 不要将游标位置放进 Aggregate，否则多个遍历会互相干扰。
+  \item \texttt{next()} 的终止、越界和并发修改语义必须明确。
+  \item 没有 Aggregate 并不影响模式成立；按需数列是反例边界。
+  \item 多种遍历可通过不同工厂入口返回不同迭代器，而非暴露数组。
+\end{itemize}
+\end{warnbox}
+
+\end{compact}

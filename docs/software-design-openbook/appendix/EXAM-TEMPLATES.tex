@@ -1,0 +1,59 @@
+\Topic{APP-EXAM-TEMPLATES}{通用答题模板}{app-exam-templates}{P0}
+{2026《考试内容》；2026 三套模拟卷与参考解答}
+
+\subsection*{判断题：判断 + 定义 + 例子/反例}
+\begin{enumerate}
+  \item 先写``正确/错误''。
+  \item 再写该原则或模式的判定条件。
+  \item 最后给一个最小例子或反例，说明为什么满足/违反。
+\end{enumerate}
+
+\subsection*{模式题：场景 $\rightarrow$ 变化轴 $\rightarrow$ 角色 $\rightarrow$ UML}
+\begin{enumerate}
+  \item 从题干找出``什么会变、什么不变''。
+  \item 命名模式角色，并映射到业务对象。
+  \item 画最小 UML，标出持有、实现、泛化和关键方法。
+  \item 补一句适用条件与代价，避免只写模式名。
+\end{enumerate}
+
+\subsection*{重构题：证据 $\rightarrow$ 坏味道 $\rightarrow$ 动作 $\rightarrow$ 验证}
+\begin{enumerate}
+  \item 定位方法、类或重复代码行。
+  \item 写坏味道名称，并引用代码证据。
+  \item 写重构动作：Extract、Move、Replace Conditional 等。
+  \item 必要时指出可引入的模式及职责变化。
+  \item 结尾写：保持可观察行为不变，用原测试保护。
+\end{enumerate}
+
+\subsection*{TDD 题：不可测点 $\rightarrow$ 接缝 $\rightarrow$ 替身 $\rightarrow$ 断言}
+\begin{enumerate}
+  \item 标出随机数、时钟、全局状态、类内 new、打印等。
+  \item 判断是输入不可控还是输出不可观测。
+  \item 抽接口、依赖注入、把展示移出业务。
+  \item 写测试输入、替身行为和可断言输出。
+\end{enumerate}
+
+\subsection*{SOLID/架构题：依赖图 $\rightarrow$ 违规 $\rightarrow$ 改造 $\rightarrow$ 收益}
+\begin{enumerate}
+  \item 画出或复述关键依赖关系。
+  \item 指出具体违反哪条原则，引用代码/模块证据。
+  \item 提出最小改造：拆职责、依赖抽象、注入、下沉复杂性。
+  \item 说明对变化扩散、测试、替换和认知负荷的影响。
+\end{enumerate}
+
+\subsection*{领域建模题：边界 $\rightarrow$ 概念 $\rightarrow$ 关系 $\rightarrow$ 验证}
+\begin{enumerate}
+  \item 写系统边界和本次需求范围。
+  \item 从业务名词找概念类，排除 UI 与技术实现。
+  \item 补必要属性、关联、角色、多重性。
+  \item 对历史、当前状态和不变量单独建模。
+  \item 用正常流程、扩展流程和查询逐条验证。
+\end{enumerate}
+
+\subsection*{领域审图题：需求 $\rightarrow$ 漏项 $\rightarrow$ 后果 $\rightarrow$ 补法}
+\begin{enumerate}
+  \item 把新增需求拆成可验证事实。
+  \item 指出图中缺类、缺关联、数字错误或历史缺失。
+  \item 说明该缺失导致哪个流程或查询失败。
+  \item 给出最小修补，并补图上无法表达的不变量。
+\end{enumerate}

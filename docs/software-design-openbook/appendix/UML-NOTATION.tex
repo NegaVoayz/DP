@@ -1,0 +1,48 @@
+\Topic{APP-UML}{UML 类图与领域模型速记}{app-uml}{P0}
+{2026 Chapter 9、Chapter 13；2025《复习.md》UML 部分，已按今年口径修正}
+
+\subsection*{关系选择顺序}
+\begin{enumerate}
+  \item 是同一种业务概念的一般与特殊？$\rightarrow$ 泛化。
+  \item 是实现行为契约？$\rightarrow$ 接口实现。
+  \item 只是临时使用？$\rightarrow$ 依赖。
+  \item 有持续业务联系？$\rightarrow$ 关联。
+  \item 整体与部分生命周期独立？$\rightarrow$ 聚合。
+  \item 部分生命周期属于整体？$\rightarrow$ 组合。
+  \item 关系本身需要独立记录？$\rightarrow$ 关联类或记录实体。
+\end{enumerate}
+
+\subsection*{箭头与菱形}
+\begin{uml}
+泛化：Child |——> Base         实心三角，指向父类
+实现：Impl |– – –> Interface   虚线，空心三角
+依赖：A – – –> B               虚线，指向被依赖者
+关联：A —— B                   实线，可标角色和多重性
+聚合：A o—— B                 空心菱形在整体端
+组合：A *—— B                 实心菱形在整体端
+\end{uml}
+
+\subsection*{多重性}
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+写法 & 含义 \\
+\midrule
+1 & 恰好一个 \\
+0..1 & 可有可无，至多一个 \\
+* & 零至多个 \\
+1..* & 至少一个 \\
+0..* & 可以没有，也可以多个 \\
+\bottomrule
+\end{tabular}
+\end{center}
+固定一端的一个实例，问另一端在同一时刻能有几个，把数字写在被数的一端。
+
+\subsection*{领域模型特有约束}
+\begin{itemize}
+  \item 使用业务人员词汇，不画窗口、数据表、控制器等技术类。
+  \item 概念类通常不写操作、可见性和软件方法。
+  \item 关联是业务关系，不等于实现字段或数据库外键。
+  \item 同一对类可以有两条不同关联，如出发机场与到达机场。
+  \item 多重性必须结合正常流程、扩展流程和当前/历史状态解释。
+\end{itemize}

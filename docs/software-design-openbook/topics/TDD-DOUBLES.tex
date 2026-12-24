@@ -1,0 +1,76 @@
+\begingroup
+\footnotesize
+\setlength{\parskip}{0pt}
+\titlespacing*{\subsection}{0pt}{4pt}{1pt}
+\lstset{aboveskip=2pt,belowskip=2pt}
+\setlist{itemsep=0pt,topsep=1pt,parsep=0pt}
+\renewcommand{\arraystretch}{1.02}
+\Topic{TDD-DOUBLES}{测试替身与交互验证}{tdd-doubles}{P0}
+{2026 tdd.pdf p.17--25、31--33；开卷复习手册 p.20；2025 复习.md 仅补替身示例}
+
+\begin{answerbox}{30 秒答案}
+测试替身用于替换测试环境中昂贵、不可用或不可控的协作者。Stub 提供预设答案，Fake 提供可用的简化实现，Mock/Spy 重点验证调用与顺序，
+  Dummy 仅填充参数。选择依据是“断言状态还是断言交互”，不是类的名字。
+\end{answerbox}
+
+\textbf{答题步骤：}找外部依赖，判断验证目标，选替身并注入，最后断言状态或交互。
+
+\subsection*{题干识别词}
+\begin{itemize}
+  \item Mock、Stub、Fake、Spy、测试替身、隔离外部资源。
+  \item verify、调用次数、调用顺序、第二次写入失败。
+  \item “MockAccountManager 是 Mock 吗”“测余额还是测交互”。
+\end{itemize}
+
+\subsection*{替身速查}
+{\small
+\begin{longtable}{p{0.15\textwidth}p{0.33\textwidth}p{0.43\textwidth}}
+\toprule
+类型 & 作用 & 典型断言 \\
+\midrule
+\endhead
+Dummy & 仅满足参数，不参与业务 & 通常不断言其行为 \\
+Stub & 对给定输入返回固定结果 & 依赖答案驱动出的输出 \\
+Fake & 有实际逻辑的简化替代实现 & 查内存状态、余额或记录 \\
+Mock & 预设并验证期望交互 & verify 方法、参数、次数 \\
+Spy & 记录真实对象的调用 & 核对实际调用序列 \\
+\bottomrule
+\end{longtable}
+}
+
+\begin{warnbox}{名称不等于类型}
+课件把内存账户管理器命名为 MockAccountManager，但测试直接断言账户余额，按用途更接近 Fake。判断时看测试证明什么：
+  余额正确是状态验证；某方法被调用一次是交互验证。
+\end{warnbox}
+
+\subsection*{最小 Fake 模板}
+\begin{lstlisting}[language=Java]
+final class MemoryRepo implements OrderRepo {
+    private final Map<String, Order> data = new HashMap<>();
+    void put(String id, Order order) { data.put(id, order); }
+    Order load(String id) { return data.get(id); }
+    void save(Order order) { data.put(order.id(), order); }
+}
+\end{lstlisting}
+测试直接断言内存余额，不连接数据库；Fake 不能证明真实适配器已接通。
+\subsection*{交互与失败注入}
+\begin{lstlisting}[language=Java]
+class FailingOnceGateway implements PaymentGateway {
+    int calls = 0;
+    public void charge(long amount) {
+        if (++calls == 2) {
+            throw new IllegalStateException("gateway failed");
+        }
+    }
+}
+\end{lstlisting}
+检查失败后是否中止、是否重复扣款，以及按约定回滚或补偿。真实回滚能力必须由事务集成测试证明。
+\textbf{评分点：}正确识别外部依赖，并说明为何需要替身；区分状态断言与交互断言，选对替身用途；覆盖正常、异常及调用次数/顺序，不依赖真实环境。
+
+\textbf{易错点：}全部用 Mock，导致测试与私有实现细节紧耦合；只验证“调用过”，不检查参数、次数或最终状态；用 Fake 证明数据库事务、
+  网络协议或真实接口兼容。
+
+\textbf{相关考点：}\IndexLink{tdd-testability}{TDD-TESTABILITY}；
+  \IndexLink{tdd-case-design}{TDD-CASE-DESIGN}；\IndexLink{pat-command}
+  {PAT-COMMAND}。
+\endgroup

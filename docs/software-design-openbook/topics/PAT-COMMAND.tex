@@ -1,0 +1,69 @@
+\Topic{PAT-COMMAND}{命令模式 Command}{pat-command}{P0}
+{2026《Command》pp.15--28、30；2025《复习.md》§1.7、§2}
+
+\begin{compact}
+\begin{answerbox}{30 秒答案}
+Command 把请求封装成对象，使请求可以\Term{存储、传递、排队、延迟、记录或撤销}。五角色是 Client、Invoker、Receiver、
+  Command、ConcreteCommand。Client 创建命令并装配；Invoker 持有命令接口；ConcreteCommand 调用
+  Receiver 完成业务。撤销/重做由命令历史栈配合 \texttt{execute/undo} 实现，而不是把业务写进按钮。
+\end{answerbox}
+
+\subsection*{题干识别词}
+\begin{itemize}
+  \item 撤销、重做、操作历史、宏命令、任务队列或延迟执行。
+  \item 同一保存/删除动作来自按钮、菜单、命令行等不同入口。
+  \item 发出请求与执行请求分离，请求需要成为可保存的数据。
+\end{itemize}
+
+\subsection*{角色与结构}
+\begin{itemize}
+  \item \Term{Client}：创建 Receiver 与 ConcreteCommand，设置接收者并装配入口。
+  \item \Term{Invoker}：按钮、菜单或执行器，只持有 Command。
+  \item \Term{Receiver}：真正执行业务，理解请求如何完成。
+  \item \Term{Command}：声明 \texttt{execute()}，需要时声明 \texttt{undo()}。
+  \item \Term{ConcreteCommand}：保存 Receiver 与参数，负责转发请求。
+\end{itemize}
+
+\begin{uml}
+Command : +execute()
+Command : +undo()
+ConcreteCommand : -receiver : Receiver
+ConcreteCommand : +execute()
+Receiver : +action()
+Invoker : -command : Command
+Command <|.. ConcreteCommand
+ConcreteCommand o--> Receiver : 调用
+Invoker o--> Command : 触发
+Client ..> ConcreteCommand : 创建、装配
+\end{uml}
+
+\subsection*{答题步骤}
+\begin{enumerate}
+  \item 找出稳定业务主体 Receiver，以及需要封装的请求。
+  \item 为每种请求建立 ConcreteCommand，把业务委托给 Receiver。
+  \item 让 Invoker 只依赖 Command，说明 Client 如何装配两者。
+  \item 若题目要求撤销/重做，画执行栈与撤销栈，并说明命令需保存恢复信息。
+  \item 用“一个请求可被保存、排队、重放”证明模式价值，再指出类数量代价。
+\end{enumerate}
+
+\subsection*{最小 Java 骨架}
+\begin{lstlisting}
+interface Command { void execute(); }
+class SaveCommand implements Command {
+    private final Editor editor;
+    SaveCommand(Editor editor) { this.editor = editor; }
+    public void execute() { editor.save(); }
+}
+\end{lstlisting}
+
+\begin{warnbox}{代价与易错点}
+\begin{itemize}
+  \item 不能漏画 Client；它负责创建与装配，不等于 Invoker。
+  \item ConcreteCommand 不应塞入完整业务，业务属于 Receiver。
+  \item \texttt{undo} 不是自动获得：命令必须保存旧值、被删对象等信息。
+  \item 新执行会清空 redo 栈；保存到磁盘等操作未必可撤销。
+  \item 每条命令增加类和参数搬运成本，避免无需求地包装。
+\end{itemize}
+\end{warnbox}
+
+\end{compact}

@@ -1,0 +1,67 @@
+\Topic{PAT-OBSERVER}{观察者模式 Observer}{pat-observer}{P0}
+{2026《Observer》pp.7--13；2025《复习.md》§1.2}
+
+\begin{compact}
+\begin{answerbox}{30 秒答案}
+Observer 用于\Term{一个对象状态变化时，自动通知并更新一组动态变化的对象}。Subject 持有 Observer 抽象列表，负责
+  \texttt{attach/detach/notify}；ConcreteObserver 实现 \texttt{update}，通常引用
+  Subject 读取状态。Subject 不依赖具体观察者，因此可以独立增加视图或监听模块。
+\end{answerbox}
+
+\subsection*{题干识别词}
+\begin{itemize}
+  \item 一个 Model 变化，多个 View、进度条或统计模块同步更新。
+  \item 订阅/退订、发布/订阅、事件驱动 UI、MVC。
+  \item 通知对象集合在运行时变化，Subject 不应知道具体接收者。
+\end{itemize}
+
+\subsection*{角色与结构}
+\begin{itemize}
+  \item \Term{Subject}：维护 Observer 集合，提供挂接、摘除和通知。
+  \item \Term{Observer}：声明统一更新接口 \texttt{update}。
+  \item \Term{ConcreteSubject}：保存状态，变化时触发通知。
+  \item \Term{ConcreteObserver}：实现更新，通常持有 ConcreteSubject 引用。
+\end{itemize}
+
+\begin{uml}
+Subject : -observers : List~Observer~
+Subject : +attach(o)
+Subject : +detach(o)
+Subject : +notify()
+Observer : +update()
+Subject <|-- ConcreteSubject
+Observer <|-- ConcreteObserver
+Subject o--> Observer : 注册、通知
+ConcreteObserver --> ConcreteSubject : 读取状态
+\end{uml}
+
+\subsection*{答题步骤}
+\begin{enumerate}
+  \item 明确“谁发生变化”：它是 Subject。
+  \item 明确“谁需要知道变化”：它们实现 Observer。
+  \item 画出 Subject 到 Observer 的一对多持有关系。
+  \item 标出 \texttt{notify()} 遍历调用 \texttt{update()}，必要时画 Observer 回读 Subject。
+  \item 说明新增观察者无需修改 Subject；动态挂接/摘除由集合支持。
+\end{enumerate}
+
+\subsection*{最小 Java 骨架}
+\begin{lstlisting}
+interface Observer { void update(); }
+class Subject {
+    private final List<Observer> observers = new ArrayList<>();
+    void notifyObservers() {
+        for (Observer o : observers) o.update();
+    }
+}
+\end{lstlisting}
+
+\begin{warnbox}{代价与易错点}
+\begin{itemize}
+  \item 不应画成 ConcreteSubject 直接依赖每个 ConcreteObserver。
+  \item 通知顺序、异常传播和重入可能导致难以排查的行为。
+  \item \texttt{update()} 内再次修改 Subject 时，要防止无限递归通知。
+  \item Observer 是同步通知模型；不要无说明地把它等同于分布式消息队列。
+\end{itemize}
+\end{warnbox}
+
+\end{compact}

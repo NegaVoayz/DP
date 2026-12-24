@@ -1,0 +1,64 @@
+\Topic{PAT-VISITOR}{访问者模式 Visitor}{pat-visitor}{P0}
+{2026《Visitor》pp.19--23；2025《复习.md》§1.1}
+
+\begin{compact}
+\begin{answerbox}{30 秒答案}
+Visitor 适用于\Term{对象结构稳定、对元素的操作经常增加}的场景。Element 定义 \texttt{accept(Visitor)}，
+  ConcreteElement 在其中调用 \texttt{visitor.visit(this)}；Visitor 为每种元素声明一个
+  \texttt{visit} 重载。新增统计、导出或校验操作时增加 Visitor，而不改元素结构；代价是新增元素类型会迫使所有 Visitor 修改。
+\end{answerbox}
+
+\subsection*{题干识别词}
+\begin{itemize}
+  \item AST、文档树、审批对象结构；元素类型相对固定。
+  \item 新增导出、统计、校验、格式检查等多种操作。
+  \item 要求把遍历与类型相关处理分离，避免 \texttt{instanceof}。
+\end{itemize}
+
+\subsection*{角色与结构}
+\begin{itemize}
+  \item \Term{Element}：声明 \texttt{accept(Visitor)}，代表稳定结构。
+  \item \Term{ConcreteElement}：实现 \texttt{accept}，调用 \texttt{v.visit(this)}。
+  \item \Term{Visitor}：为每种 ConcreteElement 声明 \texttt{visit} 重载。
+  \item \Term{ConcreteVisitor}：实现一种完整操作或算法。
+\end{itemize}
+
+\begin{uml}
+Element : +accept(v : Visitor)
+ConcreteElement : +accept(v : Visitor)
+Visitor : +visit(e : ConcreteElement)
+ConcreteVisitor : +visit(e : ConcreteElement)
+Element <|.. ConcreteElement
+Visitor <|.. ConcreteVisitor
+ConcreteElement --> Visitor : v.visit(this)
+\end{uml}
+
+\subsection*{答题步骤}
+\begin{enumerate}
+  \item 指出结构中哪些节点类型稳定，哪些操作会继续增加。
+  \item 将节点映射为 Element/ConcreteElement，将操作映射为 Visitor。
+  \item 画全两类继承关系，以及 ConcreteElement 到 Visitor 的调用。
+  \item 写清双分派：先按元素实际类型选 \texttt{accept}，再按访问者实际类型选 \texttt{visit}。
+  \item 用“新增一个操作类”说明收益，用“新增元素修改所有 Visitor”说明代价。
+\end{enumerate}
+
+\subsection*{最小 Java 骨架}
+\begin{lstlisting}
+interface Element { void accept(Visitor v); }
+interface Visitor { void visit(ConcreteElement e); }
+class ConcreteElement implements Element {
+    public void accept(Visitor v) { v.visit(this); }
+}
+\end{lstlisting}
+
+\begin{warnbox}{代价与易错点}
+\begin{itemize}
+  \item 新增 ConcreteElement 时，所有 ConcreteVisitor 都要补对应重载。
+  \item Visitor 可能迫使元素暴露内部细节，削弱封装。
+  \item 只画 \texttt{Element --> Visitor} 不能说明双分派；必须体现 \texttt{accept} 内的
+    \texttt{visit(this)}。
+  \item 元素类型经常变化时，不应优先选择 Visitor。
+\end{itemize}
+\end{warnbox}
+
+\end{compact}

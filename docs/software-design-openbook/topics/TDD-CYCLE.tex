@@ -1,0 +1,79 @@
+\begingroup
+\footnotesize
+\setlength{\parskip}{0pt}
+\titlespacing*{\subsection}{0pt}{4pt}{1pt}
+\lstset{aboveskip=2pt,belowskip=2pt}
+\setlist{itemsep=0pt,topsep=1pt,parsep=0pt}
+\renewcommand{\arraystretch}{1.02}
+\Topic{TDD-CYCLE}{TDD 循环与失败恢复}{tdd-cycle}{P0}
+{2026 tdd.pdf p.4--12、26--28、34--36；开卷复习手册 p.19}
+
+\begin{answerbox}{30 秒答案}
+TDD 是以测试澄清接口与行为的设计技术：先写最小失败测试，再写最少实现使其通过，最后在测试保护下重构。红灯是“尚缺目标行为”的证据；
+  绿灯后重构必须保持全绿。失败时先判断是预期红灯、实现缺陷还是测试故障，不靠放宽断言掩盖问题。
+\end{answerbox}
+
+\subsection*{题干识别词}
+\begin{itemize}
+  \item Test $\rightarrow$ Code $\rightarrow$ Refactor；红—绿—重构。
+  \item “先写测试决定什么接口”“为什么没有测试不算完成”。
+  \item “测试失败了怎么办”“怎样防止改坏旧功能”。
+\end{itemize}
+
+\subsection*{答题步骤：四条准则与循环}
+\begin{enumerate}
+  \item \textbf{先写单元测试}，再写实现。
+  \item \textbf{由测试决定所需代码}：从调用者视角设计接口。
+  \item \textbf{程序员维护完整测试集}，缺陷补回归测试。
+  \item \textbf{有对应测试才算成品}。
+\end{enumerate}
+
+{\small
+\begin{longtable}{p{0.13\textwidth}p{0.42\textwidth}p{0.35\textwidth}}
+\toprule
+阶段 & 动作 & 出口条件 \\
+\midrule
+\endhead
+Red & 写一个最小可执行例子，首次运行 & 因目标行为缺失而失败，且失败原因正确 \\
+Green & 只写让该例子通过的最少实现 & 新测试通过，不提前泛化 \\
+Refactor & 去重复、改命名、调整职责 & 全部相关测试仍通过 \\
+Next & 再加一个能区分实现的例子 & 回到 Red，形成反馈回路 \\
+\bottomrule
+\end{longtable}
+}
+
+\subsection*{最小 JUnit 模板}
+\begin{lstlisting}[language=Java]
+@Test
+void addsTwoNumbers() {
+    Calculator calculator = new Calculator();
+    assertEquals(5, calculator.add(2, 3));
+}
+@Test
+void distinguishesGeneralImplementation() {
+    Calculator calculator = new Calculator();
+    assertEquals(2, calculator.add(2, 0));
+}
+\end{lstlisting}
+第二个例子防止“永远返回 5”的假实现通过。
+
+\subsection*{失败恢复决策}
+\begin{enumerate}
+  \item \textbf{编译失败}：先修接口/类型错误，不进入 Red/Green 判断。
+  \item \textbf{预期红灯}：确认失败正是缺少的行为，而非拼写或环境错误。
+  \item \textbf{实现后仍红}：读最小失败断言，复现输入，修最少原因。
+  \item \textbf{重构后转红}：立即回退最近绿色版本，一次只重做一步。
+  \item \textbf{偶发失败}：检查时钟、随机数、共享状态和测试顺序。
+  \item 修复后保留该回归用例；真实事务/外部资源另做集成验证。
+\end{enumerate}
+
+\textbf{评分点：}写清 Red 是“期望失败”，不是任意报错；Green 只做最小实现，Refactor 不新增行为；能给出失败诊断、
+  回退和保留回归测试的动作。
+
+\textbf{易错点：}先写完整实现，再把现有输出抄成断言；测试失败就改期望值，使错误输出“合法化”；把 TDD 等同于自动测试工具；
+  核心是测试先行的接口设计。
+
+\textbf{相关考点：}\IndexLink{tdd-testability}{TDD-TESTABILITY}；
+  \IndexLink{tdd-doubles}{TDD-DOUBLES}；\IndexLink{tdd-case-design}
+  {TDD-CASE-DESIGN}；\IndexLink{ref-definition}{REF-DEFINITION}。
+\endgroup

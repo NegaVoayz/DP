@@ -1,0 +1,76 @@
+\begingroup
+\footnotesize
+\setlength{\parskip}{0pt}
+\titlespacing*{\subsection}{0pt}{4pt}{1pt}
+\lstset{aboveskip=2pt,belowskip=2pt}
+\setlist{itemsep=0pt,topsep=1pt,parsep=0pt}
+\renewcommand{\arraystretch}{1.02}
+\Topic{TDD-CASE-DESIGN}{测试用例设计与失败恢复}{tdd-case-design}{P0}
+{2026 tdd.pdf p.8--12、28--35；开卷复习手册 p.19--20；模拟卷 A 卷解答}
+
+\begin{answerbox}{30 秒答案}
+测试用例应能从规格推导：覆盖正常、边界、非法输入、异常与状态恢复，并用不同例子排除“假实现”。按 Arrange--Act--Assert 组织，
+  保证独立、快速、无副作用。失败恢复要检查中止、重试、回滚或补偿是否保持约定的数据一致性。
+\end{answerbox}
+
+\subsection*{题干识别词}
+\begin{itemize}
+  \item “写出具体测试用例”“至少覆盖哪些边界”。
+  \item Given--When--Then、Arrange--Act--Assert、回归测试。
+  \item “中途失败怎么办”“如何证明恢复后余额正确”。
+\end{itemize}
+
+\subsection*{答题步骤}
+\begin{enumerate}
+  \item \textbf{写契约}：输入域、输出、异常、副作用与业务不变量。
+  \item \textbf{划等价类}：有效/无效、会员/非会员、足额/不足额。
+  \item \textbf{找边界}：最小/最大、恰好等于、刚好越过、空集合。
+  \item \textbf{选区分性例子}：能推翻错误实现，如恒定返回、错误比较符。
+  \item \textbf{加失败路径}：依赖抛错、部分写入、重复请求与恢复。
+  \item \textbf{检查独立性}：每例自建数据，运行顺序改变仍通过。
+\end{enumerate}
+
+\subsection*{用例矩阵模板}
+{\small
+\begin{longtable}{p{0.20\textwidth}p{0.34\textwidth}p{0.37\textwidth}}
+\toprule
+类别 & 例子 & 期望验证 \\
+\midrule
+\endhead
+正常 & A=200、B=100，转账 50 & A=150、B=150，且各写一次 \\
+恰好边界 & 两骰和为 7 & 按题设是 $>7$ 还是 $=7$ 判定 \\
+越过边界 & 两骰和为 6、8 & 两种规则结果不同，排除写错比较符 \\
+非法输入 & 转账 201，禁止透支 & 拒绝且双方余额均不变 \\
+依赖失败 & 扣款成功，入账抛错 & 中止；按事务/补偿约定恢复 \\
+重复请求 & 同一请求重试两次 & 不重复扣款，或明确拒绝重复 \\
+独立性 & 单独运行、换序运行 & 结果一致，无共享残留 \\
+\bottomrule
+\end{longtable}
+}
+
+\subsection*{最小测试模板}
+\begin{lstlisting}[language=Java]
+@Test
+void transferKeepsBothBalances() {
+    MemoryAccounts accounts = new MemoryAccounts();
+    accounts.add("A", 200);
+    accounts.add("B", 100);
+    new TransferService(accounts).transfer("A", "B", 50);
+    assertEquals(150, accounts.balance("A"));
+    assertEquals(150, accounts.balance("B"));
+}
+\end{lstlisting}
+再测转账 201 被拒且双方余额不变。只断言总额 300 会漏掉“完全没有转账”的错误实现。
+\subsection*{失败恢复答题链}
+“先定义失败点 $\rightarrow$ 阻止继续执行 $\rightarrow$ 检查已发生的部分修改 $\rightarrow$ 采用事务回滚、
+  持久化补偿或明确的人工处理 $\rightarrow$ 用集成测试重新读取数据验证一致性 $\rightarrow$ 重试使用幂等键，防止重复副作用。”
+
+\textbf{评分点：}用例给出具体输入与具体期望，不写“测试正常情况”；同时验证双方状态与不变量，覆盖边界和异常；
+  区分单元替身验证与真实事务/外部资源集成验证。
+
+\textbf{易错点：}只测成功路径，或只断言“不抛异常”；依赖前一个测试留下的数据，导致换序运行失败；用替身“模拟回滚成功”就宣称真实系统可以恢复。
+
+\textbf{相关考点：}\IndexLink{tdd-cycle}{TDD-CYCLE}；\IndexLink{tdd-doubles}
+  {TDD-DOUBLES}；\IndexLink{tdd-testability}{TDD-TESTABILITY}；
+  \IndexLink{pat-command}{PAT-COMMAND}。
+\endgroup

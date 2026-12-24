@@ -1,0 +1,37 @@
+\Topic{APP-OLD-LAB3}{去年物流 Lab 的方法迁移}{app-old-lab3}{P2}
+{2025 reference/lab3；2025《设计方法.md》；仅迁移方法}
+
+\begin{warnbox}{不要照搬类图}
+今年领域模型主案例是物业报修。去年快递物流的类清单、运单划分和
+路径规划类不能直接当作今年答案。
+\end{warnbox}
+
+\subsection*{可复用的四种方法}
+\begin{enumerate}
+  \item \textbf{记录类}：一个对象经历多次业务活动时，每次活动独立记录。
+  \item \textbf{历史与当前分离}：当前状态用于快速查询，历史记录用于追溯。
+  \item \textbf{不变量}：把``至多一个''、``不可重复''、``完成后不可改''
+  写成图上无法直接表达的文字约束。
+  \item \textbf{场景验证}：用到达、查询、变更、异常等具体场景检查模型。
+\end{enumerate}
+
+\subsection*{物流案例的正确抽象}
+\begin{itemize}
+  \item 包裹会经历多个运输阶段，因此需要运输任务或运输记录。
+  \item 路线变更会反复发生，因此当前路线不能覆盖历史路线。
+  \item 车辆、站点、包裹与时间共同构成一次运输记录的业务事实。
+  \item 路径规划是系统能力还是领域类，要看是否有独立身份、历史和业务规则。
+\end{itemize}
+
+\subsection*{旧资料中的问题}
+\begin{itemize}
+  \item 运单是否独立类前后矛盾，应按当前需求说明取舍。
+  \item 只写当前状态，无法回答历史轨迹和路线变更。
+  \item 把路径规划无条件画成领域类，容易混淆算法能力与业务概念。
+  \item 多重性曾出现非法写法，应统一为 \texttt{1..*} 等合法形式。
+\end{itemize}
+
+\subsection*{迁移到物业报修}
+多次调度 $\rightarrow$ 调度记录；多次维修 $\rightarrow$ 维修活动；
+多次投诉 $\rightarrow$ 投诉记录；当前活动 $\rightarrow$ 至多一个活动关系；
+工时统计 $\rightarrow$ 由维修活动起止时间汇总。

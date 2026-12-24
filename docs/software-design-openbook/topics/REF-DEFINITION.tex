@@ -1,0 +1,53 @@
+\begingroup
+\footnotesize
+\setlength{\parskip}{0pt}
+\titlespacing*{\subsection}{0pt}{4pt}{1pt}
+\lstset{aboveskip=2pt,belowskip=2pt}
+\setlist{itemsep=0pt,topsep=1pt,parsep=0pt}
+\renewcommand{\arraystretch}{1.02}
+\Topic{REF-DEFINITION}{重构的定义与边界}{ref-definition}{P0}
+{2026 refactoring.pdf p.2--8、34--38；开卷复习手册 p.17；模拟卷 A 卷解答}
+
+\begin{answerbox}{30 秒答案}
+重构是在\Term{不改变可观察行为}的前提下调整内部结构，使代码更易理解、修改和测试。返回值、异常、输出格式、调用顺序与外部副作用都可能属于行为。修
+  bug、加功能、改业务规则不是重构；今年作答以指出坏味道、给出改法和验证方案为主，不要求写完整改后代码。
+\end{answerbox}
+
+\subsection*{题干识别词}
+\begin{itemize}
+  \item “重构前后行为相同”“保持接口不变”“怎样证明没有改坏”。
+  \item “请指出坏味道并提出修改方案”“只需方案，无需改后代码”。
+  \item “这是重构还是修缺陷/加功能/重写”。
+\end{itemize}
+
+\subsection*{答题步骤}
+\begin{enumerate}
+  \item \textbf{圈出外部契约}：输入、返回值、异常、输出、持久化及调用方依赖。
+  \item \textbf{确认目标}：降低理解或修改成本，不改变上述契约。
+  \item \textbf{用特征测试锁定行为}：先记录当前真实输出，尤其边界和异常。
+  \item \textbf{列小步方案}：一次只改一处，说明每步保持什么不变量。
+  \item \textbf{给出验证与恢复}：每步编译、跑测试；失败则回到最近绿色检查点。
+\end{enumerate}
+
+\subsection*{最小测试模板}
+\begin{lstlisting}[language=Java]
+// 特征测试：先固定“旧行为”，再改内部结构
+@Test
+void receiptKeepsOldContract() {
+    Receipt receipt = new Receipt(List.of(rental("regular", 3)));
+    assertEquals("2 + 1.5 = 3.5", receipt.plainText());
+    assertEquals("<b>3.5</b>", receipt.html());
+}
+\end{lstlisting}
+重构后仍运行同一组断言；不能把断言改成新结果来“让测试通过”。
+
+\textbf{评分点：}明确“可观察行为不变”，并至少举出两类行为；能区分重构与新增折扣、修复错价、调整输出格式；给出测试保护、小步实施、
+  失败回退中的任意两项；改法对应坏味道，不泛泛说“拆类、优化”。
+
+\textbf{易错点：}只说“提高性能”：性能若可被观察，改变它可能是行为变化；把增加新价格类型当重构；它新增行为，应另写测试；先大改再补测试，
+  无法证明旧行为被保留；认为行数变少、文件变多就必然更好；评价修改影响与认知成本。
+
+\textbf{相关考点：}\IndexLink{ref-smells}{REF-SMELLS}；\IndexLink{ref-moves}
+  {REF-MOVES}；\IndexLink{tdd-cycle}{TDD-CYCLE}；\IndexLink{solid-ocp}
+  {SOLID-OCP}。
+\endgroup

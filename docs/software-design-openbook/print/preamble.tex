@@ -1,0 +1,81 @@
+% Shared layout and commands for the print master.
+\usepackage[a4paper,margin=15mm,headheight=14pt]{geometry}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tcolorbox}
+\usepackage{listings}
+\usepackage{tikz}
+\usepackage{amsmath,amssymb}
+\usepackage[colorlinks=true,linkcolor=black,urlcolor=black]{hyperref}
+\usepackage{bookmark}
+
+\definecolor{ink}{HTML}{000000}
+\definecolor{accent}{HTML}{000000}
+\definecolor{soft}{HTML}{FFFFFF}
+\definecolor{warn}{HTML}{FFFFFF}
+\definecolor{muted}{HTML}{000000}
+\definecolor{codebg}{HTML}{FFFFFF}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\setlist{itemsep=0.8pt,topsep=2pt,parsep=0pt}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\arraystretch}{1.18}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small 软件设计开卷资料集}
+\fancyhead[R]{\small\nouppercase{\leftmark}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\titleformat{\section}{\Large\bfseries\color{accent}}{}{0pt}{}
+\titleformat{\subsection}{\large\bfseries}{}{0pt}{}
+\titleformat{\subsubsection}{\normalsize\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0pt}{6pt}
+\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+\titlespacing*{\subsubsection}{0pt}{6pt}{2pt}
+
+\newtcolorbox{answerbox}[1]{
+  colback=soft,colframe=accent,boxrule=0.6pt,arc=2pt,
+  left=5pt,right=5pt,top=3pt,bottom=3pt,
+  title={#1},fonttitle=\bfseries,coltitle=accent
+}
+\newtcolorbox{warnbox}[1]{
+  colback=warn,colframe=black,boxrule=0.5pt,arc=2pt,
+  left=5pt,right=5pt,top=3pt,bottom=3pt,
+  title={#1},fonttitle=\bfseries,coltitle=black
+}
+\newenvironment{uml}{\small\begin{tcolorbox}[
+  colback=codebg,colframe=black!35,boxrule=0.4pt,arc=1pt,
+  left=4pt,right=4pt,top=3pt,bottom=3pt]\ttfamily}
+{\end{tcolorbox}}
+\newenvironment{compact}{\small}{}
+
+\lstdefinestyle{code}{
+  backgroundcolor=\color{codebg},basicstyle=\ttfamily\small,
+  keywordstyle=\color{accent}\bfseries,commentstyle=\color{muted},
+  showstringspaces=false,breaklines=true,frame=single,
+  rulecolor=\color{black!25},xleftmargin=4pt,xrightmargin=4pt,
+  aboveskip=4pt,belowskip=4pt
+}
+\lstset{style=code}
+
+\newcommand{\Source}[1]{\par\vspace{2pt}{\footnotesize\color{muted}来源：#1}\par}
+\newcommand{\Priority}[1]{\par{\small\color{accent}优先级：#1}\par}
+\newcommand{\Topic}[5]{%
+  \clearpage
+  \section*{#1\quad #2}
+  \markboth{#1 #2}{#1 #2}
+  \label{#3}
+  \Priority{#4}
+  \Source{#5}
+}
+\newcommand{\IndexLink}[2]{\hyperref[#1]{#2}}
+\newcommand{\Term}[1]{\textbf{#1}}
+

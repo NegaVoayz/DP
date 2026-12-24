@@ -1,0 +1,38 @@
+\Topic{APP-EXTRA-PATTERNS}{非核心模式与架构补充}{app-extra-patterns}{P2}
+{2026 课程简介；2026 课件；2025《复习.md》}
+
+\begin{warnbox}{范围提醒}
+2026《考试内容》明确考查的是八种模式。本页用于课程 completeness，
+不替代核心模式页，也不宣称本次必考。
+\end{warnbox}
+
+\subsection*{Abstract Factory}
+产品族一起替换。Client $\rightarrow$ AbstractFactory；
+ConcreteFactory 创建一族相关产品。区别于 Factory Method：
+后者只创建一个产品，让子类决定实例化哪个类。
+
+\subsection*{Factory Method}
+父类定义创建流程或算法骨架，把``创建哪一个对象''延迟给子类或覆写方法。
+识别词：创建逻辑重复、产品类型可扩展、客户端不应知道具体类。
+
+\subsection*{Template Method}
+固定算法步骤，允许子类替换个别步骤。识别词：流程稳定、局部步骤变化。
+与 Strategy 的区别：Template Method 多用继承，在编译期绑定步骤；
+Strategy 多用组合，可在运行时替换算法。
+
+\subsection*{State}
+对象内部状态改变时行为随之改变。把每个状态封装成对象，
+避免庞大的状态 switch。与 Strategy 区别：State 的状态转换通常由对象驱动，
+Strategy 由客户端选择算法。
+
+\subsection*{Memento}
+捕获并恢复对象内部状态，同时不破坏封装。
+CareTaker 保存 Memento，但不应直接读取或修改 Originator 内部。
+
+\subsection*{Facade}
+为复杂子系统提供简化入口。Adapter 改接口，Facade 简化接口；
+Facade 不负责把一个旧接口转换成客户端要求的新接口。
+
+\subsection*{DDD 与微服务}
+DDD 用统一语言、限界上下文和领域模型控制复杂性；微服务强调独立部署边界。
+二者不是``类拆得越多越好''，服务边界应由业务能力和变化原因决定。
