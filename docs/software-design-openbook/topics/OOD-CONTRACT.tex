@@ -19,25 +19,26 @@
 
 \subsection*{后置条件三类}
 \begin{center}
-\begin{tikzpicture}[font=\scriptsize,node distance=3mm]
+\begin{tikzpicture}[font=\scriptsize]
+  \node[font=\small] at (1.8,1.8) {执行前};
+  \node[font=\small] at (9.2,1.8) {执行后};
   \node[umlclass] (before) at (0,0) {Repair\nodepart{two}
     -active : Dispatch};
-  \node[umlclass] (old) at (3.4,0) {Dispatch\nodepart{two}
+  \node[umlclass] (old) at (3.6,0) {Dispatch\nodepart{two}
     -state : ended};
-  \node[umlclass] (after) at (7.3,0) {Repair\nodepart{two}
+  \node[umlclass] (after) at (7.4,0) {Repair\nodepart{two}
     -active : Dispatch};
-  \node[umlclass] (new) at (10.7,0) {Dispatch\nodepart{two}
+  \node[umlclass] (new) at (11.0,0) {Dispatch\nodepart{two}
     -state : active};
-  \draw[umlassoc,shorten >=2mm,shorten <=2mm]
-    (before) -- node[above,font=\tiny]{1} (old);
-  \draw[umlassoc,shorten >=2mm,shorten <=2mm]
-    (after) -- node[above,font=\tiny]{1} (new);
-  \draw[msg,shorten >=2mm,shorten <=2mm,rounded corners=2mm]
-    (old.north) -- ++(0,0.8)
-    -- node[midway,above,fill=white,inner sep=1pt,font=\tiny]{assignWorker}
-    (after.north);
-  \node[font=\tiny,anchor=north] at (1.7,-1.0) {前置：旧调度保留};
-  \node[font=\tiny,anchor=north] at (9.0,-1.0) {后置：新调度成为活动};
+  \draw[umlassoc] (before.east) --
+    node[above,font=\scriptsize]{1} (old.west);
+  \draw[umlassoc] (after.east) --
+    node[above,font=\scriptsize]{1} (new.west);
+  \draw[msg] (old.north) -- (3.6,1.25) -- (11,1.25) -- (new.north)
+    node[midway,above,fill=white,inner sep=2pt,
+    font=\scriptsize]{assignWorker};
+  \node[font=\scriptsize,anchor=north] at (1.8,-1.0) {前置：旧调度保留};
+  \node[font=\scriptsize,anchor=north] at (9.2,-1.0) {后置：新调度成为活动};
 \end{tikzpicture}
 \end{center}
 后置条件使用过去时，如“创建了调度记录”“解除了原活动关系”。它描述结果事实，不描述调用顺序、SQL 或算法。

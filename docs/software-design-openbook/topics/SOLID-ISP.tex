@@ -4,6 +4,8 @@
 }
 
 \begin{compact}
+\setlength{\parskip}{0pt}
+\titlespacing*{\subsection}{0pt}{3pt}{1pt}
 
 \begin{answerbox}{30 秒答案}
 客户只依赖自己使用的接口。把因不同客户需求而膨胀的“胖接口”按稳定角色拆分，使普通实现不必被迫提供无关方法，也减少一个客户变化对其他客户的影响。
@@ -19,25 +21,33 @@
 \subsection*{最小反例与正例}
 \begin{center}
 \begin{tikzpicture}[font=\scriptsize,node distance=0.4cm]
-  \node[umlclass] (fat) at (1.9,0) {
+  \node[umlclass,align=center] (fat) at (0,0) {
     «interface»\\FatDoor\nodepart{two}
     +open()\\+close()\\+startTimer()\\+timeout()};
-  \node[umlbox] (ordinary) at (1.9,-1.95) {OrdinaryDoor};
-  \draw[umlrealize] (ordinary.north) -- (fat.south);
-  \node[align=left,font=\scriptsize] at (5.2,-0.45) {
+  \node[font=\bfseries,above=0.35cm of fat.north]
+    {反例：FatDoor 接口过胖};
+  \node[umlbox] (ordinary) at (0,-2.4) {OrdinaryDoor};
+  \draw[umlrealize] (ordinary.north) --
+    node[right,pos=0.5,fill=white,inner sep=2pt]{实现} (fat.south);
+  \node[align=left,font=\scriptsize] at (3.4,-0.8) {
     普通门被迫实现\\startTimer() / timeout()};
 
-  \node[umlbox] (timer) at (-1.0,-2.8) {Timer};
-  \node[umlbox] (timerclient) at (2.8,-2.8) {«interface»\\TimerClient};
-  \node[umlbox] (timeddoor) at (6.0,-2.15) {TimedDoor};
-  \node[umlbox] (door) at (9.0,-2.15) {«interface»\\Door};
-  \node[umlbox] (doorclient) at (9.0,-3.45) {DoorClient};
+  \node[font=\bfseries] at (1,-3.0)
+    {正例：拆分 TimerClient / Door};
+  \node[umlbox] (timer) at (-3.8,-4.4) {Timer};
+  \node[umlbox,align=center] (timerclient) at (-0.2,-4.4)
+    {«interface»\\TimerClient};
+  \node[umlbox] (timeddoor) at (2.8,-3.6) {TimedDoor};
+  \node[umlbox,align=center] (door) at (5.8,-3.6) {«interface»\\Door};
+  \node[umlbox] (doorclient) at (5.8,-4.8) {DoorClient};
   \draw[umldep] (timer.east) --
-    node[above,pos=0.5,fill=white,inner sep=1pt]{timeout()} (timerclient.west);
-  \draw[umlrealize] (timeddoor) -- (timerclient);
-  \draw[umlrealize] (timeddoor) -- (door);
+    node[above,pos=0.5,fill=white,inner sep=2pt]{timeout()}
+    (timerclient.west);
+  \draw[umlrealize] (timeddoor.west) -- (timerclient.east);
+  \draw[umlrealize] (timeddoor.east) -- (door.west);
   \draw[umldep] (doorclient.north) --
-    node[right,pos=0.5,fill=white,inner sep=1pt]{open()/close()} (door.south);
+    node[right,pos=0.5,fill=white,inner sep=2pt]{open()/close()}
+    (door.south);
 \end{tikzpicture}
 \end{center}
 定时器只依赖回调角色；普通门不实现定时能力，定时门通过适配连接两者。

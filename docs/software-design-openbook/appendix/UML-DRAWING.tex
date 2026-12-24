@@ -50,12 +50,12 @@
     +update()};
   \node[umlclass, below=of subject] (cs) {ConcreteSubject};
   \node[umlclass, below=of observer] (co) {ConcreteObserver};
-  \draw[umlherit,shorten >=2mm,shorten <=3mm] (cs) -- (subject);
-  \draw[umlherit,shorten >=2mm,shorten <=3mm] (co) -- (observer);
-  \draw[umlassoc,shorten >=2mm,shorten <=2mm] (subject) --
-    node[above,fill=white,inner sep=1pt]{observers} (observer);
-  \draw[umldep,shorten >=2mm,shorten <=2mm] (co) --
-    node[right,fill=white,inner sep=1pt]{state} (cs);
+  \draw[umlherit] (cs.north) -- (subject.south);
+  \draw[umlherit] (co.north) -- (observer.south);
+  \draw[umlassoc] (subject.east) --
+    node[above,fill=white,inner sep=1pt]{observers} (observer.west);
+  \draw[umldep] (co.west) --
+    node[above,fill=white,inner sep=1pt]{state} (cs.east);
 \end{tikzpicture}
 \end{center}
 
@@ -76,30 +76,30 @@ Subject 应依赖 Observer 抽象。通知方法写在 Subject 中，
 
 \begin{center}
 \begin{tikzpicture}[node distance=1.5cm,scale=1.1,transform shape]
-  \node[umlbox] (client) at (0,2.0) {Client};
-  \node[umlbox] (invoker) at (6.0,2.0) {Invoker};
-  \node[umlclass] (command) at (6.0,0.2) {Command\nodepart{two}
+  \node[umlbox] (client) at (0,2.4) {Client};
+  \node[umlbox] (invoker) at (6.0,2.4) {Invoker};
+  \node[umlclass] (command) at (6.0,0.6) {Command\nodepart{two}
     +execute()\\+undo()};
-  \node[umlclass] (concrete) at (1.7,-1.9) {
+  \node[umlclass] (concrete) at (0,-1.6) {
     ConcreteCommand\nodepart{two}-receiver : Receiver\\+execute()\\+undo()};
-  \node[umlbox] (receiver) at (6.0,-3.9) {Receiver};
-  \draw[umldep,shorten >=3mm,shorten <=2mm]
-    (client.south east) --
-    node[midway,above,fill=white,inner sep=1pt]{创建}
-    node[midway,below,fill=white,inner sep=1pt]{装配}
-    (concrete.north west);
-  \draw[umlassoc,shorten >=3mm,shorten <=3mm]
+  \node[umlbox] (receiver) at (0,-4.0) {Receiver};
+  \draw[umldep]
+    (client.south) --
+    node[pos=0.35,right,fill=white,inner sep=1pt]{创建}
+    node[pos=0.65,right,fill=white,inner sep=1pt]{装配}
+    (concrete.north);
+  \draw[umlassoc]
     (invoker.south) --
     node[midway,right,fill=white,inner sep=1pt]{command}
     (command.north);
-  \draw[umlrealize,shorten >=3mm,shorten <=3mm]
+  \draw[umlrealize]
     (concrete.north east) --
     node[midway,above,fill=white,inner sep=1pt]{实现}
     (command.south west);
-  \draw[umlassoc,shorten >=3mm,shorten <=3mm]
-    (concrete.east) --
-    node[midway,above,fill=white,inner sep=1pt]{receiver}
-    (receiver.west);
+  \draw[umlassoc]
+    (concrete.south) --
+    node[midway,right,fill=white,inner sep=1pt]{receiver}
+    (receiver.north);
 \end{tikzpicture}
 \end{center}
 
@@ -183,15 +183,16 @@ SSD 是黑盒系统视图。``检查库存''``创建明细''等内部动作
     开始时间\\结束时间\\处理内容};
   \node[umlclass, below=of repair] (worker) {维修工\nodepart{two}
     工号\\姓名};
-  \draw[umlassoc,shorten >=3mm,shorten <=3mm] (repair) --
+  \draw[umlassoc] (repair.east) --
     node[pos=0.12,above,fill=white,inner sep=1pt]{1}
-    node[pos=0.88,above,fill=white,inner sep=1pt]{0..*} (dispatch);
-  \draw[umlassoc,shorten >=3mm,shorten <=3mm] (dispatch) --
-    node[pos=0.12,left,fill=white,inner sep=1pt]{1}
-    node[pos=0.88,left,fill=white,inner sep=1pt]{0..*} (activity);
-  \draw[umlassoc,shorten >=3mm,shorten <=3mm] (worker) --
-    node[pos=0.12,left,fill=white,inner sep=1pt]{1}
-    node[pos=0.88,left,fill=white,inner sep=1pt]{0..*} (activity);
+    node[pos=0.88,above,fill=white,inner sep=1pt]{0..*} (dispatch.west);
+  \draw[umlassoc] (dispatch.south) --
+    node[pos=0.12,right,fill=white,inner sep=1pt]{1}
+    node[pos=0.88,right,fill=white,inner sep=1pt]{0..*} (activity.north);
+  \draw[umlassoc] (worker.east) --
+    node[pos=0.12,above,fill=white,inner sep=1pt]{1}
+    node[pos=0.88,above,fill=white,inner sep=1pt]{0..*}
+    (activity.west);
 \end{tikzpicture}
 \end{center}
 

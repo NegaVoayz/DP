@@ -27,25 +27,38 @@
 
 \subsection*{候选分类速查}
 \begin{center}
-\begin{tikzpicture}
-  \node[font=\scriptsize\bfseries] at (0,2.2) {概念类};
-  \node[umlclass,font=\ttfamily\scriptsize] (repair) at (-3.6,0.8) {
+\begin{tikzpicture}[
+  class/.style={umlclass,font=\ttfamily\scriptsize,inner sep=3pt,
+    minimum width=1.5cm},
+  tag/.style={fill=white,inner sep=2pt,outer sep=1pt,
+    font=\scriptsize}]
+  \node[font=\scriptsize\bfseries] at (0,2.5) {概念类};
+  \node[class] (repair) at (-4,1) {
     报修单\nodepart{two}故障内容\\报修来源\\状态};
-  \node[umlclass,font=\ttfamily\scriptsize] (activity) at (0,0.8) {
+  \node[class] (activity) at (0,1) {
     维修活动\nodepart{two}开始\\结束\\处理内容};
-  \node[umlclass,font=\ttfamily\scriptsize] (worker) at (3.6,0.8) {
+  \node[class] (worker) at (4,1) {
     维修工\nodepart{two}工号\\姓名};
-  \node[font=\scriptsize\bfseries] at (-3.6,-0.7) {外部系统};
-  \node[font=\scriptsize\bfseries] at (0,-0.7) {值对象};
-  \node[umlbox,font=\ttfamily\scriptsize] (external) at (-3.6,-2.1)
+  \node[font=\scriptsize\bfseries,anchor=east] at (-4.9,-2)
+    {外部系统};
+  \node[font=\scriptsize\bfseries] at (2,-0.6) {值对象};
+  \node[umlbox,font=\ttfamily\scriptsize,inner sep=3pt,
+    minimum width=1.5cm,minimum height=0.8cm] (external) at (-4,-2)
     {支付系统};
-  \node[umlclass,font=\ttfamily\scriptsize] (period) at (0,-2.1) {
+  \node[class] (period) at (0,-2) {
     时间段\nodepart{two}开始\\结束};
-  \node[umlclass,font=\ttfamily\scriptsize] (money) at (3.6,-2.1) {
+  \node[class] (money) at (4,-2) {
     金额\nodepart{two}数值\\币种};
+  \draw[umlassoc] (repair.east) --
+    node[pos=0.5,above,tag]{发起} (activity.west);
+  \draw[umlassoc] (activity.east) --
+    node[pos=0.5,above,tag]{执行} (worker.west);
+  \draw[umlassoc] (repair.south) --
+    node[pos=0.5,right,tag]{支付} (external.north);
   \draw[umlassoc] (activity.south) --
-    node[pos=0.5,right,fill=white,inner sep=1pt,font=\scriptsize]{使用}
-    (period.north);
+    node[pos=0.5,right,tag]{使用} (period.north);
+  \draw[umlassoc] (worker.south) --
+    node[pos=0.5,right,tag]{计酬} (money.north);
 \end{tikzpicture}
 \end{center}
 
@@ -60,34 +73,37 @@
 
 \subsection*{物业报修最小结构}
 \begin{center}
-\begin{tikzpicture}
-  \node[umlclass,font=\ttfamily\scriptsize] (repair) at (0,0) {报修单};
-  \node[umlclass,font=\ttfamily\scriptsize] (dispatch) at (3.8,0) {调度记录};
-  \node[umlclass,font=\ttfamily\scriptsize] (activity) at (7.6,0) {维修活动};
-  \node[umlclass,font=\ttfamily\scriptsize] (complaint) at (0,-2.3) {投诉};
-  \node[umlclass,font=\ttfamily\scriptsize] (worker) at (3.8,-2.3) {维修工};
-  \node[umlclass,font=\ttfamily\scriptsize] (category) at (7.6,-2.3) {
-    故障类别};
-  \draw[umlassoc] (repair) --
-    node[pos=0.5,above,fill=white,inner sep=1pt,font=\scriptsize]{经历}
-    node[pos=0.22,below,fill=white,inner sep=1pt,font=\scriptsize]{1}
-    node[pos=0.78,below,fill=white,inner sep=1pt,font=\scriptsize]{0..*}
-    (dispatch);
-  \draw[umlassoc] (dispatch) --
-    node[pos=0.5,above,fill=white,inner sep=1pt,font=\scriptsize]{分解为}
-    node[pos=0.22,below,fill=white,inner sep=1pt,font=\scriptsize]{1}
-    node[pos=0.78,below,fill=white,inner sep=1pt,font=\scriptsize]{0..*}
-    (activity);
-  \draw[umlassoc] (repair) --
-    node[pos=0.5,left,fill=white,inner sep=1pt,font=\scriptsize]{收到}
-    node[pos=0.25,right,fill=white,inner sep=1pt,font=\scriptsize]{1}
-    node[pos=0.75,right,fill=white,inner sep=1pt,font=\scriptsize]{0..*}
-    (complaint);
-  \draw[umlassoc] (worker) --
-    node[pos=0.5,above,fill=white,inner sep=1pt,font=\scriptsize]{能处理}
-    node[pos=0.22,below,fill=white,inner sep=1pt,font=\scriptsize]{0..*}
-    node[pos=0.78,below,fill=white,inner sep=1pt,font=\scriptsize]{0..*}
-    (category);
+\begin{tikzpicture}[
+  class/.style={umlclass,font=\ttfamily\scriptsize,inner sep=3pt,
+    minimum width=1.6cm,minimum height=0.7cm},
+  tag/.style={fill=white,inner sep=2pt,outer sep=1pt,
+    font=\scriptsize}]
+  \node[class] (repair) at (0,0) {报修单};
+  \node[class] (dispatch) at (4.4,0) {调度记录};
+  \node[class] (activity) at (8.8,0) {维修活动};
+  \node[class] (complaint) at (0,-2.6) {投诉};
+  \node[class] (category) at (4.4,-2.6) {故障类别};
+  \node[class] (worker) at (8.8,-2.6) {维修工};
+  \draw[umlassoc] (repair.east) --
+    node[pos=0.18,above,tag]{1}
+    node[pos=0.5,above,tag]{经历}
+    node[pos=0.82,above,tag]{0..*}
+    (dispatch.west);
+  \draw[umlassoc] (dispatch.east) --
+    node[pos=0.18,above,tag]{1}
+    node[pos=0.5,above,tag]{分解为}
+    node[pos=0.82,above,tag]{0..*}
+    (activity.west);
+  \draw[umlassoc] (repair.south) --
+    node[pos=0.16,right,tag]{1}
+    node[pos=0.5,right,tag]{收到}
+    node[pos=0.84,right,tag]{0..*}
+    (complaint.north);
+  \draw[umlassoc] (worker.west) --
+    node[pos=0.18,above,tag]{0..*}
+    node[pos=0.5,above,tag]{能处理}
+    node[pos=0.82,above,tag]{0..*}
+    (category.east);
 \end{tikzpicture}
 \end{center}
 

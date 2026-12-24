@@ -29,40 +29,42 @@
 \subsection*{物业报修的范围示例}
 
 \begin{center}
-\begin{tikzpicture}[node distance=1.2cm]
-  \node[umlclass,font=\ttfamily\scriptsize] (repair) {报修单\nodepart{two}
+\begin{tikzpicture}[
+  class/.style={umlclass,font=\ttfamily\scriptsize,inner sep=3pt,
+    minimum width=1.5cm,minimum height=0.8cm},
+  tag/.style={fill=white,inner sep=1.5pt,font=\scriptsize}]
+  \node[class] (repair) at (0,1.4) {报修单\nodepart{two}
     报修时间\\状态};
-  \node[umlclass,font=\ttfamily\scriptsize,right=3.4cm of repair]
-    (dispatch) {调度记录\nodepart{two}调度时间\\状态};
-  \node[umlclass,font=\ttfamily\scriptsize,right=3.4cm of dispatch]
-    (activity) {维修活动\nodepart{two}开始\\结束};
-  \node[umlclass,font=\ttfamily\scriptsize,below=2.6cm of repair]
-    (complaint) {投诉\nodepart{two}状态};
-  \node[umlclass,font=\ttfamily\scriptsize,right=3.4cm of complaint]
-    (review) {评价\nodepart{two}响应\\态度\\结果};
-  \node[draw,dashed,rounded corners,inner sep=7pt,
+  \node[class] (dispatch) at (4.6,1.4) {调度记录\nodepart{two}
+    调度时间\\状态};
+  \node[class] (activity) at (9.2,1.4) {维修活动\nodepart{two}
+    开始\\结束};
+  \node[class] (complaint) at (0,-1.2) {投诉\nodepart{two}状态};
+  \node[class] (review) at (4.6,-1.2) {评价\nodepart{two}
+    响应\\态度\\结果};
+  \node[draw,dashed,rounded corners,inner sep=12pt,
     fit=(repair)(dispatch)(activity)(complaint)(review)] (boundary) {};
-  \node[font=\scriptsize\bfseries,above=5pt of boundary.north]
+  \node[font=\scriptsize\bfseries,above=6pt of boundary.north]
     {物业报修系统};
-  \draw[umlassoc] (repair) --
-    node[pos=0.5,above,fill=white,inner sep=1pt,font=\scriptsize]{经历}
-    node[pos=0.22,below,fill=white,inner sep=1pt,font=\scriptsize]{1}
-    node[pos=0.78,below,fill=white,inner sep=1pt,font=\scriptsize]{0..*}
-    (dispatch);
-  \draw[umlassoc] (dispatch) --
-    node[pos=0.5,above,fill=white,inner sep=1pt,font=\scriptsize]{分解为}
-    node[pos=0.22,below,fill=white,inner sep=1pt,font=\scriptsize]{1}
-    node[pos=0.78,below,fill=white,inner sep=1pt,font=\scriptsize]{0..*}
-    (activity);
-  \draw[umlassoc] (repair) --
-    node[pos=0.5,left,fill=white,inner sep=1pt,font=\scriptsize]{收到}
-    node[pos=0.25,right,fill=white,inner sep=1pt,font=\scriptsize]{1}
-    node[pos=0.75,right,fill=white,inner sep=1pt,font=\scriptsize]{0..*}
-    (complaint);
-  \draw[umlassoc] (repair.south east) to[bend right=22]
-    node[pos=0.25,right,fill=white,inner sep=1pt,font=\scriptsize]{1}
-    node[pos=0.5,right,fill=white,inner sep=1pt,font=\scriptsize]{获得}
-    node[pos=0.75,right,fill=white,inner sep=1pt,font=\scriptsize]{0..1}
+  \draw[umlassoc] (repair.east) --
+    node[pos=0.18,above,tag]{1}
+    node[pos=0.5,above,tag]{经历}
+    node[pos=0.82,above,tag]{0..*}
+    (dispatch.west);
+  \draw[umlassoc] (dispatch.east) --
+    node[pos=0.18,above,tag]{1}
+    node[pos=0.5,above,tag]{分解为}
+    node[pos=0.82,above,tag]{0..*}
+    (activity.west);
+  \draw[umlassoc] (repair.south) --
+    node[pos=0.16,right,tag]{1}
+    node[pos=0.5,right,tag]{收到}
+    node[pos=0.84,right,tag]{0..*}
+    (complaint.north);
+  \draw[umlassoc] (repair.south east) --
+    node[pos=0.18,above,tag]{1}
+    node[pos=0.5,above,tag]{获得}
+    node[pos=0.82,above,tag]{0..1}
     (review.north west);
 \end{tikzpicture}
 \end{center}

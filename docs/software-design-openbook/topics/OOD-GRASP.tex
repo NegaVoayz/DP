@@ -3,8 +3,8 @@
 
 \begin{compact}
 \setlist{itemsep=0pt,topsep=2pt,parsep=0pt}
-\setlength{\parskip}{2pt}
-\titlespacing*{\subsection}{0pt}{5pt}{2pt}
+\setlength{\parskip}{0pt}
+\titlespacing*{\subsection}{0pt}{3pt}{1pt}
 \begin{answerbox}{30 秒答案}
 GRASP 用信息专家、创建者、控制器等原则回答“谁来做”。先让掌握信息的对象承担职责，再检查低耦合和高内聚；控制器接收和协调系统事件，不包办业务。
 \end{answerbox}
@@ -20,19 +20,19 @@ GRASP 用信息专家、创建者、控制器等原则回答“谁来做”。�
 
 \subsection*{职责类型}
 \begin{center}
-\begin{tikzpicture}[font=\scriptsize,node distance=5mm]
-  \node[umlclass3] (controller) {Controller\nodepart{two}
+\begin{tikzpicture}[font=\scriptsize]
+  \node[umlclass3] (controller) at (0,0) {Controller\nodepart{two}
     Doing：接收、协调\nodepart{three}Knowing：上下文};
-  \node[umlclass3] (repair) at (4.6,0) {Repair\nodepart{two}
+  \node[umlclass3] (repair) at (4.8,0) {Repair\nodepart{two}
     Doing：检查、汇总\nodepart{three}Knowing：调度历史};
-  \node[umlclass3] (dispatch) at (9.2,0) {Dispatch\nodepart{two}
+  \node[umlclass3] (dispatch) at (9.6,0) {Dispatch\nodepart{two}
     Doing：创建、记录\nodepart{three}Knowing：时间、人员};
-  \draw[msg,shorten >=3mm,shorten <=3mm]
-    (controller) -- node[midway,above,fill=white,inner sep=1pt,
-    font=\tiny]{assign} (repair);
-  \draw[msg,shorten >=3mm,shorten <=3mm]
-    (repair) -- node[midway,above,fill=white,inner sep=1pt,
-    font=\tiny]{create} (dispatch);
+  \draw[msg] (controller.east) --
+    node[midway,above,fill=white,inner sep=2pt,
+    font=\scriptsize]{assign} (repair.west);
+  \draw[msg] (repair.east) --
+    node[midway,above,fill=white,inner sep=2pt,
+    font=\scriptsize]{create} (dispatch.west);
 \end{tikzpicture}
 \end{center}
 
@@ -47,20 +47,16 @@ GRASP 用信息专家、创建者、控制器等原则回答“谁来做”。�
 
 \subsection*{控制器两种形式}
 \begin{center}
-\begin{tikzpicture}[font=\scriptsize,node distance=5mm]
-  \node[umlbox] (system) {System};
-  \node[umlbox,below left=of system] (facade) {Facade Controller};
-  \node[umlbox,below right=of system] (usecase) {Use Case Controller};
-  \node[umlbox,below=7mm of facade] (few) {事件较少：统一入口};
-  \node[umlbox,below=7mm of usecase] (many) {事件多：按用例划分};
-  \draw[umlassoc,shorten >=2mm,shorten <=2mm]
-    (system) -- (facade);
-  \draw[umlassoc,shorten >=2mm,shorten <=2mm]
-    (system) -- (usecase);
-  \draw[umlassoc,shorten >=2mm,shorten <=2mm]
-    (facade) -- (few);
-  \draw[umlassoc,shorten >=2mm,shorten <=2mm]
-    (usecase) -- (many);
+\begin{tikzpicture}[font=\scriptsize]
+  \node[umlbox] (system) at (3,1.8) {System};
+  \node[umlbox] (facade) at (0,0) {Facade Controller};
+  \node[umlbox] (usecase) at (6,0) {Use Case Controller};
+  \node[umlbox] (few) at (0,-1.8) {事件较少：统一入口};
+  \node[umlbox] (many) at (6,-1.8) {事件多：按用例划分};
+  \draw[umlassoc] (system.south west) -- (facade.north);
+  \draw[umlassoc] (system.south east) -- (usecase.north);
+  \draw[umlassoc] (facade.south) -- (few.north);
+  \draw[umlassoc] (usecase.south) -- (many.north);
 \end{tikzpicture}
 \end{center}
 

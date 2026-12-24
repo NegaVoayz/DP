@@ -29,30 +29,30 @@ Decorator 在运行时给\Term{单个对象动态叠加职责}。Component 定�
 
 \begin{center}
 \begin{tikzpicture}[node distance=1.2cm]
-  \node[umlclass] (component) at (-1,1.0)
+  \node[umlclass] (component) at (0,1.0)
     {Component\nodepart{two}+operation()};
-  \node[umlbox] (client) at (-5,1.0) {Client};
-  \node[umlclass] (concrete) at (-1,-0.95)
+  \node[umlbox] (client) at (-4.5,1.0) {Client};
+  \node[umlclass] (concrete) at (0,-0.95)
     {ConcreteComponent\nodepart{two}+operation()};
-  \node[umlclass3] (decorator) at (4.8,1.0)
+  \node[umlclass3] (decorator) at (6.2,1.0)
     {Decorator\nodepart{two}-component : Component
       \nodepart{three}+operation()};
-  \node[umlclass] (cd) at (4.8,-0.95)
+  \node[umlclass] (cd) at (6.2,-0.95)
     {ConcreteDecorator\nodepart{two}+operation()};
   \draw[umldep] (client) --
-    node[above,fill=white,inner sep=1.5pt,
+    node[above,fill=white,inner sep=2pt,
       font=\scriptsize]{使用} (component);
   \draw[umlherit] (concrete.north) -- (component.south);
-  \draw[umlrealize] (decorator.north)
-    to[out=100,in=80] node[above,fill=white,inner sep=1.5pt,
-      font=\scriptsize]{实现} (component.north);
+  \draw[umlrealize] (decorator.north west)
+    to[out=120,in=60] node[above,fill=white,inner sep=2pt,
+      font=\scriptsize]{实现} (component.north east);
   \draw[umlherit] (cd.north) -- (decorator.south);
   \draw[umlassoc] (decorator.west) --
-    node[above,pos=0.2,fill=white,inner sep=1.5pt,
+    node[above,pos=0.18,fill=white,inner sep=2pt,
       font=\scriptsize]{1}
-    node[below,pos=0.5,fill=white,inner sep=1.5pt,
+    node[below,pos=0.5,fill=white,inner sep=2pt,
       font=\scriptsize]{component}
-    node[below,pos=0.8,fill=white,inner sep=1.5pt,
+    node[above,pos=0.82,fill=white,inner sep=2pt,
       font=\scriptsize]{0..1} (component.east);
 \end{tikzpicture}
 \end{center}

@@ -19,32 +19,32 @@
     inner sep=7pt,minimum width=1.5cm,minimum height=0.65cm}}
   \node[relbox] (c) at (0,2) {Child};
   \node[relbox] (b) at (3.6,2) {Base};
-  \draw[umlherit,shorten >=2mm,shorten <=3mm] (c) -- (b);
+  \draw[umlherit] (c.east) -- (b.west);
   \node[anchor=south west,font=\scriptsize] at (0,2.42) {泛化};
 
   \node[relbox] (i) at (6,2) {Impl};
   \node[relbox] (it) at (9.6,2) {Interface};
-  \draw[umlrealize,shorten >=2mm,shorten <=3mm] (i) -- (it);
+  \draw[umlrealize] (i.east) -- (it.west);
   \node[anchor=south west,font=\scriptsize] at (6,2.42) {实现};
 
-  \node[relbox] (a) at (0,0) {A};
-  \node[relbox] (d) at (3.6,0) {B};
-  \draw[umldep,shorten >=2mm,shorten <=2mm] (a) -- (d);
+  \node[relbox] (a) at (0,0) {Consumer};
+  \node[relbox] (d) at (3.6,0) {Provider};
+  \draw[umldep] (a.east) -- (d.west);
   \node[anchor=south west,font=\scriptsize] at (0,0.42) {依赖};
 
-  \node[relbox] (e) at (6,0) {A};
-  \node[relbox] (f) at (9.6,0) {B};
-  \draw[umlassoc,shorten >=2mm,shorten <=2mm] (e) -- (f);
+  \node[relbox] (e) at (6,0) {Customer};
+  \node[relbox] (f) at (9.6,0) {Order};
+  \draw[umlassoc] (e.east) -- (f.west);
   \node[anchor=south west,font=\scriptsize] at (6,0.42) {关联};
 
-  \node[relbox] (g) at (0,-2) {A};
-  \node[relbox] (h) at (3.6,-2) {B};
-  \draw[umlaggregate,shorten >=2mm,shorten <=3mm] (g) -- (h);
+  \node[relbox] (g) at (0,-2) {Team};
+  \node[relbox] (h) at (3.6,-2) {Player};
+  \draw[umlaggregate] (h.west) -- (g.east);
   \node[anchor=south west,font=\scriptsize] at (0,-1.58) {聚合};
 
-  \node[relbox] (j) at (6,-2) {A};
-  \node[relbox] (k) at (9.6,-2) {B};
-  \draw[umlcomposite,shorten >=2mm,shorten <=3mm] (j) -- (k);
+  \node[relbox] (j) at (6,-2) {House};
+  \node[relbox] (k) at (9.6,-2) {Room};
+  \draw[umlcomposite] (k.west) -- (j.east);
   \node[anchor=south west,font=\scriptsize] at (6,-1.58) {组合};
 \end{tikzpicture}
 \end{center}

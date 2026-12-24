@@ -64,11 +64,13 @@ Extract Strategy & 算法独立变化并需要切换 & Context 原调用契约�
   \draw[umlherit] (regular) -- (rule);
   \draw[umlherit] (new) -- (rule);
   \draw[umldep] (rental.north) --
-    node[midway,left,fill=white,inner sep=1pt,font=\tiny]{priceRule}
+    node[midway,left=3pt,fill=white,inner sep=1.5pt,
+      font=\tiny]{priceRule}
     (rule.south);
-  \draw[umldep] (receipt) --
-    node[midway,above,fill=white,inner sep=1pt,font=\tiny]{amount()}
-    (rental);
+  \draw[umldep,rounded corners=2mm]
+    (receipt.south) -- ++(0,-0.45) -- ++(3,0) -- (rental.south)
+    node[pos=0.5,below=3pt,fill=white,inner sep=1.5pt,
+      font=\tiny]{amount()};
 \end{tikzpicture}
 \end{center}
 关键不是类图变复杂，而是新增价格规则时不再修改 Receipt 的多个出口。

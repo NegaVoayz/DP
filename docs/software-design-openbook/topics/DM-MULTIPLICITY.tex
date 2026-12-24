@@ -4,7 +4,7 @@
 \begin{compact}
 \setlist{itemsep=0pt,topsep=2pt,parsep=0pt}
 \setlength{\parskip}{2pt}
-\titlespacing*{\subsection}{0pt}{5pt}{2pt}
+\titlespacing*{\subsection}{0pt}{3pt}{1pt}
 \begin{answerbox}{30 秒答案}
 多重性回答：“一端的一个实例，在指定语境下可以与另一端几个实例关联？”把数字写在\textbf{被数的对象所在端}，并结合正常、扩展和历史场景验证。
 \end{answerbox}
@@ -12,51 +12,56 @@
 
 \subsection*{符号速查}
 \begin{center}
-\begin{tikzpicture}
-  \node[umlbox,font=\ttfamily\scriptsize] (a1) at (0,0) {A};
-  \node[umlbox,font=\ttfamily\scriptsize] (b1) at (1.5,0) {B};
-  \draw[umlassoc] (a1) --
-    node[pos=0.8,above,fill=white,inner sep=1pt,font=\scriptsize]{1}
-    node[pos=0.5,below,fill=white,inner sep=1pt,font=\scriptsize]{恰好一个}
-    (b1);
-  \node[umlbox,font=\ttfamily\scriptsize] (a2) at (4.1,0) {A};
-  \node[umlbox,font=\ttfamily\scriptsize] (b2) at (5.6,0) {B};
-  \draw[umlassoc] (a2) --
-    node[pos=0.8,above,fill=white,inner sep=1pt,font=\scriptsize]{0..1}
-    node[pos=0.5,below,fill=white,inner sep=1pt,font=\scriptsize]{零个或一个}
-    (b2);
-  \node[umlbox,font=\ttfamily\scriptsize] (a3) at (8.2,0) {A};
-  \node[umlbox,font=\ttfamily\scriptsize] (b3) at (9.7,0) {B};
-  \draw[umlassoc] (a3) --
-    node[pos=0.8,above,fill=white,inner sep=1pt,font=\scriptsize]{*}
-    node[pos=0.5,below,fill=white,inner sep=1pt,font=\scriptsize]{零个或多个}
-    (b3);
-  \node[umlbox,font=\ttfamily\scriptsize] (a4) at (12.3,0) {A};
-  \node[umlbox,font=\ttfamily\scriptsize] (b4) at (13.8,0) {B};
-  \draw[umlassoc] (a4) --
-    node[pos=0.8,above,fill=white,inner sep=1pt,font=\scriptsize]{1..*}
-    node[pos=0.5,below,fill=white,inner sep=1pt,font=\scriptsize]{一个或多个}
-    (b4);
+\begin{tikzpicture}[
+  sample/.style={umlbox,font=\ttfamily\scriptsize,inner sep=3pt,
+    minimum width=0.8cm,minimum height=0.65cm},
+  tag/.style={fill=white,inner sep=2pt,outer sep=1pt,
+    font=\scriptsize}]
+  \node[sample] (a1) at (-3.2,0) {A};
+  \node[sample] (b1) at (0,0) {B};
+  \draw[umlassoc] (a1.east) --
+    node[pos=0.12,above,tag]{1}
+    node[pos=0.48,above,tag]{恰好一个}
+    node[pos=0.88,above,tag]{1} (b1.west);
+  \node[sample] (a2) at (1.8,0) {A};
+  \node[sample] (b2) at (5,0) {B};
+  \draw[umlassoc] (a2.east) --
+    node[pos=0.12,above,tag]{1}
+    node[pos=0.48,above,tag]{零个或一个}
+    node[pos=0.88,above,tag]{0..1} (b2.west);
+  \node[sample] (a3) at (6.8,0) {A};
+  \node[sample] (b3) at (10,0) {B};
+  \draw[umlassoc] (a3.east) --
+    node[pos=0.12,above,tag]{1}
+    node[pos=0.48,above,tag]{零个或多个}
+    node[pos=0.88,above,tag]{*} (b3.west);
 
-  \node[umlbox,font=\ttfamily\scriptsize] (a5) at (0,-1.8) {A};
-  \node[umlbox,font=\ttfamily\scriptsize] (b5) at (1.5,-1.8) {B};
-  \draw[umlassoc] (a5) --
-    node[pos=0.8,above,fill=white,inner sep=1pt,font=\scriptsize]{0..n}
-    node[pos=0.5,below,fill=white,inner sep=1pt,font=\scriptsize]{零个到 n 个}
-    (b5);
-  \node[umlbox,font=\ttfamily\scriptsize] (a6) at (4.1,-1.8) {A};
-  \node[umlbox,font=\ttfamily\scriptsize] (b6) at (5.6,-1.8) {B};
-  \draw[umlassoc] (a6) --
-    node[pos=0.8,above,fill=white,inner sep=1pt,font=\scriptsize]{1..40}
-    node[pos=0.5,below,fill=white,inner sep=1pt,font=\scriptsize]{一到四十个}
-    (b6);
-  \node[umlbox,font=\ttfamily\scriptsize] (a7) at (8.2,-1.8) {A};
-  \node[umlbox,font=\ttfamily\scriptsize] (b7) at (9.7,-1.8) {B};
-  \draw[umlassoc] (a7) --
-    node[pos=0.8,above,fill=white,inner sep=1pt,font=\scriptsize]{3,5,8}
-    node[pos=0.5,below,fill=white,inner sep=1pt,font=\scriptsize]
-      {三个、五个或八个}
-    (b7);
+  \node[sample] (a4) at (-3.2,-1.45) {A};
+  \node[sample] (b4) at (0,-1.45) {B};
+  \draw[umlassoc] (a4.east) --
+    node[pos=0.12,above,tag]{1}
+    node[pos=0.48,above,tag]{一个或多个}
+    node[pos=0.88,above,tag]{1..*} (b4.west);
+  \node[sample] (a5) at (1.8,-1.45) {A};
+  \node[sample] (b5) at (5,-1.45) {B};
+  \draw[umlassoc] (a5.east) --
+    node[pos=0.12,above,tag]{1}
+    node[pos=0.48,above,tag]{零个到 n 个}
+    node[pos=0.88,above,tag]{0..n} (b5.west);
+  \node[sample] (a6) at (6.8,-1.45) {A};
+  \node[sample] (b6) at (10,-1.45) {B};
+  \draw[umlassoc] (a6.east) --
+    node[pos=0.12,above,tag]{1}
+    node[pos=0.48,above,tag]{一到四十个}
+    node[pos=0.88,above,tag]{1..40} (b6.west);
+
+  \node[sample] (a7) at (-3.8,-2.9) {A};
+  \node[sample] (b7) at (0.8,-2.9) {B};
+  \draw[umlassoc] (a7.east) --
+    node[pos=0.12,above,tag]{1}
+    node[pos=0.5,above,tag,text width=2.2cm,align=center]
+      {三个、五个\\或八个}
+    node[pos=0.9,above,tag]{3,5,8} (b7.west);
 \end{tikzpicture}
 \end{center}
 
@@ -76,43 +81,42 @@
 
 \subsection*{物业报修示例}
 \begin{center}
-\begin{tikzpicture}
-  \node[umlclass,font=\ttfamily\scriptsize] (repair) at (0,1.2) {报修单};
-  \node[umlclass,font=\ttfamily\scriptsize] (complaint) at (3.8,1.2) {
-    投诉};
-  \node[umlclass,font=\ttfamily\scriptsize] (dispatch) at (0,-0.8) {
-    调度记录};
-  \node[umlclass,font=\ttfamily\scriptsize] (activity) at (3.8,-0.8) {
-    维修活动};
-  \node[umlclass,font=\ttfamily\scriptsize] (worker) at (-3.8,-0.8) {
-    维修工};
-  \node[umlclass,font=\ttfamily\scriptsize] (category) at (-3.8,-2.8) {
-    故障类别};
-  \draw[umlassoc] (repair.west) to[bend right=28]
-    node[pos=0.22,left,fill=white,inner sep=1pt,font=\scriptsize]{1}
-    node[pos=0.5,left,fill=white,inner sep=1pt,font=\scriptsize]{调度历史}
-    node[pos=0.78,left,fill=white,inner sep=1pt,font=\scriptsize]{0..*}
-    (dispatch.west);
-  \draw[umlassoc] (repair.east) to[bend left=28]
-    node[pos=0.22,right,fill=white,inner sep=1pt,font=\scriptsize]{1}
-    node[pos=0.5,right,fill=white,inner sep=1pt,font=\scriptsize]{当前活动}
-    node[pos=0.78,right,fill=white,inner sep=1pt,font=\scriptsize]{0..1}
-    (dispatch.east);
-  \draw[umlassoc] (dispatch) --
-    node[pos=0.5,above,fill=white,inner sep=1pt,font=\scriptsize]{执行历史}
-    node[pos=0.22,below,fill=white,inner sep=1pt,font=\scriptsize]{1}
-    node[pos=0.78,below,fill=white,inner sep=1pt,font=\scriptsize]{0..*}
-    (activity);
-  \draw[umlassoc] (worker) --
-    node[pos=0.5,right,fill=white,inner sep=1pt,font=\scriptsize]{能处理}
-    node[pos=0.25,left,fill=white,inner sep=1pt,font=\scriptsize]{0..*}
-    node[pos=0.75,left,fill=white,inner sep=1pt,font=\scriptsize]{0..*}
-    (category);
-  \draw[umlassoc] (repair) --
-    node[pos=0.5,above,fill=white,inner sep=1pt,font=\scriptsize]{收到}
-    node[pos=0.22,below,fill=white,inner sep=1pt,font=\scriptsize]{1}
-    node[pos=0.78,below,fill=white,inner sep=1pt,font=\scriptsize]{0..*}
-    (complaint);
+\begin{tikzpicture}[
+  class/.style={umlclass,font=\ttfamily\scriptsize,inner sep=3pt,
+    minimum width=1.6cm,minimum height=0.7cm},
+  tag/.style={fill=white,inner sep=2pt,outer sep=1pt,
+    font=\scriptsize}]
+  \node[class] (repair) at (0,1.4) {报修单};
+  \node[class] (complaint) at (4.6,1.4) {投诉};
+  \node[class] (dispatch) at (0,-0.6) {调度记录};
+  \node[class] (activity) at (4.6,-0.6) {维修活动};
+  \node[class] (worker) at (-4.6,-0.6) {维修工};
+  \node[class] (category) at (-4.6,-2.2) {故障类别};
+  \draw[umlassoc] (repair.south) --
+    node[pos=0.16,right,tag]{1}
+    node[pos=0.5,right,tag]{调度历史}
+    node[pos=0.84,right,tag]{0..*}
+    (dispatch.north);
+  \draw[umlassoc] (repair.south east) --
+    node[pos=0.18,above,tag]{1}
+    node[pos=0.5,above,tag]{当前活动}
+    node[pos=0.82,above,tag]{0..1}
+    (activity.north west);
+  \draw[umlassoc] (dispatch.east) --
+    node[pos=0.18,above,tag]{1}
+    node[pos=0.5,above,tag]{执行历史}
+    node[pos=0.82,above,tag]{0..*}
+    (activity.west);
+  \draw[umlassoc] (worker.south) --
+    node[pos=0.16,left,tag]{0..*}
+    node[pos=0.5,left,tag]{能处理}
+    node[pos=0.84,left,tag]{0..*}
+    (category.north);
+  \draw[umlassoc] (repair.east) --
+    node[pos=0.18,above,tag]{1}
+    node[pos=0.5,above,tag]{收到}
+    node[pos=0.82,above,tag]{0..*}
+    (complaint.west);
 \end{tikzpicture}
 \end{center}
 

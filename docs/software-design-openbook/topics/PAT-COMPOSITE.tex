@@ -38,11 +38,11 @@ Composite 用树形结构表达\Term{部分--整体}，使客户端对单个对�
       font=\scriptsize]{统一使用} (component);
   \draw[umlherit] (leaf.north) -- (component.south west);
   \draw[umlherit] (composite.north) -- (component.south east);
-  \draw[umlaggregate] (composite.east) --
-    ++(0.8,0) |- node[pos=0.25,above,fill=white,inner sep=1.5pt,
-      font=\scriptsize]{0..*}
-    node[pos=0.75,above,fill=white,inner sep=1.5pt,
-      font=\scriptsize]{children} (component.east);
+  \draw[umlaggregate] (component.east) -- (5.3,1.1) -- (5.3,-0.9)
+    -- node[pos=0.5,above,fill=white,inner sep=1.5pt,
+      font=\scriptsize]{children}
+    node[pos=0.8,below,fill=white,inner sep=1.5pt,
+      font=\scriptsize]{0..*} (composite.east);
 \end{tikzpicture}
 \end{center}
 

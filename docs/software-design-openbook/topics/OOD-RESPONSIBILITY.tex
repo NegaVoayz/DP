@@ -19,30 +19,31 @@
 
 \subsection*{物业报修：assignWorker 协作}
 \begin{center}
-\begin{tikzpicture}[x=1cm,y=0.5cm,font=\scriptsize,node distance=6mm]
-  \node[umlbox,font=\ttfamily\scriptsize]
-    (controller) at (0,0) {1 : RepairController};
-  \node[umlbox,font=\ttfamily\scriptsize]
-    (rr) at (3.8,0) {r : RepairRepository};
-  \node[umlbox,font=\ttfamily\scriptsize]
-    (wr) at (7.6,0) {w : WorkerRepository};
-  \node[umlbox,font=\ttfamily\scriptsize]
-    (repair) at (11,0) {2 : Repair};
-  \node[umlbox,font=\ttfamily\scriptsize]
-    (dispatch) at (14,0) {3 : Dispatch};
-  \draw[life] (controller.south) -- (0,-4.6);
-  \draw[life] (rr.south) -- (3.8,-4.6);
-  \draw[life] (wr.south) -- (7.6,-4.6);
-  \draw[life] (repair.south) -- (11,-4.6);
-  \draw[life] (dispatch.south) -- (14,-4.6);
-  \draw[msg] (0,-1.0) -- node[midway,above,fill=white,
-    inner sep=1pt,font=\tiny]{find repair} (3.8,-1.0);
-  \draw[msg] (0,-2.0) -- node[pos=0.25,above,fill=white,
-    inner sep=1pt,font=\tiny]{find worker} (7.6,-2.0);
-  \draw[msg] (0,-3.0) -- node[pos=0.52,above,fill=white,
-    inner sep=1pt,font=\tiny]{assign(dispatcher, worker)} (11,-3.0);
-  \draw[msg] (11,-4.0) -- node[midway,above,fill=white,
-    inner sep=1pt,font=\tiny]{create; addDispatch} (14,-4.0);
+\begin{tikzpicture}[x=1cm,y=0.75cm,font=\scriptsize]
+  \node[umlbox,font=\ttfamily\scriptsize,text width=2.7cm,align=center]
+    (controller) at (0,0) {1 : Repair\\Controller};
+  \node[umlbox,font=\ttfamily\scriptsize,text width=2.7cm,align=center]
+    (rr) at (3.6,0) {r : Repair\\Repository};
+  \node[umlbox,font=\ttfamily\scriptsize,text width=2.7cm,align=center]
+    (wr) at (7.2,0) {w : Worker\\Repository};
+  \node[umlbox,font=\ttfamily\scriptsize,text width=2.7cm,align=center]
+    (repair) at (10.8,0) {2 : Repair};
+  \node[umlbox,font=\ttfamily\scriptsize,text width=2.7cm,align=center]
+    (dispatch) at (14.4,0) {3 : Dispatch};
+  \draw[life] (controller.south) -- (0,-5.6);
+  \draw[life] (rr.south) -- (3.6,-5.6);
+  \draw[life] (wr.south) -- (7.2,-5.6);
+  \draw[life] (repair.south) -- (10.8,-5.6);
+  \draw[life] (dispatch.south) -- (14.4,-5.6);
+  \draw[msg] (0,-1.2) -- node[midway,above,fill=white,
+    inner sep=2pt,font=\scriptsize]{find repair} (3.6,-1.2);
+  \draw[msg] (0,-2.4) -- node[midway,above,fill=white,
+    inner sep=2pt,font=\scriptsize]{find worker} (7.2,-2.4);
+  \draw[msg] (0,-3.6) -- node[midway,above,fill=white,
+    inner sep=2pt,font=\scriptsize]{assign(dispatcher, worker)}
+    (10.8,-3.6);
+  \draw[msg] (10.8,-4.8) -- node[midway,above,fill=white,
+    inner sep=2pt,font=\scriptsize]{create; addDispatch} (14.4,-4.8);
 \end{tikzpicture}
 \end{center}
 
@@ -55,14 +56,17 @@
   \item \textbf{MaintenanceActivity}：记录一次维修的起止、内容和参与人。
 \end{itemize}
 
+\clearpage
 \subsection*{领域模型与设计类图的区别}
 \begin{center}
 \begin{tikzpicture}[font=\scriptsize,node distance=6mm]
-  \node[umlclass,label={[anchor=north]领域模型}] (concept) at (0,0) {
+  \node[umlclass] (concept) at (0,0) {
     Repair\nodepart{two}报修时间\\状态};
-  \node[umlclass3,label={[anchor=north]设计类图}] (design) at (6.4,0) {
+  \node[umlclass3] (design) at (6.4,0) {
     Repair\nodepart{two}-id : RepairId\\-status : Status
     \nodepart{three}+assign(d, w)\\+activeDispatch()};
+  \node[font=\scriptsize\bfseries,above=4pt of concept.north] {领域模型};
+  \node[font=\scriptsize\bfseries,above=4pt of design.north] {设计类图};
   \node[font=\tiny,anchor=north] at (0,-0.9) {关联与多重性};
 \end{tikzpicture}
 \end{center}

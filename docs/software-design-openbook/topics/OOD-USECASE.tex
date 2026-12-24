@@ -40,41 +40,35 @@
 
 \subsection*{用户故事速记}
 \begin{center}
-\begin{tikzpicture}[font=\scriptsize,node distance=2mm]
-  \node[umlbox] (owner) at (0,0.6) {业主};
-  \node[umlbox] (dispatcher) at (0,-0.6) {调度员};
-  \node[umlbox] (worker) at (0,-1.8) {维修工};
-  \node[draw,rectangle,minimum width=8.2cm,minimum height=3.5cm,
+\begin{tikzpicture}[font=\scriptsize]
+  \node[umlbox] (owner) at (0,1.2) {业主};
+  \node[umlbox] (worker) at (0,0) {维修工};
+  \node[umlbox] (dispatcher) at (0,-1.2) {调度员};
+  \node[draw,rectangle,minimum width=8.2cm,minimum height=5.0cm,
     label={[anchor=north west]north west:物业报修系统}]
-    (boundary) at (5.2,-0.6) {};
+    (boundary) at (5.2,-0.3) {};
   \node[draw,rounded corners=9pt,minimum width=2.1cm,
-    minimum height=0.52cm] (register)
-    at (3.8,0.55) {登记报修};
+    minimum height=0.52cm] (register) at (3.7,1.2) {登记报修};
   \node[draw,rounded corners=9pt,minimum width=2.1cm,
-    minimum height=0.52cm] (process)
-    at (6.7,0) {处理报修};
+    minimum height=0.52cm] (process) at (6.7,0) {处理报修};
   \node[draw,rounded corners=9pt,minimum width=2.1cm,
-    minimum height=0.52cm] (assign)
-    at (3.8,-0.65) {安排维修};
+    minimum height=0.52cm] (assign) at (3.7,-1.2) {安排维修};
   \node[draw,rounded corners=9pt,minimum width=2.1cm,
-    minimum height=0.52cm] (rate)
-    at (6.7,-1.05) {提交评价};
-  \draw[umlassoc,shorten >=2mm,shorten <=2mm]
-    (owner.east) -- (register.west);
-  \draw[umlassoc,shorten >=2mm,shorten <=2mm,rounded corners=2mm]
-    (owner.north east) -- (2.55,1.0) -- (2.55,-1.75)
-    -- (6.7,-1.75) -- (rate.south);
-  \draw[umlassoc,shorten >=2mm,shorten <=2mm]
-    (dispatcher.east) -- (assign.west);
-  \draw[umlassoc,shorten >=2mm,shorten <=2mm,rounded corners=2mm]
-    (worker.east) -- (1.8,-1.8) -- (1.8,-1.45)
-    -- (5.35,-1.45) -- (5.35,0) -- (process.west);
-  \draw[umldep,shorten >=2mm,shorten <=2mm,rounded corners=2mm]
-    (process.west) -- (5.25,0) -- (5.25,-1.2) --
-    node[midway,above,font=\tiny]{<<include>>} (3.8,-1.2) --
-    (assign.south);
+    minimum height=0.52cm] (rate) at (6.7,-2.0) {提交评价};
+  \draw[umlassoc] (owner.east) -- (register.west);
+  \draw[umlassoc] (worker.east) -- (process.west);
+  \draw[umlassoc] (dispatcher.east) -- (assign.west);
+  \draw[umlassoc,rounded corners=2mm]
+    (owner.north) -- (0,2.7) -- (9.7,2.7)
+    -- (9.7,-2.0) -- (rate.east);
+  \draw[umldep,rounded corners=2mm]
+    (process.south) -- (6.7,-0.6) -- (3.7,-0.6) -- (assign.north)
+    node[pos=0.5,below=3pt,fill=white,inner sep=1.5pt,
+      font=\scriptsize]{<<include>>};
 \end{tikzpicture}
 \end{center}
+\clearpage
+\subsection*{用户故事的用法}
 用户故事是较小的价值片段，细节通过对话澄清，用验收标准确认完成；不能代替完整用例流程。
 
 \noindent include 从基础用例指向复用行为；extend 从条件扩展指向基础用例。

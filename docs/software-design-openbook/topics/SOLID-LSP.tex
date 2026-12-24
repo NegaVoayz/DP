@@ -22,20 +22,24 @@
 \begin{tikzpicture}[font=\scriptsize,node distance=0.4cm]
   \node[umlclass] (rectangle) at (0,0) {
     Rectangle\nodepart{two}+setWidth(w)\\+setHeight(h)\\+area()};
+  \node[font=\bfseries,above=0.45cm of rectangle.north]
+    {反例：两个独立类，无继承关系};
   \node[umlbox] (square) at (3.3,0) {Square};
   \node[align=left,font=\scriptsize] at (6.6,-0.35) {
     setWidth(5); setHeight(4)\\
     Rectangle: area = 20\\
     Square: area = 16};
 
-  \node[umlbox] (shape) at (1.8,-2.65) {Shape};
-  \node[umlbox] (rectangle2) at (0,-3.65) {Rectangle};
-  \node[umlbox] (square2) at (3.6,-3.65) {Square};
-  \node[umlbox] (customer) at (6.3,-2.65) {Customer};
+  \node[umlbox] (shape) at (1.8,-3.0) {Shape};
+  \node[font=\bfseries,above=0.45cm of shape.north]
+    {正例：共同继承 Shape};
+  \node[umlbox] (rectangle2) at (0,-4.05) {Rectangle};
+  \node[umlbox] (square2) at (3.6,-4.05) {Square};
+  \node[umlbox] (customer) at (6.3,-3.0) {Customer};
   \draw[umlherit] (rectangle2.north) -- (shape.south west);
   \draw[umlherit] (square2.north) -- (shape.south east);
   \draw[umldep] (customer.west) --
-    node[above,pos=0.5,fill=white,inner sep=1pt]{area()} (shape.east);
+    node[above,pos=0.5,fill=white,inner sep=2pt]{area()} (shape.east);
 \end{tikzpicture}
 \end{center}
 正例只承诺只读面积；可变矩形与正方形的构造约束由各自实现负责。

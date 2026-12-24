@@ -27,39 +27,35 @@ SSD 针对用例的一个场景，把系统作为黑盒，只画外部 Actor 与
 
 \subsection*{物业报修 SSD 示例}
 \begin{center}
-\begin{tikzpicture}[x=1cm,y=0.7cm,font=\scriptsize]
+\begin{tikzpicture}[x=1cm,y=0.8cm,font=\small]
   \node[font=\small] (actor) at (0,0) {调度员};
   \node[font=\small] (system) at (10,0) {System};
-  \draw[life] (actor.south) -- (0,-8.0);
-  \draw[life] (system.south) -- (10,-8.0);
+  \draw[life] (actor.south) -- (0,-8.5);
+  \draw[life] (system.south) -- (10,-8.5);
   \draw[msg] (0,-1.0) -- node[midway,above,fill=white,
-    inner sep=1pt,font=\tiny]{
-    registerRepair(content, source, reporter)} (10,-1.0);
-  \draw[ret] (10,-1.7) -- node[midway,below,fill=white,
-    inner sep=1pt,font=\tiny]{repairId} (0,-1.7);
+    inner sep=1pt]{registerRepair(content, source, reporter)} (10,-1.0);
+  \draw[ret] (10,-1.75) -- node[midway,below,fill=white,
+    inner sep=1pt]{repairId} (0,-1.75);
   \draw[msg] (0,-2.5) -- node[midway,above,fill=white,
-    inner sep=1pt,font=\tiny]{
-    recommendWorkers(repairId, categoryId)} (10,-2.5);
-  \draw[ret] (10,-3.2) -- node[midway,below,fill=white,
-    inner sep=1pt,font=\tiny]{workerList} (0,-3.2);
+    inner sep=1pt]{recommendWorkers(repairId, categoryId)} (10,-2.5);
+  \draw[ret] (10,-3.25) -- node[midway,below,fill=white,
+    inner sep=1pt]{workerList} (0,-3.25);
   \draw[msg] (0,-4.0) -- node[midway,above,fill=white,
-    inner sep=1pt,font=\tiny]{
-    assignWorker(repairId, workerId)} (10,-4.0);
-  \draw[ret] (10,-4.7) -- node[midway,below,fill=white,
-    inner sep=1pt,font=\tiny]{dispatchResult} (0,-4.7);
+    inner sep=1pt]{assignWorker(repairId, workerId)} (10,-4.0);
+  \draw[ret] (10,-4.75) -- node[midway,below,fill=white,
+    inner sep=1pt]{dispatchResult} (0,-4.75);
   \draw[msg] (0,-5.5) -- node[midway,above,fill=white,
-    inner sep=1pt,font=\tiny]{
-    startActivity(dispatchId)} (10,-5.5);
-  \draw[ret] (10,-6.2) -- node[midway,below,fill=white,
-    inner sep=1pt,font=\tiny]{activityId} (0,-6.2);
+    inner sep=1pt]{startActivity(dispatchId)} (10,-5.5);
+  \draw[ret] (10,-6.25) -- node[midway,below,fill=white,
+    inner sep=1pt]{activityId} (0,-6.25);
   \draw[msg] (0,-7.0) -- node[midway,above,fill=white,
-    inner sep=1pt,font=\tiny]{
-    finishActivity(activityId, result)} (10,-7.0);
-  \draw[ret] (10,-7.7) -- node[midway,below,fill=white,
-    inner sep=1pt,font=\tiny]{recorded} (0,-7.7);
+    inner sep=1pt]{finishActivity(activityId, result)} (10,-7.0);
+  \draw[ret] (10,-7.75) -- node[midway,below,fill=white,
+    inner sep=1pt]{recorded} (0,-7.75);
 \end{tikzpicture}
 \end{center}
 
+\clearpage
 \subsection*{绘图规范}
 \begin{itemize}
   \item 时间向下；实线表示输入消息，虚线表示返回数据。
