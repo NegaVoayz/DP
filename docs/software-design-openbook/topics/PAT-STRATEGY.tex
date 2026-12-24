@@ -23,15 +23,24 @@ Strategy 适用于\Term{同一目标拥有多种可替换算法}的场景。Cont
   \item \Term{Client}：选择并装配具体策略，选择责任被转移而非消失。
 \end{itemize}
 
-\begin{uml}
-Context : -strategy : Strategy
-Context : +setStrategy(s)
-Context : +contextInterface()
-Strategy : +algorithmInterface()
-Strategy <|.. ConcreteStrategyA
-Strategy <|.. ConcreteStrategyB
-Context o--> Strategy : 委托
-\end{uml}
+\begin{center}
+\begin{tikzpicture}[font=\scriptsize]
+  \node[umlclass3, text width=3.25cm] (context) at (0,0)
+    {Context\nodepart{two}-strategy : Strategy
+      \nodepart{three}+setStrategy(s)\\+contextInterface()};
+  \node[umlclass3, text width=3.75cm] (strategy) at (4.85,0)
+    {Strategy\nodepart{two}\nodepart{three}+algorithmInterface()};
+  \node[umlclass3, text width=3.65cm] (a) at (2.55,-1.7)
+    {ConcreteStrategyA\nodepart{two}\nodepart{three}+algorithmInterface()};
+  \node[umlclass3, text width=3.65cm] (b) at (7.15,-1.7)
+    {ConcreteStrategyB\nodepart{two}\nodepart{three}+algorithmInterface()};
+  \draw[umlassoc] (context) --
+    node[pos=0.2,above]{1} node[pos=0.8,above]{0..1}
+    node[midway,below]{strategy} (strategy);
+  \draw[umlrealize] (a) --  (strategy);
+  \draw[umlrealize] (b) --  (strategy);
+\end{tikzpicture}
+\end{center}
 
 \subsection*{答题步骤}
 \begin{enumerate}

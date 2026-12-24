@@ -24,12 +24,27 @@
 模式图至少画出：客户端依赖的\Term{抽象/接口}、实现该抽象的\Term{具体类}，以及\Term{持有并委托}的关系。选型不是目的；
   要说明哪种变化被隔离、新增时修改哪一处。
 
-\begin{uml}
-Client --> Abstraction : 只依赖抽象
-Abstraction <|.. ConcreteA
-Abstraction <|.. ConcreteB
-Context o--> Abstraction : 持有、委托
-\end{uml}
+\begin{center}
+\begin{tikzpicture}[font=\scriptsize]
+  \node[umlclass3, text width=2.15cm] (client) at (0,0)
+    {Client\nodepart{two}\nodepart{three}};
+  \node[umlclass3, text width=2.35cm] (abstraction) at (3.65,0)
+    {Abstraction\nodepart{two}\nodepart{three}};
+  \node[umlclass3, text width=2.15cm] (a) at (3.65,-1.55)
+    {ConcreteA\nodepart{two}\nodepart{three}};
+  \node[umlclass3, text width=2.15cm] (b) at (6.95,-1.55)
+    {ConcreteB\nodepart{two}\nodepart{three}};
+  \node[umlclass3, text width=3.25cm] (context) at (0,-1.55)
+    {Context\nodepart{two}-strategy : Abstraction
+      \nodepart{three}+contextInterface()};
+  \draw[umldep] (client) -- node[above]{uses} (abstraction);
+  \draw[umlrealize] (a) --  (abstraction);
+  \draw[umlrealize] (b) --  (abstraction);
+  \draw[umlassoc] (context) --
+    node[pos=0.18,above]{1} node[pos=0.82,above]{0..1}
+    node[midway,below]{strategy} (abstraction);
+\end{tikzpicture}
+\end{center}
 
 \subsection*{答题步骤}
 \begin{enumerate}

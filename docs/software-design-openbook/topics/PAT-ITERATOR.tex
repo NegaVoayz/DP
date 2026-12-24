@@ -24,16 +24,30 @@ Iterator 把\Term{遍历职责从聚合对象中分离}，让客户端只依赖�
   \item \Term{Client}：只使用 Iterator，不知道聚合的内部表示。
 \end{itemize}
 
-\begin{uml}
-Aggregate~T~ : +iterator() Iterator~T~
-Iterator~T~ : +hasNext() boolean
-Iterator~T~ : +next() T
-Aggregate~T~ <|.. ConcreteAggregate~T~
-Iterator~T~ <|.. ConcreteIterator~T~
-ConcreteAggregate~T~ ..> ConcreteIterator~T~ : create
-ConcreteIterator~T~ --> ConcreteAggregate~T~ : 读取数据
-Client --> Iterator~T~ : 遍历
-\end{uml}
+\begin{center}
+\begin{tikzpicture}[font=\scriptsize]
+  \node[umlclass3, text width=2.95cm] (aggregate) at (0,0)
+    {Aggregate<T>\nodepart{two}\nodepart{three}
+      +iterator() : Iterator<T>};
+  \node[umlclass3, text width=2.95cm] (iterator) at (5.15,0)
+    {Iterator<T>\nodepart{two}\nodepart{three}
+      +hasNext() : boolean\\+next() : T};
+  \node[umlbox] (client) at (2.575,1.35) {Client};
+  \node[umlclass3, text width=3.35cm] (ca) at (0,-1.7)
+    {ConcreteAggregate<T>\nodepart{two}-items
+      \nodepart{three}+iterator()};
+  \node[umlclass3, text width=3.35cm] (ci) at (5.15,-1.7)
+    {ConcreteIterator<T>\nodepart{two}-index : int
+      \nodepart{three}+hasNext()\\+next()};
+  \draw[umlrealize] (ca) -- (aggregate);
+  \draw[umlrealize] (ci) -- (iterator);
+  \draw[umldep] ([yshift=4pt]ca.east) --
+    node[above]{创建} ([yshift=4pt]ci.west);
+  \draw[umlassoc] ([yshift=-4pt]ci.west) --
+    node[below]{遍历数据} ([yshift=-4pt]ca.east);
+  \draw[umldep] (client) -- node[above right]{使用} (iterator);
+\end{tikzpicture}
+\end{center}
 
 \subsection*{答题步骤}
 \begin{enumerate}

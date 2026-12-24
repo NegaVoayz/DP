@@ -23,17 +23,26 @@ Observer 用于\Term{一个对象状态变化时，自动通知并更新一组�
   \item \Term{ConcreteObserver}：实现更新，通常持有 ConcreteSubject 引用。
 \end{itemize}
 
-\begin{uml}
-Subject : -observers : List~Observer~
-Subject : +attach(o)
-Subject : +detach(o)
-Subject : +notify()
-Observer : +update()
-Subject <|-- ConcreteSubject
-Observer <|-- ConcreteObserver
-Subject o--> Observer : 注册、通知
-ConcreteObserver --> ConcreteSubject : 读取状态
-\end{uml}
+\begin{center}
+\begin{tikzpicture}[font=\scriptsize]
+  \node[umlclass3, text width=3.15cm] (subject) at (0,0)
+    {Subject\nodepart{two}-observers : List~Observer~
+      \nodepart{three}+attach(o)\\+detach(o)\\+notify()};
+  \node[umlclass3, text width=2.95cm] (observer) at (5.05,0)
+    {Observer\nodepart{two}\nodepart{three}+update()};
+  \node[umlclass3, text width=3.15cm] (cs) at (0,-1.8)
+    {ConcreteSubject\nodepart{two}-state
+      \nodepart{three}+getState()};
+  \node[umlclass3, text width=3.25cm] (co) at (5.05,-1.8)
+    {ConcreteObserver\nodepart{two}-subject : ConcreteSubject
+      \nodepart{three}+update()};
+  \draw[umlherit] (cs) --  (subject);
+  \draw[umlrealize] (co) -- (observer);
+  \draw[umlassoc] (subject) --
+    node[above]{observers 0..*} (observer);
+  \draw[umldep] (co) -- node[below]{读取状态} (cs);
+\end{tikzpicture}
+\end{center}
 
 \subsection*{答题步骤}
 \begin{enumerate}
