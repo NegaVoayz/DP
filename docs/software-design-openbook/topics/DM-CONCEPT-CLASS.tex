@@ -16,6 +16,70 @@
   \item \textbf{名词短语分析}：从用例和需求描述中列候选，再逐项分类和筛选。
 \end{enumerate}
 
+\subsection*{概念类分类清单（补全）}
+分类是找候选的检查表，不是“列出的每个名词都必须建类”。仍要用身份、历史、规则和当前范围筛选。
+\begin{itemize}
+  \item \textbf{交易与交易记录}：销售、付款、租赁、退货是交易；销售单、支付记录、退货记录是交易记录。若每次发生要单独编号、审计或查询，记录本%
+  身就是概念类。
+  \item \textbf{何处与地点}：门店、仓库、中转站、出发地、目的地、登记台属于地点或业务场所。“何处”还要问交易在哪里发生、由哪个网点受理、货物%
+  当前位于哪里。
+  \item \textbf{金融手段}：现金、信用卡、支票、银行卡、电子支付账户等。若支付方式影响手续费、有效期、授权或退款规则，可建类；只有简单枚举时可%
+  作属性。
+  \item \textbf{容器}：购物车、订单、库存容器、包裹容器等。容器及其内容物若需要独立身份、生命周期或业务规则，分别建模；不要仅因“里面装着东西%
+  ”就机械使用聚合或组合。
+  \item \textbf{进度、计划、手册与文档}：进度表、运输计划、维修手册、合同、说明书等。若文档会被版本化、审批、签署、引用或独立查询，建类；若只%
+  是界面展示，通常不建。
+  \item \textbf{描述与实例}：ProductSpecification 描述一类产品，Item 描述一台具体产品；FlightSchedule%
+   描述计划，Flight 描述一次实际执行。共享说明放描述类，个别事实放实例类。
+\end{itemize}
+
+\subsection*{收据、报表何时建类}
+\begin{itemize}
+  \item 收据若只是由销售记录即时计算并打印的输出，可不建类；若有收据编号、开具时间、开具人、税控信息、补开或作废规则，并且需要单独查询和保留，则%
+  \textbf{Receipt 应建类}。
+  \item 报表若只是随时可从明细重算的查询结果，通常不建类；若有报表定义、生成批次、期间、口径、快照或归档审计要求，则把报表实体或报表运行记录建类。
+  \item 判断问句：用户要查询的是“这次业务本身”，还是“系统临时算出的展示结果”？前者建类，后者优先由已有记录推导。
+\end{itemize}
+
+\subsection*{Item / ProductSpecification 完整案例}
+POS 销售中，ProductSpecification 表示“某型号商品的共用说明”，Item 表示“一台具有序列号的具体商品”。商品描述、厂家、标准型号等%
+共享信息只放在 ProductSpecification；序列号、购入日期、当前存放位置等个别事实放在 Item。
+\begin{center}
+\begin{tikzpicture}[
+  class/.style={umlclass,font=\ttfamily\scriptsize,inner sep=3pt,
+    minimum width=2.2cm},
+  tag/.style={fill=white,inner sep=2pt,outer sep=1pt,
+    font=\scriptsize}]
+  \node[class] (spec) at (0,1.4) {
+    ProductSpecification\nodepart{two}description\\currentPrice};
+  \node[class] (item) at (0,-1.2) {
+    Item\nodepart{two}serialNumber};
+  \node[class] (line) at (6,-1.2) {
+    SaleLineItem\nodepart{two}quantity\\unitPrice};
+  \draw[umlassoc] (spec) --
+    node[pos=0.2,left,fill=white,inner sep=1pt,font=\scriptsize]{1}
+    node[pos=0.5,right,fill=white,inner sep=1pt,font=\scriptsize]{被描述}
+    node[pos=0.8,right,fill=white,inner sep=1pt,font=\scriptsize]{0..*}
+    (item);
+  \draw[umlassoc] (line.north west) --
+    node[pos=0.25,above,fill=white,inner sep=1pt,font=\scriptsize]{0..*}
+    node[pos=0.5,above,fill=white,inner sep=1pt,font=\scriptsize]{报价依据}
+    node[pos=0.75,above,fill=white,inner sep=1pt,font=\scriptsize]{1}
+    (spec.south east);
+\end{tikzpicture}
+\end{center}
+\begin{itemize}
+  \item \textbf{序列号}：两台同型号电视的 description 相同，但 serialNumber 不同，是两个 Item 实例。
+  \item \textbf{共享描述}：修改 ProductSpecification.description 后，所有对应 Item 引用同一份说明，避%
+  免逐台复制。
+  \item \textbf{避免复制}：Item 不重复保存厂家、型号说明和通用规格；否则同一事实会出现多处更新和不一致。
+  \item \textbf{售罄仍保留}：某型号当前可售数量为 0，只说明没有现货，不代表删除 ProductSpecification 或已售 %
+  Item；历史销售仍要能追溯到它们。
+  \item \textbf{历史价格}：ProductSpecification.currentPrice 可以随调价改变；%
+  SaleLineItem.unitPrice 保存成交当时的单价快照，历史销售总额不能随当前价格变化。
+  \item \textbf{航班计划与实际航班}：FlightSchedule 保存计划航班、计划时刻和周期；Flight 保存某日实际执行的航班及实际出%
+  发、到达时间。计划可以取消或改期，已执行航班及其历史事实仍保留。
+\end{itemize}
 \subsection*{保留为概念类的信号}
 \begin{itemize}
   \item 实例可被单独识别，身份不随属性变化而改变。
@@ -38,7 +102,7 @@
   \node[class] (activity) at (0,1) {
     维修活动\nodepart{two}开始\\结束\\处理内容};
   \node[class] (worker) at (4,1) {
-    维修工\nodepart{two}工号\\姓名};
+    维修工\nodepart{two}工号\\姓名\\费率 : Money};
   \node[font=\scriptsize\bfseries,anchor=east] at (-4.9,-2)
     {外部系统};
   \node[font=\scriptsize\bfseries] at (2,-0.6) {值对象};
@@ -57,8 +121,7 @@
     node[pos=0.5,right,tag]{支付} (external.north);
   \draw[umlassoc] (activity.south) --
     node[pos=0.5,right,tag]{使用} (period.north);
-  \draw[umlassoc] (worker.south) --
-    node[pos=0.5,right,tag]{计酬} (money.north);
+
 \end{tikzpicture}
 \end{center}
 

@@ -50,6 +50,32 @@
   \item 用正常流程、扩展流程和查询逐条验证。
 \end{enumerate}
 
+
+\subsection*{分析/设计辨析：做什么 $\rightarrow$ 怎么做 $\rightarrow$ 产物}
+\begin{enumerate}
+  \item 分析回答“做什么／Do the right thing”，输出领域概念、关系、属性与用例。
+  \item 设计回答“如何做／Do the thing right”，输出软件类、方法签名、类型、可见性与接口。
+  \item OOA/OOD 从对象与概念分解；结构化方法从功能与过程分解。
+  \item 两者迭代且边界模糊：用例 $\rightarrow$ 领域模型 $\rightarrow$ 交互图 $\rightarrow$ 设计类图。
+\end{enumerate}
+
+\subsection*{架构取舍：收益 $\rightarrow$ 代价 $\rightarrow$ 失败 $\rightarrow$ 验证}
+\begin{enumerate}
+  \item 写清变化轴、依赖方向和被隔离的实现细节。
+  \item 同时写收益与代价：跨层字段联动、转换成本、性能、组件数量。
+  \item 说明外部服务失败、超时、重复消息和暂时不一致时怎么处理。
+  \item 用一个新变体或反例验证变化影响范围，并说明回滚、重试、去重或对账。
+\end{enumerate}
+
+\subsection*{跨产物一致性：场景 $\rightarrow$ 模型 $\rightarrow$ SSD $\rightarrow$ 契约
+$\rightarrow$ 职责}
+\begin{enumerate}
+  \item 主成功场景与扩展流程中的名词，必须在领域模型中有对应概念。
+  \item SSD 的操作名、参数和返回值要与操作契约、用例步骤一致。
+  \item 契约引用的类、属性、关联和不变量必须在模型中存在。
+  \item 交互图消息的接收者必须承担相应职责，并反映到设计类图的方法与引用。
+\end{enumerate}
+
 \subsection*{领域审图题：需求 $\rightarrow$ 漏项 $\rightarrow$ 后果 $\rightarrow$ 补法}
 \begin{enumerate}
   \item 把新增需求拆成可验证事实。

@@ -17,7 +17,74 @@
   \item \textbf{后置条件}：执行成功后已经发生的可观察结果。
 \end{enumerate}
 
+\subsection*{经典 POS：四个操作契约}
+四例都交叉引用“处理销售”用例。名称与领域对象沿用课件，
+实际作答时应与当前领域模型一致。
+
+\begin{answerbox}{makeNewSale()}
+操作：makeNewSale()。交叉引用：处理销售，开始新销售。
+前置：无。后置：创建了 Sale 实例 s；s 与 Register 关联；
+s 的属性已初始化（如销售时间、初始状态及明细、支付关联的初值）。
+\end{answerbox}
+
+\begin{answerbox}{enterItem(itemID: ItemID, quantity: integer)}
+操作：enterItem(itemID: ItemID, quantity: integer)。
+交叉引用：处理销售，录入商品。
+前置：存在一个正在进行的销售。
+后置：创建了 SaleLineItem 实例 sli；sli 与当前 Sale 关联；
+sli.quantity 被赋值为 quantity；sli 与 itemID 匹配的
+ProductDescription 关联。
+\end{answerbox}
+
+\begin{answerbox}{endSale()}
+操作：endSale()。交叉引用：处理销售，结束商品录入。
+前置：当前有一个正在进行的销售。
+后置：当前 sale.isComplete 被置为 true。
+课件要求同步修改领域模型：若原模型没有该属性，应补上。
+\end{answerbox}
+
+\begin{answerbox}{makePayment(amount: Money)}
+操作：makePayment(amount: Money)。交叉引用：处理销售，收款。
+前置：当前有一个销售，商品录入已结束且尚未完成支付。
+后置：创建了 Payment 实例 p；p.amountTendered 被赋值为 amount；
+p 与当前 Sale 关联；当前 Sale 与 Store 关联，
+并被加入已完成销售记录。
+\end{answerbox}
+课件将 makePayment 的前置简写为“正在进行销售”。
+结合前面的 endSale，应理解为“录入已结束、等待付款的销售”，
+否则两个契约对同一状态的含义会冲突。
+
+\subsection*{endSale 与 makePayment 的状态边界}
+\begin{center}
+\begin{tabular}{@{}p{3.6cm}p{5.2cm}p{5.2cm}@{}}
+\toprule
+操作 & 完成的业务事实 & 尚未发生的事实 \\
+\midrule
+endSale() & 停止录入，确定含税应付总额 & 不创建 Payment，
+不因本操作进入已完成销售日志。 \\
+makePayment(amount) & 记录实收，建立支付关联并完成销售入账 &
+不是再次修改商品明细。 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{isComplete 的歧义}：字面可理解为“销售已完成”，但课例在
+endSale 时就置为 true，此时尚未收款。答题时须显式约定语义：
+若沿用课例，isComplete 表示\emph{商品录入结束}，已付款由
+Payment 关联及已完成销售记录表达；若业务要求“完成”含付款，
+应改用录入结束、已付款等无歧义状态，并同步调整两个契约。
+
+\subsection*{无效商品号的失败保证}
+无效商品号不满足 enterItem 的成功路径。应补充失败保证：
+未创建 SaleLineItem；当前 Sale 的明细集合和累计总额不变；
+原销售仍可继续录入。若题目还要求错误日志，应单独说明是否
+创建失败尝试记录，避免把它与成功明细混淆。
+
 \subsection*{后置条件三类}
+\begin{itemize}
+  \item \textbf{实例}：创建或删除了哪些领域对象。
+  \item \textbf{属性}：哪些属性被初始化、修改或保持。
+  \item \textbf{关联}：形成或解除了哪些对象关联。
+\end{itemize}
 \begin{center}
 \begin{tikzpicture}[font=\scriptsize]
   \node[font=\small] at (1.8,1.8) {执行前};
@@ -34,14 +101,46 @@
     node[above,font=\scriptsize]{1} (old.west);
   \draw[umlassoc] (after.east) --
     node[above,font=\scriptsize]{1} (new.west);
-  \draw[msg] (old.north) -- (3.6,1.25) -- (11,1.25) -- (new.north)
+  \draw[dashed] (old.north) -- (3.6,1.25) -- (11,1.25) -- (new.north)
     node[midway,above,fill=white,inner sep=2pt,
-    font=\scriptsize]{assignWorker};
+    font=\scriptsize]{状态变化：新建活动调度，旧调度保留};
   \node[font=\scriptsize,anchor=north] at (1.8,-1.0) {前置：旧调度保留};
   \node[font=\scriptsize,anchor=north] at (9.2,-1.0) {后置：新调度成为活动};
 \end{tikzpicture}
 \end{center}
 后置条件使用过去时，如“创建了调度记录”“解除了原活动关系”。它描述结果事实，不描述调用顺序、SQL 或算法。
+
+\subsection*{编写操作契约的五个步骤}
+\begin{enumerate}
+  \item \textbf{从 SSD 确定系统操作}：用操作名和参数追踪到外部
+    系统事件，不把内部方法误当成契约对象。
+  \item \textbf{做轻量判断}：若状态变化复杂、结果不明显，
+    或仅凭用例容易遗漏，就构造契约；否则不必增加重复文档。
+  \item \textbf{核对领域模型}：找出该操作涉及的实例、属性与
+    关联，必要时先修订模型，避免契约使用不存在的概念。
+  \item \textbf{按三类组织后置条件}：创建或删除实例、修改属性、
+    形成或清除关联；每个新实例都追问与谁连接。
+  \item \textbf{检查可观察性与一致性}：用过去时写结果事实，
+    核对前置是否覆盖成功假设，并单独说明失败时哪些状态不变。
+\end{enumerate}
+轻量不是省略关键状态变化，而是不为显然的查询或简单转发机械地
+写契约。判据是：开发者不写契约能否准确理解要完成什么。
+
+\subsection*{OCL：对象约束语言}
+OCL（Object Constraint Language）是 UML 用于形式化表达约束的
+声明式语言，可以补充前置条件、后置条件和不变量；它描述
+\emph{什么必须为真}，不规定算法或 SQL。课件指出 OCL 实际使用较少，
+课程答题通常以准确的自然语言契约为先。
+\begin{answerbox}{OCL 最小示例}
+context Sale inv:
+\\
+self.payment->notEmpty() implies self.isComplete = true
+\end{answerbox}
+读作：若某 Sale 已有 Payment，则其 isComplete 必须为 true，
+即不允许出现“录入未结束却已付款”的矛盾状态。context 指定
+约束对象，inv 表示不变量，self 指当前对象，-> 用于集合操作；
+示例成立的前提是领域模型已定义 payment 角色。自然语言契约
+与 OCL 应表达同一规则，不能各自维护不同定义。
 
 \subsection*{物业报修：assignWorker 示例}
 \begin{answerbox}{assignWorker(repairId, workerId)}

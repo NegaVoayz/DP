@@ -72,4 +72,42 @@ class Adapter implements Target {
 \end{itemize}
 \end{warnbox}
 
+
+\subsection*{补充：语义适配与有损适配}
+Adapter 不只是把 \texttt{specificRequest} 改名为 \texttt{request}。客户端依赖的是 Target 的完整语%
+义，包括成功条件、异常含义、数据有效性和副作用。例如旧库的 \texttt{send()} 只把消息放入本地缓冲区，而 Target 的
+\texttt{send()} 承诺“服务端已接收”，简单转发就会把“已缓冲”冒充“已送达”。适配器必须补上确认、重试或结果转换；无法兑现时，应重新协商
+Target 契约，而不是只在考试图上画一条委托线。
+
+有损适配发生在 Adaptee 无法提供 Target 所需的全部信息时。例如旧接口只有订单号和金额，新界面却要求显示收货人姓名；Adapter 不能凭空恢复%
+丢失的数据。可选处理方式是提供默认值、把缺失信息显式标记为未知、抛出带业务含义的异常，或把 Target 收窄为旧系统确实能完成的职责。禁止静默伪造成功。
+
+\subsection*{补充：Target 按客户端职责拆分}
+一个庞大的 Target 会迫使所有 Adapter 实现无关方法，也会让只需查询的客户端依赖写入能力。应让不同客户端只依赖各自需要的契约：
+\begin{itemize}
+  \item 报表模块依赖只读 \texttt{ReportSource.read()}。
+  \item 导入模块依赖写入 \texttt{RecordWriter.write()}。
+  \item 需要双向交互的客户端才依赖同时包含读写能力的组合接口。
+\end{itemize}
+拆分后，一个 Adapter 可以实现多个小接口，也可以由多个 Adapter 分别包装不同旧系统。判断标准是客户端是否真的需要全部能力，而不是每个业务动作都%
+必须生成一个接口。不要把相互关联、必须一起完成的操作机械拆开。
+
+\subsection*{补充：类适配与对象适配的能力差异}
+\begin{center}
+\begin{tabular}{p{2.2cm}p{5.2cm}p{5.2cm}}
+\toprule
+维度 & 类适配 & 对象适配 \\
+\midrule
+实现方式 & Adapter 继承 Adaptee 并实现 Target & Adapter 持有 Adaptee 实例并实现 Target \\
+可适配对象 & 受继承体系限制，只能针对特定类层次 & 可包装任意满足 Adaptee 契约的具体实例 \\
+方法覆盖 & 可覆盖 Adaptee 方法，替换或补充其行为 & 默认只转发；不能直接覆盖被包装对象的方法 \\
+接口暴露 & 会继承 Adaptee 的公开方法，可能暴露多余能力 & 只暴露 Adapter 显式委托的方法，边界更清楚 \\
+多个被适配者 & 受单继承限制，不能同时继承多个类 & 可持有并组合多个被适配者 \\
+使用限制 & Adaptee 不能是 final，且需要可继承 & Adaptee 不必可继承，可包装 final 类 \\
+\bottomrule
+\end{tabular}
+\end{center}
+对象适配通常优先，因为依赖更少、可替换被包装实例，并能控制暴露面。类适配适用于确需复用或覆盖父类行为的场合。二者都能完成接口转换，但“能多调用几个被适配者方法%
+”不代表类适配天然更好。
+
 \end{compact}

@@ -6,7 +6,8 @@
 \setlist{itemsep=0pt,topsep=1pt,parsep=0pt}
 \renewcommand{\arraystretch}{1.02}
 \Topic{REF-TO-PATTERN}{从坏味道到设计模式}{ref-to-pattern}{P0}
-{2026 refactoring.pdf p.8、15、27--28；开卷复习手册 p.17--18；2025 复习.md 仅补模式骨架}
+{2026 refactoring.pdf p.8、15、27--28；开卷复习手册 p.17--18；reference/复习.md 仅补模式骨架与
+calcPrice 例题}
 
 \begin{answerbox}{30 秒答案}
 模式是变化被反复证明后才引入的结构方案，不是坏味道的自动答案。先指出变化轴，再选能隔离该变化的模式：算法切换用 Strategy，一对多通知用
@@ -71,6 +72,55 @@ final class Cart {
     (strategy.west);
 \end{tikzpicture}
 \end{center}
+
+\subsection*{例题：calcPrice $\rightarrow$ Extract Method $\rightarrow$ Strategy
+$\rightarrow$ DI}
+\begin{lstlisting}[language=Java]
+// 起点：长方法 + 按类型分支，新增规则就改旧方法
+double calcPrice(Order o) {
+    double total = o.raw();
+    if (o.type().equals("VIP")) total *= 0.8;
+    else if (o.type().equals("FEST")) total *= 0.7;
+    return total;
+}
+\end{lstlisting}
+\textbf{第一步：Extract Method。}先隔离折扣算法，保持 \texttt{calcPrice} 的调用与结果不变；此时消除的是“长方法中意%
+图混杂”，还没有引入模式。
+\begin{lstlisting}[language=Java]
+double calcPrice(Order o) {
+    return discount(o.raw(), o.type());
+}
+double discount(double raw, String type) {
+    if (type.equals("VIP")) return raw * 0.8;
+    if (type.equals("FEST")) return raw * 0.7;
+    return raw;
+}
+\end{lstlisting}
+\textbf{第二步：Strategy。}当折扣规则成为反复出现的变化轴时，把分支移到各自策略；\texttt{VipStrategy}、%
+\texttt{FestStrategy}、\texttt{RegularStrategy} 分别承担一种算法，调用方不再修改类型分支。
+\textbf{第三步：DI。}策略对象由外部装配并注入，业务类只依赖接口；测试可注入固定策略，生产环境在组合根选择具体实现。
+\begin{lstlisting}[language=Java]
+interface PricingStrategy {
+    double price(Order order);
+}
+final class VipStrategy implements PricingStrategy {
+    public double price(Order order) {
+        return order.raw() * 0.8;
+    }
+}
+final class PriceService {
+    private final PricingStrategy strategy;
+    PriceService(PricingStrategy strategy) {
+        this.strategy = strategy;
+    }
+    double calc(Order order) {
+        return strategy.price(order);
+    }
+}
+// 组合根：new PriceService(new VipStrategy());
+\end{lstlisting}
+\textbf{验证与停止条件：}用 VIP、节日、普通订单的旧断言逐步保护；如果只有两三行固定分支，做到 Extract Method 即可，不必强行增加策%
+略和注入层。
 
 \subsection*{答题句式}
 “这里的坏味道是 $\times\times$，证据是 $\times\times$，导致 $\times\times$ 变化扩散。引入

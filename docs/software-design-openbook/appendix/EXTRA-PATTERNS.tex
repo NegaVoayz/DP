@@ -31,3 +31,147 @@ Facade 不负责把一个旧接口转换成客户端要求的新接口。
 \subsection*{DDD 与微服务}
 DDD 用统一语言、限界上下文和领域模型控制复杂性；微服务强调独立部署边界。
 二者不是``类拆得越多越好''，服务边界应由业务能力和变化原因决定。
+
+
+\subsection*{Abstract Factory 的定义与五角色}
+Abstract Factory（抽象工厂）提供一个创建\Term{产品族}的接口，客户端通过该接口创建一组相关对象，而不必知道具体产品类。它解决的是“多个产%
+品对象必须成套出现”的创建问题，例如 Windows 风格按钮与复选框应配套，Mac 风格按钮与复选框也应配套。
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+角色 & 含义 & 示例 \\
+\midrule
+AbstractFactory & 声明创建产品族各产品的工厂接口 & \texttt{UIFactory} \\
+ConcreteFactory & 实现工厂接口，生产同一风格的产品族 & \texttt{WindowsFactory}、%
+\texttt{MacFactory} \\
+AbstractProduct & 一族产品共享的抽象接口 & \texttt{Button}、\texttt{Checkbox} \\
+ConcreteProduct & 具体产品实现 & \texttt{WindowsButton}、\texttt{MacCheckbox} \\
+Client & 持有工厂抽象并创建、使用产品 & 应用装配层 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+典型调用中，Client 只依赖 AbstractFactory 和 AbstractProduct：工厂生产 Button，也生产 Checkbox。%
+ConcreteFactory 决定这一族的具体实现。Abstract Factory 与 Factory Method 常协作：抽象工厂的每个创建方法可以声%
+明为工厂方法，由具体工厂覆盖并返回相应 ConcreteProduct；但 Abstract Factory 强调产品族，Factory Method 强调“%
+把实例化延迟到子类”。
+
+\subsection*{产品族与产品等级}
+\begin{center}
+\begin{tabular}{lll}
+ & Button 产品等级 & Checkbox 产品等级 \\
+\midrule
+Windows 产品族 & WindowsButton & WindowsCheckbox \\
+Mac 产品族 & MacButton & MacCheckbox \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{itemize}
+  \item \Term{产品等级}：按产品种类划分，Button 与 Checkbox 是两个等级。
+  \item \Term{产品族}：按风格或平台划分，同一工厂生产的一整套相关产品。
+  \item 核心约束是同一产品族能够互换：WindowsFactory 的按钮与复选框应具有一致的 Windows 风格。
+  \item 不允许把 WindowsButton 与 MacCheckbox 随意拼成一个新工厂；那会破坏产品族的配套关系。
+  \item 新增产品等级，例如 TextBox，需要修改 AbstractFactory 及其全部 ConcreteFactory；新增产品族，例如
+  LinuxFactory，则增加具体工厂与对应产品即可。
+\end{itemize}
+
+因此 Abstract Factory 擅长“产品族经常增加”，却不擅长“产品等级经常增加”。这是选择它之前必须检查的变化方向。
+
+\subsection*{Abstract Factory 的优缺点}
+优点：客户端与具体产品解耦；具体工厂可以整体替换，从而一次切换整套平台或主题；同一族产品的配套约束集中在工厂中；产品创建与使用分离，便于测试时注入替代工厂。
+
+缺点：类和接口数量较多；新增产品等级会修改所有工厂；代码中会出现许多只负责 new 的工厂与产品类；若产品之间没有真实配套关系，或产品族只有一种实现，抽象工厂%
+可能过度设计。简单应用可以退化为一个工厂返回少量对象，但不应失去产品族的一致性。
+
+\subsection*{Abstract Factory 与 Simple Factory 对比}
+Simple Factory（简单工厂）通常把集中创建逻辑放在一个工厂类或工厂方法中，根据参数用 if/switch 选择产品。它可以是实用技巧，但不一定符合
+GoF 对模式的完整分类。
+
+\begin{center}
+\begin{tabular}{p{3.0cm}p{5.0cm}p{5.0cm}}
+\toprule
+比较项 & Simple Factory & Abstract Factory \\
+\midrule
+核心目的 & 封装一个产品的集中创建选择 & 创建相互配套的一族产品 \\
+客户端依赖 & 依赖简单工厂及产品抽象 & 依赖抽象工厂及各产品抽象 \\
+具体工厂 & 通常一个工厂包含多个分支 & 每个具体工厂对应一个产品族 \\
+扩展方式 & 新产品常需修改工厂分支 & 新产品族增加工厂；新产品等级需改接口 \\
+产品一致性 & 由分支逻辑保证，可能较松散 & 由同一 ConcreteFactory 保证配套 \\
+典型代价 & 工厂职责逐渐膨胀 & 工厂与产品类数量较多 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Simple Factory 把“如何 new”集中起来，Abstract Factory 把“哪套相关产品被一起创建”抽象出来。若只有一个产品且创建逻辑稳%
+定，Simple Factory 可能足够；若存在 Button、Checkbox、Menu 等必须配套的对象，才更需要 Abstract Factory。
+
+\subsection*{Spring：应用框架与容器}
+Spring 是 Java 平台上的应用框架，提供依赖注入、事务管理、数据访问、Web 等基础设施。Spring 的核心价值是把对象创建、装配和横切关注点交给%
+容器，让业务代码围绕协作接口编写。使用 Spring 不等于“所有类都加注解”，也不要求业务类继承框架基类。
+
+\subsection*{IoC：控制反转}
+IoC（Inversion of Control，控制反转）是一种设计原则：组件不再主动创建或查找协作者，而由外部把协作者交给它。传统代码可能自己
+\texttt{new Repository()}；反转后，Repository 由装配方创建并注入 Service。被反转的是“谁决定依赖对象以及何时创建”%
+的控制权，不是把整个程序交给框架后就不用设计模块边界。
+
+IoC 与“依赖倒置”相关但不等同。依赖倒置要求高层策略与底层实现都依赖抽象；IoC 可以表现为模板方法、事件、服务定位器或依赖注入等多种形式，DI 只是其中%
+最常用的方式。
+
+\subsection*{DI：依赖注入}
+DI（Dependency Injection，依赖注入）是通过构造器、setter 或方法参数把协作者提供给对象。构造器注入适合必需且稳定的依赖，能让对象创%
+建后即处于完整状态，也便于测试；setter 注入适合可选依赖或需要后期装配的情况；方法注入适合依赖只服务于某个操作。
+
+\begin{lstlisting}
+class OrderService {
+    private final OrderRepository repository;
+    OrderService(OrderRepository repository) {
+        this.repository = repository;
+    }
+}
+\end{lstlisting}
+
+测试时可传入内存 Repository，生产环境由容器注入数据库 Repository，OrderService 无需修改。应优先注入较小接口，避免注入庞杂容%
+器本身或让 Service 依赖具体实现。DI 不会消除依赖，只是把依赖的获取责任移到装配边界。
+
+\subsection*{POJO：简单的业务对象}
+POJO（Plain Old Java Object）是普通 Java 对象，不依赖特定框架基类或容器 API。一个持有订单状态、只通过构造器和业务方法工作的
+Order 可以是 POJO。Spring 可以为 POJO 配置事务、注入协作者或注册为 Bean，但 POJO 本身不必因此继承 Spring 类。
+
+POJO 不等于“只能包含字段和 getter/setter”的贫血对象。它也可以包含完整业务规则；关键是业务规则属于领域对象，而不是框架。数据库实体、DTO%
+ 与领域对象也不应仅因为都能被 DI 注入就混成一个类。
+
+\subsection*{容器装配与模块定位}
+容器读取配置或注解，创建 Bean、解析依赖、完成装配，并管理生命周期。Bean 是容器管理的对象，不等于 POJO 的必备身份；同一个 POJO 可以被容器%
+装配，也可以由普通代码创建。构造器注入通常由容器选择构造器并递归解析参数，装配失败应尽早暴露循环依赖或缺少实现。
+
+\begin{itemize}
+  \item \Term{业务模块}：定义领域规则与所需协作者接口，不主动创建基础设施实现。
+  \item \Term{基础设施模块}：实现数据库、消息、外部服务等协作者，并依赖业务模块定义的接口。
+  \item \Term{配置/装配模块}：作为组合根，选择具体实现、创建容器配置并连接各模块。
+  \item \Term{启动入口}：加载装配配置并启动应用，不应承载大量业务规则。
+\end{itemize}
+
+依赖方向可概括为“基础设施 $\rightarrow$ 业务接口，装配模块 $\rightarrow$ 两者”。若让业务模块为了使用注解而依赖具体框架或某个数%
+据库实现，框架与基础设施细节就会渗入业务边界。注解配置可以分散在模块中，但具体实现的选择与跨模块装配仍应有明确归属。
+
+\subsection*{Spring、IoC、DI、POJO 与容器装配的关系}
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+概念 & 所属层次 & 一句话职责 \\
+\midrule
+Spring & 应用框架 & 提供容器及常用企业基础设施 \\
+IoC & 设计原则 & 把对象创建与依赖选择的控制权交给外部 \\
+DI & 实现技术 & 通过构造器、setter 或参数注入协作者 \\
+POJO & 对象形态 & 普通 Java 对象，可承载业务而不依赖框架基类 \\
+Bean & 容器管理概念 & 由 Spring 容器创建、装配和管理的对象 \\
+容器装配 & 运行时/启动职责 & 解析依赖、连接实现并管理生命周期 \\
+组合根 & 架构位置 & 选择具体实现并完成跨模块装配 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+答题时不要把四者写成同义词。可以这样组织：用 Spring 作为应用框架，遵循 IoC 原则，通过 DI 把 Repository 注入 %
+OrderService；Order 与 OrderService 保持为 POJO；具体数据库实现由基础设施模块提供，装配模块负责把它们连接起来。

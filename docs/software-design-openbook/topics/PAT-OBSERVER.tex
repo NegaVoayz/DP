@@ -31,7 +31,7 @@ Observer 用于\Term{一个对象状态变化时，自动通知并更新一组�
     {Subject\nodepart{two}-observers : List~Observer~
       \nodepart{three}+attach(o)\\+detach(o)\\+notify()};
   \node[observeclass,text width=3.3cm] (observer) at (3.6,0)
-    {Observer\nodepart{two}\nodepart{three}+update()};
+    {«interface»\\Observer\nodepart{two}\nodepart{three}+update()};
   \node[observeclass,text width=3.5cm] (cs) at (-3.6,-2.5)
     {ConcreteSubject\nodepart{two}-state
       \nodepart{three}+getState()};
@@ -75,5 +75,93 @@ class Subject {
   \item Observer 是同步通知模型；不要无说明地把它等同于分布式消息队列。
 \end{itemize}
 \end{warnbox}
+
+
+\subsection*{补充：推模型、拉模型及其取舍}
+推模型在通知时携带变化数据，观察者不必回读 Subject；拉模型只通知“状态已变化”，观察者再调用 Subject 的查询方法。推模型传递路径短、一次通知的%
+数据一致，但事件接口可能膨胀，或被迫携带观察者不需要的字段。拉模型让观察者按需读取，接口较小，却增加一次耦合和调用；若多个查询不在同一事务快照中，还可能读到不%
+同时刻的状态。
+
+\begin{lstlisting}
+// 推：事件携带本次变化需要的数据
+interface PushObserver {
+    void onTemperatureChanged(double value);
+}
+// 拉：只给变化信号，观察者按需读取
+interface PullObserver {
+    void onChanged(Subject subject);
+}
+\end{lstlisting}
+
+混合模型也常见：通知携带变化类型，观察者再读取少量额外状态。选择标准是“所有观察者是否都需要这份数据”和“读取是否需要一致快照”，而不是简单认为推模式更先进。
+
+\subsection*{补充：观察者异常 A/B/C 语义}
+\begin{center}
+\begin{tabular}{p{1.2cm}p{5.2cm}p{4.0cm}}
+\toprule
+方案 & 处理规则 & 结果与适用条件 \\
+\midrule
+A & 不捕获单个 Observer 的异常，异常沿 \texttt{notify} 直接传播 & 首次异常中断循环，后续 Observer 本次收不到通知 %
+\\
+B & 逐个捕获并记录异常，继续调用其余 Observer & 单个失败不阻断其他订阅者；发布者必须处理日志、监控或失败结果 \\
+C & 逐个收集异常，全部调用结束后统一报告 & 所有 Observer 都被尝试；调用方仍须处理聚合异常或失败列表 \\
+\bottomrule
+\end{tabular}
+\end{center}
+方案 A 实现最简单，但通知顺序会决定谁被跳过；B、C 更接近广播系统的隔离目标。无论选择哪一种，都应在契约中说明“通知成功”究竟表示全部成功、部分成功还是仅%
+表示已尝试发送。不要捕获异常后静默忽略。
+
+\subsection*{补充：detach 泄漏与订阅快照}
+若 Subject 长期强引用 Observer，即使业务端不再使用该观察者，它也无法被回收；若 Observer 又持有 Subject，就形成双向引用链，%
+延长双方生命周期。典型症状是反复创建窗口、监听器后内存持续增长。应在生命周期结束点成对执行 attach/det，并避免 Observer 无必要地反向持有
+Subject。弱引用可以辅助，但不能代替明确的退订，因为弱引用随时可能被回收，导致观察者在仍需要时消失。
+
+通知期间的摘除还会改变正在遍历的集合。直接对 \texttt{List} 边遍历边删除可能触发
+\texttt{ConcurrentModificationException}。可靠做法是先复制订阅快照，再遍历快照：
+\begin{lstlisting}
+void notifyObservers() {
+    List<Observer> snapshot = new ArrayList<>(observers);
+    for (Observer observer : snapshot) {
+        observer.update();
+    }
+}
+\end{lstlisting}
+快照语义需要说明：通知开始后退订的 Observer，本轮仍可能被调用；通知开始后新订阅的 Observer，通常从下一轮才接收。可以额外在调用前检查
+\texttt{observers.contains(observer)} 来跳过已退订者，但这会形成另一种时间窗口语义。并发环境下还需对订阅集合的修改和快照%
+读取做同步，不能只靠复制列表。
+
+\subsection*{补充：跨包 EmployeeCreated 事件}
+把“员工已创建”建模为独立事件对象，由创建员工的业务模块发布，由关心该事件的模块订阅。事件应携带完成通知所需的不可变快照，例如员工标识、姓名和创建时间；不要让%
+订阅模块通过事件再访问整张可变的员工记录。这样事件包可以作为较小依赖方向被多个模块使用。
+
+\begin{lstlisting}
+package com.example.events;
+public record EmployeeCreatedEvent(
+    String employeeId, String name) {}
+
+package com.example.hr;
+public class EmployeeService {
+    private final EventBus bus;
+    void create(String id, String name) {
+        // 先完成员工创建与事务边界内的业务处理
+        bus.publish(new EmployeeCreatedEvent(id, name));
+    }
+}
+
+package com.example.payroll;
+public class PayrollListener {
+    void on(EmployeeCreatedEvent event) {
+        // 根据事件中的员工信息初始化薪资账户
+    }
+}
+\end{lstlisting}
+
+\begin{itemize}
+  \item \texttt{EmployeeCreatedEvent} 位于共享事件包，HR 发布它，Payroll 消费它；二者无需互相依赖。
+  \item 事件名描述“已经发生的事实”，不是“请创建员工”的命令。
+  \item 若要求员工创建与订阅者处理保持同一事务，应明确采用进程内同步事件；若要求解耦并允许失败重试，应选择事务发件箱或消息基础设施，不能把普通
+  Observer 通知冒充可靠消息投递。
+  \item 跨包并不自动等于跨进程。只有通过消息中间件等边界后，才需要额外考虑序列化、版本兼容、重复投递和顺序。
+\end{itemize}
 
 \end{compact}

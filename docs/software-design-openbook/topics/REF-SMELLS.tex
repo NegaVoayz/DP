@@ -6,7 +6,7 @@
 \setlist{itemsep=0pt,topsep=1pt,parsep=0pt}
 \renewcommand{\arraystretch}{1.02}
 \Topic{REF-SMELLS}{代码坏味道诊断}{ref-smells}{P0}
-{2026 refactoring.pdf p.9--33；开卷复习手册 p.18；2025 复习.md 仅补答题骨架}
+{2026 refactoring.pdf p.9--33；开卷复习手册 p.18；reference/复习.md 仅补答题骨架与 God Class 例题}
 
 \begin{answerbox}{30 秒答案}
 坏味道是“代码可能难以变化”的症状，不是机械规则。先引用代码证据，再说明它导致重复变化、耦合或职责混乱，最后给出一个能恢复行为、缩小变化范围的重构手法。
@@ -39,9 +39,22 @@
 继承体系与 switch 同步增加 & 平行修改：违反 OCP & 组合、多态或 Strategy \\
 子类拒绝大量父操作 & 继承契约可疑 & 检查 LSP，考虑委托替代继承 \\
 连续 set 后调用，再读回数据 & 准备/收尾分散，易忘字段 & 构造器建立有效对象，封装执行 \\
+类几乎无事可做 & 类做的事太少：旧类被抽空，只剩转发 & 重新分配职责，合并或删除空壳 \\
+注释解释难懂代码 & 注释成为烂代码的拐杖，理解仍依赖旁白 & 改命名、提取意图明确的函数，再写必要注释 \\
+“将来可能用得上”的代码 & 猜测未来需求，增加当前分支与测试负担 & 删除推测代码，把当前实现写清楚 \\
+相关数据总一起出现 & 相关数据未组织，校验与操作分散 & 提取值对象或内聚类，集中知识与不变量 \\
+例程名字含糊 & 命名差，调用者必须读实现猜意图 & 立即重命名，用业务动词和名词表达职责 \\
+God Class：多种变化原因混杂 & 类内聚差/发散式变化，修改相互牵连 & 按职责拆分为 Validator、Repository、%
+EmailSender、Logger \\
 \bottomrule
 \end{longtable}
 }
+
+\subsection*{God Class 拆分示例}
+\texttt{UserService} 同时校验输入、访问数据库、发送邮件和记录日志时，证据不是“方法多”，而是校验规则、持久化方式、邮件模板和日志格式会分%
+别变化。可拆为 \texttt{Validator}（校验）、\texttt{Repository}（持久化）、\texttt{EmailSender}（邮%
+件）、\texttt{Logger}（日志）；若外部只需一个注册用例，可由薄的应用服务编排这些协作者。拆分后每类应有真实职责，避免把 God Class 变成%
+一堆空壳类。
 
 \subsection*{最小诊断示例}
 \begin{lstlisting}[language=Java]

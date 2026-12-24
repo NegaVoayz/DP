@@ -25,13 +25,82 @@ SSD 针对用例的一个场景，把系统作为黑盒，只画外部 Actor 与
   \item 一次外部事件可能引起多个内部动作，但 SSD 仍只画一条跨边界消息。
 \end{itemize}
 
+\subsection*{经典 POS：Process Sale 主成功场景}
+顾客到达后，收银员开始销售、逐项录入、结束录入并收款。
+只把这条场景中跨越系统边界的事件画成 SSD。
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=0.8cm,font=\small]
+  \node[font=\small] (actor) at (0,0) {:Cashier};
+  \node[font=\small] (system) at (9,0) {:System};
+  \draw[life] (actor.south) -- (0,-9.1);
+  \draw[life] (system.south) -- (9,-9.1);
+  \draw[msg] (0,-1.1) -- node[midway,above,fill=white,
+    inner sep=1pt]{makeNewSale()} (9,-1.1);
+  \draw[draw,rounded corners=2pt] (0.6,-2.7) rectangle (8.4,-5.2);
+  \node[anchor=north west,font=\scriptsize,fill=white,inner sep=2pt]
+    at (0.7,-2.7) {loop [还有商品]};
+  \draw[msg] (0,-3.3) -- node[midway,above,fill=white,
+    inner sep=1pt]{enterItem(itemID, quantity)} (9,-3.3);
+  \draw[ret] (9,-4.25) -- node[midway,below,fill=white,
+    inner sep=1pt]{description, total} (0,-4.25);
+  \draw[msg] (0,-5.9) -- node[midway,above,fill=white,
+    inner sep=1pt]{endSale()} (9,-5.9);
+  \draw[ret] (9,-6.85) -- node[midway,below,fill=white,
+    inner sep=1pt]{totalWithTaxes} (0,-6.85);
+  \draw[msg] (0,-7.55) -- node[midway,above,fill=white,
+    inner sep=1pt]{makePayment(amount)} (9,-7.55);
+  \draw[ret] (9,-8.45) -- node[midway,below,fill=white,
+    inner sep=1pt]{changeDue, receipt} (0,-8.45);
+\end{tikzpicture}
+\end{center}
+\begin{itemize}
+  \item \textbf{起点与循环}：makeNewSale() 只发生一次；loop 只框住
+    重复的 enterItem(...) 及该次返回，不含开始销售与结束录入。
+  \item \textbf{loop 守卫}：方括号内是继续循环的条件，如“还有商品”。
+    它解释为何再次执行，不是一次额外的系统消息。
+  \item \textbf{可省返回线}：makeNewSale() 无需返回值，可省去返回线；
+    有结果时用虚线返回，如 description、totalWithTaxes。
+  \item \textbf{:System 实例记号}：冒号加下划线表示实例，:System
+    表示所设计系统的一个实例；不是类名，也不要求给每个实例编号。
+  \item \textbf{返回消息抽象}：makePayment(amount) 抽象了录入支付
+    数据的动作，不指定刷卡、现金或扫码；receipt 也不规定打印纸张。
+\end{itemize}
+endSale() 表示商品录入结束，makePayment(amount) 表示收款；
+两者不能因都影响销售状态而合并。
+
+\subsection*{SSD 词汇表}
+SSD 中的名称和参数很简洁，必须用词汇表解释其类型、单位、
+取值与业务含义，避免同一术语在需求、设计和测试中漂移。
+\begin{center}
+\begin{tabular}{@{}p{3.2cm}p{10.8cm}@{}}
+\toprule
+词汇 & 应解释的约定 \\
+\midrule
+itemID & 商品标识的类型与编码规则；区分唯一商品与同类商品。 \\
+quantity & 正整数及单位，例如“件”；是否允许零或负数由业务定。 \\
+description / total & 返回的商品描述；total 是含税应付总额而非实收。 \\
+amount & 支付金额及币种；与应付总额比较后得到找零。 \\
+changeDue / receipt & 找零的计算口径；收据包含的交易身份与内容。 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{外部系统协作也可用 SSD}
+SSD 不只用于人和系统交互。当 NextGen POS 与外部信用卡授权系统
+协作时，可把授权系统视为系统边界外的 Actor，发送
+authorize(paymentInfo)，返回 approved 或 declined。
+该图说明外部请求与结果的契约，不展开 POS 内部如何调用网关。
+若需描述两个系统之间的完整往返，可以分别从各自视角绘制 SSD；
+不要把所有内部对象和第三方调用都塞进同一张系统黑盒图。
+
 \subsection*{物业报修 SSD 示例}
+\noindent\textbf{场景一：登记与派工（外部参与者：调度员）}\par\smallskip
 \begin{center}
 \begin{tikzpicture}[x=1cm,y=0.8cm,font=\small]
   \node[font=\small] (actor) at (0,0) {调度员};
   \node[font=\small] (system) at (10,0) {System};
-  \draw[life] (actor.south) -- (0,-8.5);
-  \draw[life] (system.south) -- (10,-8.5);
+  \draw[life] (actor.south) -- (0,-5.0);
+  \draw[life] (system.south) -- (10,-5.0);
   \draw[msg] (0,-1.0) -- node[midway,above,fill=white,
     inner sep=1pt]{registerRepair(content, source, reporter)} (10,-1.0);
   \draw[ret] (10,-1.75) -- node[midway,below,fill=white,
@@ -44,18 +113,27 @@ SSD 针对用例的一个场景，把系统作为黑盒，只画外部 Actor 与
     inner sep=1pt]{assignWorker(repairId, workerId)} (10,-4.0);
   \draw[ret] (10,-4.75) -- node[midway,below,fill=white,
     inner sep=1pt]{dispatchResult} (0,-4.75);
-  \draw[msg] (0,-5.5) -- node[midway,above,fill=white,
-    inner sep=1pt]{startActivity(dispatchId)} (10,-5.5);
-  \draw[ret] (10,-6.25) -- node[midway,below,fill=white,
-    inner sep=1pt]{activityId} (0,-6.25);
-  \draw[msg] (0,-7.0) -- node[midway,above,fill=white,
-    inner sep=1pt]{finishActivity(activityId, result)} (10,-7.0);
-  \draw[ret] (10,-7.75) -- node[midway,below,fill=white,
-    inner sep=1pt]{recorded} (0,-7.75);
 \end{tikzpicture}
 \end{center}
 
-\clearpage
+\noindent\textbf{场景二：执行维修（外部参与者：维修工）}\par\smallskip
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=0.8cm,font=\small]
+  \node[font=\small] (actor) at (0,0) {维修工};
+  \node[font=\small] (system) at (10,0) {System};
+  \draw[life] (actor.south) -- (0,-3.6);
+  \draw[life] (system.south) -- (10,-3.6);
+  \draw[msg] (0,-1.0) -- node[midway,above,fill=white,
+    inner sep=1pt]{startActivity(dispatchId)} (10,-1.0);
+  \draw[ret] (10,-1.75) -- node[midway,below,fill=white,
+    inner sep=1pt]{activityId} (0,-1.75);
+  \draw[msg] (0,-2.5) -- node[midway,above,fill=white,
+    inner sep=1pt]{finishActivity(activityId, result)} (10,-2.5);
+  \draw[ret] (10,-3.25) -- node[midway,below,fill=white,
+    inner sep=1pt]{recorded} (0,-3.25);
+\end{tikzpicture}
+\end{center}
+
 \subsection*{绘图规范}
 \begin{itemize}
   \item 时间向下；实线表示输入消息，虚线表示返回数据。

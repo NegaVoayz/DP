@@ -6,7 +6,8 @@
 \setlength{\parskip}{0pt}
 \titlespacing*{\subsection}{0pt}{3pt}{1pt}
 \begin{answerbox}{30 秒答案}
-GRASP 用信息专家、创建者、控制器等原则回答“谁来做”。先让掌握信息的对象承担职责，再检查低耦合和高内聚；控制器接收和协调系统事件，不包办业务。
+GRASP 用信息专家、创建者、控制器等原则回答“谁来做”。先让掌握信息的对象承担职责，再用低耦合和高内聚检验分配；控制器接收系统事件并委托领域对象，不包办业%
+务，也不是 UI 对象。
 \end{answerbox}
 
 \subsection*{五个核心原则}
@@ -18,7 +19,50 @@ GRASP 用信息专家、创建者、控制器等原则回答“谁来做”。�
   \item \textbf{高内聚 High Cohesion}：让类的职责相关、集中、可理解，避免万能类。
 \end{itemize}
 
+\subsection*{低耦合：类型、边界与稳定库例外}
+来源：Chapter 17 pp.10--18。耦合是元素之间连接、感知和依赖程度的度量，不是简单的“调用次数”。
+\begin{itemize}
+  \item \textbf{属性型}：TypeX 具有 TypeY 类型的属性，长期持有对方。
+  \item \textbf{引用型}：TypeX 通过局部变量、参数或消息直接、间接使用 TypeY。
+  \item \textbf{继承型}：TypeX 是 TypeY 的子类，既依赖父类契约也受其变化影响。
+  \item \textbf{接口实现型}：TypeY 是接口，TypeA 实现它；调用方依赖接口而非实现。
+\end{itemize}
+高耦合使局部变化扩散、对象难以单独理解和复用。低耦合支持变化隔离、信息隐藏和复用，但“零耦合”同样不可取：对象必须通过消息协作，过度压低耦合会把工作挤进缺乏内%
+聚、膨胀复杂的对象。判断标准是\textbf{依赖是否稳定、是否必要、是否指向抽象}。对稳定且普遍使用的元素，如标准库 java.util，较高耦合可以接受；%
+对频繁变化的业务实现，应优先依赖接口并缩小可见范围。
+
+\subsection*{高内聚：四档、后果与例外}
+来源：Chapter 17 pp.19--25。内聚度量一个元素职责的相关性和集中度。
+\begin{enumerate}
+  \item \textbf{非常低内聚}：一个类负责完全不同功能领域中的大量事务，难以理解、维护、复用，且容易受变化影响。
+  \item \textbf{低内聚}：一个类单独负责一个功能领域内的复杂事务；范围虽同，仍可能成为臃肿中心。
+  \item \textbf{高内聚}：一个类负责本领域内的复杂事务，并与其他类协作；职责集中而边界清楚。
+  \item \textbf{适度内聚}：一个类同时负责几个轻量级领域，概念都与该类相关但彼此无关；是实际可接受的折中。
+\end{enumerate}
+低内聚通常导致高耦合。可接受低内聚的例外包括：把一组相关职责或代码放在一起以便维护人员集中维护；或为了提高分布式对象的效率，减少跨网络调用。例外要有维护或性能%
+理由，不能成为“全部塞进 God Class”的借口。
+
+\subsection*{Creator：复杂创建委派工厂}
+来源：Chapter 17 pp.26--28。B 包含或聚集 A，或掌握 A 的初始化数据时，B 有理由创建 A。例如 Sale 聚集
+SalesLineItem 并持有数量、产品规格等初始化信息，因此由 Sale 调用 makeLineItem。创建过程复杂时，把实际构造委派给具体工厂或抽象%
+工厂；Sale 仍可承担“本次销售需要该明细”的业务职责，工厂负责装配细节，从而支持低耦合。
+
+\subsection*{信息专家：POS 计算案例与技术职责例外}
+来源：Chapter 17 pp.29--36。计算销售合计时，不要把所有计算塞给 Register。
+\begin{itemize}
+  \item \textbf{ProductSpecification} 掌握产品单价，负责 getPrice。
+  \item \textbf{SalesLineItem} 掌握 quantity 并关联 ProductSpecification，负责
+  getSubtotal。
+  \item \textbf{Sale} 聚集各 SalesLineItem，负责遍历并汇总 getTotal。
+\end{itemize}
+这条链让行为分布在拥有信息的类中，保持封装并通常支持低耦合、高内聚。信息专家不是“所有事情都让领域对象做”：把 Sale 存入数据库需要事务、连接、SQL 等%
+技术信息，若强行交给 Sale 会损害内聚和耦合，应由持久化适配器或技术职责层承担。领域对象仍只负责业务规则。
+
 \subsection*{职责类型}
+\begin{itemize}
+  \item \textbf{Doing 行为职责}：执行计算、创建对象、控制协调其他对象。
+  \item \textbf{Knowing 认知职责}：知道私有数据、相关对象、可导出或可计算的信息。
+\end{itemize}
 \begin{center}
 \begin{tikzpicture}[font=\scriptsize]
   \node[umlclass3] (controller) at (0,0) {Controller\nodepart{two}
@@ -27,10 +71,10 @@ GRASP 用信息专家、创建者、控制器等原则回答“谁来做”。�
     Doing：检查、汇总\nodepart{three}Knowing：调度历史};
   \node[umlclass3] (dispatch) at (9.6,0) {Dispatch\nodepart{two}
     Doing：创建、记录\nodepart{three}Knowing：时间、人员};
-  \draw[msg] (controller.east) --
+  \draw[umldep] (controller.east) --
     node[midway,above,fill=white,inner sep=2pt,
     font=\scriptsize]{assign} (repair.west);
-  \draw[msg] (repair.east) --
+  \draw[umlassoc] (repair.east) --
     node[midway,above,fill=white,inner sep=2pt,
     font=\scriptsize]{create} (dispatch.west);
 \end{tikzpicture}
@@ -46,6 +90,18 @@ GRASP 用信息专家、创建者、控制器等原则回答“谁来做”。�
 \end{itemize}
 
 \subsection*{控制器两种形式}
+\begin{itemize}
+  \item \textbf{Facade Controller}：代表整个系统；系统事件较少时使用。
+  \item \textbf{Use Case Controller}：一个用例的事件集中处理；事件多或跨子系统时使用。
+\end{itemize}
+\subsection*{UI 事件与系统事件}
+来源：Chapter 17 pp.37--49。UI 事件是按钮点击、窗口动作等表示层事件，例如 actionPerformed；系统事件是外部actor发给%
+整个系统的高层业务输入，例如 enterItem(itemID, quantity)、endSale、makePayment。UI 可以把多次点击、输入组合为%
+一个系统事件，再委派给控制器；系统事件本身不是 UI 事件，也不要求存在名为 System 的领域类。
+控制器是\textbf{表示层到领域层的外观（facade）}：接收系统操作、转换输入、协调用例并返回结果，通常不亲自完成领域工作。同一用例的所有系统事件应使%
+用同一个 Use Case Controller；Facade Controller 代表整个系统，适合系统事件较少的情况。控制器还可把握用例状态，保证操作顺%
+序合法，并促进表示层与业务层分离。
+
 \begin{center}
 \begin{tikzpicture}[font=\scriptsize]
   \node[umlbox] (system) at (3,1.8) {System};
@@ -78,7 +134,7 @@ GRASP 用信息专家、创建者、控制器等原则回答“谁来做”。�
 \end{itemize}
 \end{warnbox}
 
-\subsection*{相关考点}
+\par\smallskip\noindent\textbf{相关考点：}
 \IndexLink{ood-responsibility}{对象协作}；
 \IndexLink{solid-srp}{单一职责}；
 \IndexLink{arch-layered}{分层架构}。

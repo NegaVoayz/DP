@@ -49,7 +49,7 @@
   \draw[umlrealize] (boy.west) -- (ican.east);
   \draw[umlrealize] (dog.west) -- (ican.east);
   \draw[umlassoc] (girl) --
-    node[above,fill=white,inner sep=2pt]{组合} (person);
+    node[above,fill=white,inner sep=2pt]{关联} (person);
 \end{tikzpicture}
 \end{center}
 Canvas 对 Shape 调用 draw，运行时选择实际实现；购物能力用接口表达，Person 的继承层次不被性别或 Dog 污染。
@@ -83,5 +83,55 @@ Canvas 对 Shape 调用 draw，运行时选择实际实现；购物能力用接�
 
 \subsection*{相关考点}
 \IndexLink{solid-lsp}{里氏替换}；\IndexLink{mod-complexity}{深模块}。
+
+
+\subsection*{补充：向上转型、override 与 overload}
+向上转型是把子类引用赋给父类或父接口类型的变量。它只改变“通过哪个静态类型看对象”，不创建新对象，也不削减对象实际拥有的行为；调用被重写的方法时，仍执行实际对%
+象的实现。
+
+\begin{lstlisting}
+Student student = new Student();
+Person person = student;  // 向上转型，安全且自动
+person.study();            // 若 study 被重写，执行 Student 版本
+
+Student copy = (Student) person;  // 向下转型，需要运行时检查
+// 若 person 实际是 Teacher，强转会抛 ClassCastException
+\end{lstlisting}
+
+向上转型安全的原因是子类型应当兑现父类型契约，这正是 LSP 的要求。向下转型之所以危险，是因为父类型引用可能指向任何子类型。应先用
+\texttt{instanceof} 或模式匹配检查实际类型，再安全转换；但若业务大量依赖这种判断，也说明抽象层次可能不合理。
+
+\begin{center}
+\begin{tabular}{p{2.4cm}p{5.2cm}p{5.2cm}}
+\toprule
+比较项 & override 重写 & overload 重载 \\
+\midrule
+方法关系 & 子类重新实现父类/接口方法 & 同名方法拥有不同参数列表 \\
+签名要求 & 方法名与参数类型列表相容，返回类型协变 & 参数数量、类型或顺序不同 \\
+决定时机 & 运行时根据对象实际类型动态选择 & 编译时根据引用静态类型与实参选择 \\
+所在范围 & 父子类型之间的继承关系 & 同一类中，也可出现在继承体系的不同位置 \\
+示例 & \texttt{Person.study()} 与 \texttt{Student.study()} & \texttt{draw()} 与
+\texttt{draw(Color)} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+重载不是多态替换的替代品。若父类型有 \texttt{draw(Shape)}，子类只新增 \texttt{draw(Circle)}，客户端通过父类型引用调用
+\texttt{draw(Shape)} 时不会自动选择新增方法。静态类型还决定哪些重载可见，因此“方法名相同”不足以证明发生了重写。
+
+\subsection*{补充：is-a 与 is-like-a}
+\Term{is-a} 表示子类型在父类型客户看来可以替换，不只是日常语言中的分类。List 的 ArrayList 与 LinkedList 都是 %
+List，因为实现 List 承诺的操作；父类型客户不需要知道底层是数组还是链表。
+
+\Term{is-like-a} 表示对象只在部分能力或概念上相似，并不满足完整替换契约。例如会飞并不是所有鸟类的稳定能力，若 Bird 承诺
+\texttt{fly()}，让 Penguin 继承后抛异常就是违规。正确做法是把“飞行”提取为独立能力接口，让会飞的 Bird 实现它，或把飞行行为作为可%
+组合策略。接口实现表达的是“能做什么”，不必强行建立 Taxonomy 上的父子分类。
+
+\begin{itemize}
+  \item 测试问题：父类型的每个合法客户，在不知道子类型时是否仍能正确工作？
+  \item 若答案是否定的，即便概念上说“是一种”，也不应使用该继承。
+  \item 若只是复用少量代码，优先组合；若只是共享分类名称，不需要继承。
+  \item is-like-a 可以通过独立接口或适配器表达所需能力，但不应伪装成完整 is-a。
+\end{itemize}
 
 \end{compact}

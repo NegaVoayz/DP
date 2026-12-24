@@ -75,4 +75,32 @@
 \IndexLink{solid-ocp}{开闭原则}；
 \IndexLink{solid-isp}{接口隔离}。
 
+
+\subsection*{补充：第二个反例——无限直线与有限线段}
+矩形/正方形说明“独立属性被联动”会破坏后置条件。另一个典型反例来自几何对象的范围契约：无限直线与有限线段在概念上都像“线”，但可参数化的范围不同。
+
+设父类型 Line 承诺：对任意实数参数 $t$，\texttt{pointAt(t)} 都返回直线上对应点。客户可以合法调用
+\texttt{pointAt(2)} 来定位延长线上的点。InfiniteLine 能满足该承诺；若让 LineSegment 继承 Line，却规定只有
+$0\le t\le1$ 合法，超出范围就抛异常，那么同一客户代码就会失败。
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+调用 & InfiniteLine & LineSegment \\
+\midrule
+\texttt{pointAt(0.5)} & 返回中点 & 返回中点 \\
+\texttt{pointAt(2)} & 返回延长线上的点 & 抛“超出线段范围”异常 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+LineSegment 并非“实现得不够细心”，而是加强前置条件并缩小输出范围：父类型接受的输入，子类型拒绝了。把异常改得更详细、或在客户中增加
+instanceof，都不能修复契约冲突。正确改造是提取共同只读能力，例如 Curve 的 \texttt{draw()} 或
+\texttt{contains(Point)}；InfiniteLine 与 LineSegment 在需要时实现 Curve，但谁也不继承谁。若点参数化确%
+实是共同能力，应使用能同时表达有限与无限范围的公共契约，再由调用方分别处理范围结果。
+
+\subsection*{补充：用契约测试识别这类反例}
+对父类型和每个子类型运行同一组客户断言。测试应覆盖合法输入的边界与边界外值、异常承诺、状态变化后不变量，以及多次调用是否保持约定。若客户代码必须先判断具体子类%
+才能避免失败，该测试就已经暴露 LSP 违规。测试数据来自公开契约，不应为了迁就子类型而删掉原本合法的用例。
+
 \end{compact}

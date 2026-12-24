@@ -53,7 +53,7 @@ Extract Strategy & 算法独立变化并需要切换 & Context 原调用契约�
 \subsection*{最小模板}
 \begin{center}
 \begin{tikzpicture}[node distance=6mm,font=\scriptsize]
-  \node[umlclass] (rule) at (0,1) {PriceRule\nodepart{two}
+  \node[umlclass] (rule) at (0,1) {<<abstract>>\\PriceRule\nodepart{two}
     +charge(days)};
   \node[umlclass] (regular) at (-3,-0.35) {RegularPrice};
   \node[umlclass] (new) at (3,-0.35) {NewReleasePrice};
@@ -74,6 +74,23 @@ Extract Strategy & 算法独立变化并需要切换 & Context 原调用契约�
 \end{tikzpicture}
 \end{center}
 关键不是类图变复杂，而是新增价格规则时不再修改 Receipt 的多个出口。
+
+\subsection*{安全执行清单}
+本节与 \IndexLink{ref-definition}{重构的定义与边界} 共用同一套安全要求：
+动手前保存可运行基线与备份；每步只改一处结构并写清对应的坏味道、
+必须保持的顺序、异常、输出与副作用；编译、处理新增警告、运行相关
+回归测试后再设检查点；发现覆盖缺口先补特征测试；失败立即回退；
+最后复核差异，确认没有夹带修 bug、加功能或改业务规则。
+
+\subsection*{影片租赁：四步与量化证据}
+课件 p.8 的案例从纯文本与 HTML 两个出口各自复制计费 \texttt{switch} 开始，最终得到%
+\textbf{分支从 6 处减到 0 处、文件从 3 个增到 7 个}的证据。文件增多不是目标，分支不再重复、计价变化集中到价格规则才是收益。
+课堂称其为“四步重构”，正文点名提取函数、移动方法、以多态取代条件。为形成可执行清单，可把“消除两个出口的重复计算”作为移动方法后的独立检查点；特征测试是贯穿%
+全程的前置条件，不冒充结构修改。每步都运行同一组金额、积分、文本与 HTML 断言。
+
+\subsection*{小改动也可能出错}
+“小步”是为了定位和恢复，不代表小改天然安全。课件 p.36 引用 Weinberg 的经验结论：出错概率在改动四五行时反而最高，改动规模增大时概率下降。这不%
+是鼓励大改，而是说明\textbf{改动越小越不能省测试}；签名、默认值、循环边界和调用顺序的细微变化都可能改变行为。
 
 \textbf{评分点：}步骤顺序合理，每步可独立编译、测试和回退；手法与坏味道对应，说明职责移动方向；明确保留输出格式、金额、积分及异常等行为。
 

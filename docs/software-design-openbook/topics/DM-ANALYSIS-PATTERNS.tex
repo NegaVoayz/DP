@@ -23,11 +23,14 @@
 
 \begin{center}
 \begin{tikzpicture}
-  \node[umlclass,font=\ttfamily\scriptsize] (party)  at (0,0.5) {Party};
-  \node[umlclass,font=\ttfamily\scriptsize] (person) at (-2,2.2) {Person};
-  \node[umlclass,font=\ttfamily\scriptsize] (company) at (2,2.2) {Company};
+  \node[umlclass,font=\ttfamily\scriptsize] (party)  at (0,0.5)
+  {Party\nodepart{two}name\\address\\phone\\email};
+  \node[umlclass,font=\ttfamily\scriptsize] (person) at (-2,2.2)
+  {Person\nodepart{two}birthDate};
+  \node[umlclass,font=\ttfamily\scriptsize] (company) at (2,2.2)
+  {Company\nodepart{two}establishedDate};
   \node[umlclass,font=\ttfamily\scriptsize] (acc) at (0,-1.8) {
-    Accountability};
+    Accountability\nodepart{two}timePeriod\\status};
   \draw[umlherit] (person) -- (party);
   \draw[umlherit] (company) -- (party);
   \draw[umlassoc] (acc.west) to[bend left=30]
@@ -38,10 +41,11 @@
       {responsible} (party.east);
 
   \node[umlclass,font=\ttfamily\scriptsize] (account) at (5.6,1.3) {
-    Account};
-  \node[umlclass,font=\ttfamily\scriptsize] (entry) at (8.8,0) {Entry};
+    Account\nodepart{two}owner\\balance : Money};
+  \node[umlclass,font=\ttfamily\scriptsize] (entry) at (8.8,0)
+  {Entry\nodepart{two}amount : Money\\datetime\\operator};
   \node[umlclass,font=\ttfamily\scriptsize] (transaction) at (5.6,-1.3) {
-    Transaction};
+    Transaction\nodepart{two}datetime\\description};
   \draw[umlassoc] (account) --
     node[pos=0.25,above,fill=white,inner sep=1pt,font=\scriptsize]{1}
     node[pos=0.75,above,fill=white,inner sep=1pt,font=\scriptsize]{0..*}
@@ -54,6 +58,33 @@
 \end{center}
 
 
+\subsection*{Party 的共享信息与子类属性}
+Party 保存个人和组织都需要的名称、地址、电话、邮箱，使合同、账户、责任关系可以统一引用一个当事人。Person 保存出生日期等个人特有属性，Company
+保存成立日期等组织特有属性；子类属性留在子类，不复制到 Party。地址、电话、邮箱若需要统一结构或校验，可进一步建模为值对象。
+
+\subsection*{Accountability 的 commissioner / responsible}
+Accountability 把“谁对谁负责”的关系连同 timePeriod、status 一起保存，因此可以表达一段有开始和结束的责任，而不是只写两个永久%
+角色。
+\begin{itemize}
+  \item \textbf{commissioner}：委托方、雇主或发起责任约定的一方。
+  \item \textbf{responsible}：受托方、雇员或承担该责任的一方。
+  \item \textbf{复旦雇用我}：Fudan（Company）是 commissioner / Employer，我（Person）是
+  responsible / Employee；雇佣有效期和状态放在 Accountability.timePeriod 与 status 中。
+  \item \textbf{教研组签约}：若教研组作为组织与个人签订服务或劳动合同，教研组是 commissioner，签约人是 responsible；%
+  同一组织可以同时与多人建立不同时间段的责任关系。
+\end{itemize}
+
+\subsection*{Account / Entry / Transaction 的属性与记账规则}
+Account.balance 通常由该账户的 Entry 汇总得到；Entry.amount 是带符号的金额，Entry.datetime 记录入账时间，%
+Entry.operator 记录经手人或操作者。Transaction 把同一次业务的分录联系起来，基础转账交易有两笔 Entry，并满足“同币种、同计量单%
+位、无损耗时金额和为 0”。
+\begin{itemize}
+  \item 顾客付款 500 元：个人账户 Entry 为 $-500$，商场账户 Entry 为 $+500$，两笔 Entry 属于同一
+  Transaction。
+  \item 若另有 5 元手续费归平台，应明确归属：可建模顾客 $-500$、商场 $+500$ 的付款交易，以及商场 $-5$、平台 $+5$ 的手续费%
+  交易；不要为了凑两笔分录而漏掉费用或让总额不等。
+  \item 不同币种不能直接相加；需要先按明确汇率换算到同一记账单位，并保留换算事实。
+\end{itemize}
 \subsection*{Account / Transaction 例子}
 顾客付款 500 元：个人账户分录 $-500$，商场账户分录 $+500$；
 同一次 Transaction 联系两笔 Entry。车间领 5 桶漆：

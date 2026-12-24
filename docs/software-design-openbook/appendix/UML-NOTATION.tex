@@ -65,6 +65,30 @@
 \end{center}
 固定一端的一个实例，问另一端在同一时刻能有几个，把数字写在被数的一端。
 
+\subsection*{关联类的实际画法}
+关联类表示“关系本身也有数据”。先画 Student--Course 关联，再从这条关联线中间引一条\textbf{虚线}连接到 Enrollment 类；虚%
+线表示 Enrollment 是这条关联的关联类，不是依赖箭头。
+\begin{center}
+\begin{tikzpicture}[
+  class/.style={umlclass,font=\ttfamily\scriptsize,inner sep=3pt,
+    minimum width=2.2cm},
+  tag/.style={fill=white,inner sep=2pt,outer sep=1pt,
+    font=\scriptsize}]
+  \node[class] (student) at (0,1.5) {Student};
+  \node[class] (course) at (7,1.5) {Course};
+  \node[class] (enrollment) at (3.5,-0.8) {
+    Enrollment\nodepart{two}grade\\enrollDate};
+  \draw[umlassoc] (student) --
+    node[pos=0.25,above,tag]{0..*}
+    node[pos=0.5,above,tag]{选课}
+    node[pos=0.75,above,tag]{0..*}
+    (course);
+  \draw[dashed] (3.5,1.5) -- (enrollment.north);
+  \node[anchor=west,font=\scriptsize] at (3.7,0.45) {关联类};
+\end{tikzpicture}
+\end{center}
+Student 与 Course 是多对多选课关系；Enrollment 的 grade、enrollDate 描述一次具体选课，而不是 Student 或
+Course 各自的属性。若同一学生可以多次修读同一课程，每次修读都是一个 Enrollment 实例，此时更应保留该关联类及其历史。
 \subsection*{领域模型特有约束}
 \begin{itemize}
   \item 使用业务人员词汇，不画窗口、数据表、控制器等技术类。

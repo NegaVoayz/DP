@@ -97,11 +97,11 @@
     node[pos=0.5,right,tag]{调度历史}
     node[pos=0.84,right,tag]{0..*}
     (dispatch.north);
-  \draw[umlassoc] (repair.south east) --
-    node[pos=0.18,above,tag]{1}
-    node[pos=0.5,above,tag]{当前活动}
-    node[pos=0.82,above,tag]{0..1}
-    (activity.north west);
+  \draw[umlassoc] (repair.south east) to[bend right=22]
+    node[pos=0.18,below,tag]{1}
+    node[pos=0.5,below,tag]{当前调度}
+    node[pos=0.82,below,tag]{0..1}
+    (dispatch.south west);
   \draw[umlassoc] (dispatch.east) --
     node[pos=0.18,above,tag]{1}
     node[pos=0.5,above,tag]{执行历史}

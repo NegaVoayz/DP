@@ -27,11 +27,11 @@ Visitor 适用于\Term{对象结构稳定、对元素的操作经常增加}的�
 \begin{tikzpicture}[font=\small,
   visit label/.style={fill=white,inner sep=1.5pt,font=\scriptsize}]
   \node[umlclass3,text width=5.0cm] (element) at (0,0)
-    {Element\nodepart{two}\nodepart{three}+accept(v : Visitor)};
+    {«interface»\\Element\nodepart{two}\nodepart{three}+accept(v : Visitor)};
   \node[umlclass3,text width=5.0cm] (ce) at (0,-2.3)
     {ConcreteElement\nodepart{two}\nodepart{three}+accept(v)};
   \node[umlclass3,text width=5.0cm] (visitor) at (8.6,0)
-    {Visitor\nodepart{two}\nodepart{three}
+    {«interface»\\Visitor\nodepart{two}\nodepart{three}
       +visit(e : ConcreteElement)};
   \node[umlclass3,text width=5.0cm] (cv) at (8.6,-2.3)
     {ConcreteVisitor\nodepart{two}\nodepart{three}+visit(e)};
@@ -69,5 +69,70 @@ class ConcreteElement implements Element {
   \item 元素类型经常变化时，不应优先选择 Visitor。
 \end{itemize}
 \end{warnbox}
+
+
+\subsection*{补充：accept 的遍历职责与双分派全过程}
+元素本身决定如何暴露自己的孩子，因此递归遍历可以由聚合元素的 \texttt{accept} 承担。以文档节点为例，%
+\texttt{Document.accept(v)} 先让访问者处理当前节点，再对每个子节点调用 \texttt{child.accept(v)}；到达文%
+本、图片等叶子时结束递归。这样遍历结构留在对象结构内部，客户端不必知道节点如何存储。若让访问者自己遍历，则必须把子节点暴露给访问者，封装边界随之改变；两种方式%
+都是合法变体，但责任必须明确，不能两边各遍历一半。
+
+\begin{lstlisting}
+abstract class Node {
+    abstract void accept(Visitor v);
+}
+class Group extends Node {
+    private final List<Node> children = new ArrayList<>();
+    public void accept(Visitor v) {
+        v.visit(this);
+        for (Node child : children) child.accept(v);
+    }
+}
+class Text extends Node {
+    public void accept(Visitor v) { v.visit(this); }
+}
+\end{lstlisting}
+
+“双分派”不是调用两次 \texttt{visit}，而是一次调用由两个对象的运行时类型共同决定最终方法。设 \texttt{root} 的声明类型是
+\texttt{Node}，实际类型是 \texttt{Group}，\texttt{v} 的声明类型是 \texttt{Visitor}，实际类型是
+\texttt{ExportVisitor}，过程如下：
+\begin{enumerate}
+  \item 客户端调用 \texttt{root.accept(v)}。方法签名由 \texttt{Node} 决定，但实际执行
+  \texttt{Group.accept}。
+  \item \texttt{Group.accept} 中的 \texttt{this} 静态类型仍是 \texttt{Node}。执行
+  \texttt{v.visit(this)} 时，编译器按声明类型 \texttt{Node} 选择重载；运行时再按 \texttt{Group} 选择
+  \texttt{visit(Group)}。这是第一重分派，确定元素类型。
+  \item 进入 \texttt{visit(Group)} 后，方法体由 \texttt{v} 的实际类型 \texttt{ExportVisitor}%
+   决定。这是第二重分派，确定访问者算法。
+  \item 若 \texttt{Group.accept} 负责遍历，它随后让每个子节点重复上述过程；叶子只执行对应的
+  \texttt{visit(Leaf)}。
+\end{enumerate}
+
+\subsection*{补充：root.accept 与 visitor.visit 的输出差异}
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+调用入口 & 处理范围 & 典型输出 \\
+\midrule
+\texttt{root.accept(visitor)} & 当前节点及按 accept 规则可达的子节点 & 整棵文档的完整导出 \\
+\texttt{visitor.visit(root)} & 只处理传入对象的一个节点 & 仅容器节点自身的信息 \\
+\bottomrule
+\end{tabular}
+\end{center}
+例如文档根节点含一个文本子节点，\texttt{root.accept(v)} 会依次访问根节点和文本节点；直接调用 %
+\texttt{v.visit(root)} 不会自动进入子节点，因而缺少文本节点的内容。若直接调用时只存在 \texttt{visit(Node)}，连元素%
+类型分派也消失了。这个区别也是遍历责任归属的直接证据。
+
+\subsection*{补充：封装代价与常见变体}
+\begin{itemize}
+  \item 元素必须知道 \texttt{Visitor} 协议，形成“元素接口 $\rightarrow$ Visitor 接口”的双向概念依赖；把
+  Visitor 放进独立包可减轻编译耦合，却不能消除协议依赖。
+  \item 增加元素类型时，Visitor 接口及其全部实现都要增加对应重载。即使某个操作对新元素无意义，也必须显式处理，不能静默漏掉。
+  \item \texttt{accept} 公开了“可被访问”的入口，并可能暴露遍历顺序、是否重复访问等可观察行为；这些也属于对象结构契约。
+  \item 访问者若保存累计状态，重复调用 \texttt{accept} 可能重复计数。应明确状态是一次遍历一份，还是在访问者内部重置。
+  \item 变体包括“元素 accept 内部遍历”“访问者持有遍历器外部遍历”“迭代器提供孩子而访问者只处理当前节点”。选择依据是遍历结构是否稳定、是否%
+  需要复用遍历方式，而非固定套路。
+  \item 对存在环路的图不能直接套用树形递归；需要 visited 集合或改为带访问标记的遍历算法。
+\end{itemize}
 
 \end{compact}

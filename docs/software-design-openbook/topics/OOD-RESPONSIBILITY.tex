@@ -17,6 +17,21 @@
   \item 从消息反推设计类的方法、引用和必要可见性。
 \end{enumerate}
 
+\subsection*{经典 POS：enterItem 协作链}
+来源：Chapter 17 pp.27、32--33、37--48。先把表示层事件与系统操作分开，再沿消息链分配职责。
+\begin{answerbox}{一条可复述的调用链}
+UI 的 actionPerformed/onEnterItem
+$\rightarrow$ Register 或 ProcessSaleHandler 接收 enterItem(id, quantity)
+$\rightarrow$ Sale.makeLineItem(quantity)
+$\rightarrow$ 创建 SalesLineItem，并向 ProductSpecification 获取 price
+$\rightarrow$ Sale.addLineItem(lineItem)。
+需要小计时由 SalesLineItem.getSubtotal 计算 quantity $\times$ price；
+需要合计时由 Sale.getTotal 汇总各明细小计。
+\end{answerbox}
+控制器只把系统事件输入转交领域层；Sale 掌握本次销售的明细集合，SalesLineItem 掌握数量和产品规格，ProductSpecification %
+掌握单价。若让 UI 直接 new SalesLineItem、维护 Sale 集合并计算合计，就会把领域职责泄漏到表示层，并增加 UI 与领域类变化的耦合。%
+交互图中的每条消息还要求接收者具有对应方法；临时传入的 ProductSpecification 是使用依赖，Sale 长期持有的明细集合则进入设计类图。
+
 \subsection*{物业报修：assignWorker 协作}
 \begin{center}
 \begin{tikzpicture}[x=1cm,y=0.75cm,font=\scriptsize]
@@ -30,11 +45,11 @@
     (repair) at (10.8,0) {2 : Repair};
   \node[umlbox,font=\ttfamily\scriptsize,text width=2.7cm,align=center]
     (dispatch) at (14.4,0) {3 : Dispatch};
-  \draw[life] (controller.south) -- (0,-5.6);
-  \draw[life] (rr.south) -- (3.6,-5.6);
-  \draw[life] (wr.south) -- (7.2,-5.6);
-  \draw[life] (repair.south) -- (10.8,-5.6);
-  \draw[life] (dispatch.south) -- (14.4,-5.6);
+  \draw[life] (controller.south) -- (0,-6.7);
+  \draw[life] (rr.south) -- (3.6,-6.7);
+  \draw[life] (wr.south) -- (7.2,-6.7);
+  \draw[life] (repair.south) -- (10.8,-6.7);
+  \draw[life] (dispatch.south) -- (14.4,-6.7);
   \draw[msg] (0,-1.2) -- node[midway,above,fill=white,
     inner sep=2pt,font=\scriptsize]{find repair} (3.6,-1.2);
   \draw[msg] (0,-2.4) -- node[midway,above,fill=white,
@@ -42,10 +57,23 @@
   \draw[msg] (0,-3.6) -- node[midway,above,fill=white,
     inner sep=2pt,font=\scriptsize]{assign(dispatcher, worker)}
     (10.8,-3.6);
-  \draw[msg] (10.8,-4.8) -- node[midway,above,fill=white,
-    inner sep=2pt,font=\scriptsize]{create; addDispatch} (14.4,-4.8);
+  \draw[msg] (10.8,-4.05) -- (11.7,-4.05) -- (11.7,-4.35) --
+    (10.8,-4.35);
+  \node[font=\scriptsize,fill=white,inner sep=1pt,above=2pt]
+    at (11.25,-4.05) {checkNoActiveDispatch()};
+  \draw[msg] (10.8,-5.1) -- node[midway,above,fill=white,
+    inner sep=2pt,font=\scriptsize]{createDispatch(dispatcher, worker)}
+    (14.4,-5.1);
+  \draw[ret] (14.4,-5.45) -- node[midway,below,fill=white,
+    inner sep=2pt,font=\scriptsize]{d} (10.8,-5.45);
+  \draw[msg] (10.8,-6.05) -- (11.7,-6.05) -- (11.7,-6.35) --
+    (10.8,-6.35);
+  \node[font=\scriptsize,fill=white,inner sep=1pt,above=2pt]
+    at (11.25,-6.05) {addDispatch(d)};
 \end{tikzpicture}
 \end{center}
+\noindent\textit{图注：图中省略 find repair、find worker 与 assign 的返回消息（如有）。}
+结果：契约中的新调度、人员关联和活动关系均被落实。
 
 \subsection*{谁负责什么}
 \begin{itemize}
@@ -56,7 +84,6 @@
   \item \textbf{MaintenanceActivity}：记录一次维修的起止、内容和参与人。
 \end{itemize}
 
-\clearpage
 \subsection*{领域模型与设计类图的区别}
 \begin{center}
 \begin{tikzpicture}[font=\scriptsize,node distance=6mm]
@@ -70,6 +97,10 @@
   \node[font=\tiny,anchor=north] at (0,-0.9) {关联与多重性};
 \end{tikzpicture}
 \end{center}
+\begin{itemize}
+  \item \textbf{领域模型}：概念类、属性、关联、多重性；没有方法。
+  \item \textbf{设计类图}：软件类、方法签名、类型、可见性、引用和接口。
+\end{itemize}
 领域名词不会机械地一一变成程序类；同一概念可能由领域对象、应用服务和技术适配器共同实现。
 
 \subsection*{交互图检查}

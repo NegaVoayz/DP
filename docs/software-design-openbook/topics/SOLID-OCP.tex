@@ -35,10 +35,11 @@
   \node[font=\bfseries] (goodlabel) at (-1.7,-2.55) {正例};
   \node[umlbox] (canvas) at (0,-3.0) {Canvas};
   \node[umlclass] (shape) at (3.5,-3.0) {
-    Shape\nodepart{two}+draw()};
+    <<abstract>>\\Shape\nodepart{two}+draw()};
   \node[umlbox] (circle) at (6.5,-2.15) {Circle};
   \node[umlbox] (square) at (6.5,-3.0) {Square};
   \node[umlbox] (triangle) at (6.5,-3.85) {Triangle};
+  \node[font=\bfseries] (diplabel) at (10.5,-2.2) {另：DIP 示例};
   \node[umlbox] (client) at (8.8,-3.0) {Client};
   \node[umlbox] (server) at (12.2,-3.0) {ServerInterface};
   \draw[umldep] (canvas) --

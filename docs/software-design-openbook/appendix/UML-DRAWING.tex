@@ -33,7 +33,6 @@
 
 上格写类名，中格写属性，下格写方法。领域模型通常只保留上格和中格。
 
-\clearpage
 \subsection*{实例一：Observer 类图怎么画}
 \begin{enumerate}
   \item 找四个角色：Subject、Observer、ConcreteSubject、ConcreteObserver。
@@ -65,7 +64,6 @@ Subject 应依赖 Observer 抽象。通知方法写在 Subject 中，
 具体更新写在 ConcreteObserver 中。
 \end{warnbox}
 
-\clearpage
 \subsection*{实例二：Command 类图怎么画}
 \begin{enumerate}
   \item 先画 Invoker、Command、Receiver 的稳定关系。
@@ -107,25 +105,22 @@ Subject 应依赖 Observer 抽象。通知方法写在 Subject 中，
 \begin{center}
 \begin{tikzpicture}[scale=1.1,transform shape]
   \node[font=\small] (c) at (0,0) {Client};
-  \node[font=\small] (cc) at (3,0) {ConcreteCommand};
+  \node[font=\small] (cc) at (3,0) {cc : ConcreteCommand};
   \node[font=\small] (r) at (6,0) {Receiver};
   \node[font=\small] (i) at (9,0) {Invoker};
-  \node[font=\small] (k) at (12,0) {Command};
   \draw[life] (c.south) -- (0,-5.0);
   \draw[life] (cc.south) -- (3,-5.0);
   \draw[life] (r.south) -- (6,-5.0);
   \draw[life] (i.south) -- (9,-5.0);
-  \draw[life] (k.south) -- (12,-5.0);
   \draw[msg] (0,-1.0) -- node[midway,above,fill=white,
     inner sep=1pt,font=\scriptsize]{1: 创建并设置 Receiver} (3,-1.0);
   \draw[msg] (9,-2.0) --
-    node[midway,above,fill=white,inner sep=1pt]{2: execute()} (12,-2.0);
+    node[midway,above,fill=white,inner sep=1pt]{2: execute()} (3,-2.0);
   \draw[msg] (3,-3.0) --
     node[midway,above,fill=white,inner sep=1pt]{3: action()} (6,-3.0);
 \end{tikzpicture}
 \end{center}
 
-\clearpage
 \subsection*{实例三：SSD 时序图怎么画}
 \begin{enumerate}
   \item 只画外部 Actor 和黑盒 System，不展开内部对象。
@@ -142,12 +137,13 @@ Subject 应依赖 Observer 抽象。通知方法写在 Subject 中，
   \draw[life] (actor.south) -- (0,-6.0);
   \draw[life] (system.south) -- (7,-6.0);
   \draw[msg] (0,-1.0) -- node[midway,above,fill=white,
-    inner sep=1pt,font=\scriptsize]{assign(repairId, workerId)} (7,-1.0);
+    inner sep=1pt,font=\scriptsize]{assignWorker(repairId, workerId)}
+    (7,-1.0);
   \draw[ret] (7,-1.8) -- node[midway,below,fill=white,
     inner sep=1pt,font=\scriptsize]{dispatchResult} (0,-1.8);
   \draw[dashed] (-0.35,-2.45) rectangle (7.35,-5.65);
   \node[anchor=south west,fill=white,inner sep=1pt,font=\scriptsize]
-    at (0.35,-2.35) {loop};
+    at (0.35,-2.35) {loop [每个维修活动]};
   \draw[msg] (0,-3.0) -- node[midway,above,fill=white,
     inner sep=1pt,font=\scriptsize]{startActivity(dispatchId)} (7,-3.0);
   \draw[ret] (7,-3.65) -- node[midway,below,fill=white,
@@ -158,13 +154,13 @@ Subject 应依赖 Observer 抽象。通知方法写在 Subject 中，
     inner sep=1pt,font=\scriptsize]{finishResult} (0,-5.0);
 \end{tikzpicture}
 \end{center}
+\noindent\textit{图注：loop 的每次迭代均返回一个新的 activityId。}
 
 \begin{warnbox}{SSD 不要画自消息}
 SSD 是黑盒系统视图。``检查库存''``创建明细''等内部动作
 不要画成 System $\rightarrow$ System；它们属于协作图或操作契约。
 \end{warnbox}
 
-\clearpage
 \subsection*{实例四：领域模型概念类图怎么画}
 \begin{enumerate}
   \item 类名用业务术语，只写基本属性，不写软件方法。
@@ -185,12 +181,15 @@ SSD 是黑盒系统视图。``检查库存''``创建明细''等内部动作
     工号\\姓名};
   \draw[umlassoc] (repair.east) --
     node[pos=0.12,above,fill=white,inner sep=1pt]{1}
+    node[midway,below,fill=white,inner sep=1pt]{经历}
     node[pos=0.88,above,fill=white,inner sep=1pt]{0..*} (dispatch.west);
   \draw[umlassoc] (dispatch.south) --
     node[pos=0.12,right,fill=white,inner sep=1pt]{1}
+    node[midway,left,fill=white,inner sep=1pt]{分解为}
     node[pos=0.88,right,fill=white,inner sep=1pt]{0..*} (activity.north);
   \draw[umlassoc] (worker.east) --
     node[pos=0.12,above,fill=white,inner sep=1pt]{1}
+    node[midway,below,fill=white,inner sep=1pt]{执行}
     node[pos=0.88,above,fill=white,inner sep=1pt]{0..*}
     (activity.west);
 \end{tikzpicture}

@@ -61,6 +61,31 @@ void transferKeepsBothBalances() {
 }
 \end{lstlisting}
 再测转账 201 被拒且双方余额不变。只断言总额 300 会漏掉“完全没有转账”的错误实现。
+\subsection*{好测试的四条性质}
+\begin{enumerate}
+  \item \textbf{无副作用}：运行前后共享系统与外部资源状态保持不变；测试数据放在隔离环境或内存替身中。
+  \item \textbf{互相独立}：每个用例都能单独运行，不依赖执行顺序或前一个用例留下的数据。
+  \item \textbf{精心设计}：测试也是程序，要用清楚的 Arrange--Act--Assert、必要的继承/组合和公共夹具，避免复制粘贴。
+  \item \textbf{快速运行}：慢测试会阻碍频繁执行，把真实数据库、网络和文件测试留给少量集成测试。
+\end{enumerate}
+这四条共同服务于“随时可以运行”：只有反馈回路足够快且结果可信，TDD 才能持续指导设计。
+
+\subsection*{Command 模式的分层测试}
+{\small
+\begin{longtable}{p{0.22\textwidth}p{0.40\textwidth}p{0.28\textwidth}}
+\toprule
+层 & 测什么 & 手段 \\
+\midrule
+\endhead
+接收者层 & 业务动作本身，如复制逻辑 & 纯单元测试，不涉及命令框架 \\
+命令层 & 执行后的状态变化、\texttt{undo()} 是否精确还原 & 直接构造命令，使用真实或替身接收者 \\
+调用者/组合层 & 宏命令调用顺序、队列行为 & 用 mock 命令验证谁被调用、按什么顺序调用 \\
+端到端 & 入口 $\rightarrow$ 命令 $\rightarrow$ 接收者的真实操作链 & 少量集成或 E2E 测试 \\
+\bottomrule
+\end{longtable}
+}
+每层只测自己的职责。接收者状态用结果断言，命令编排顺序用交互验证；不要用一层测试重复证明所有层，也不要用 mock 的“成功”替代真实集成验证。
+
 \subsection*{失败恢复答题链}
 “先定义失败点 $\rightarrow$ 阻止继续执行 $\rightarrow$ 检查已发生的部分修改 $\rightarrow$ 采用事务回滚、
   持久化补偿或明确的人工处理 $\rightarrow$ 用集成测试重新读取数据验证一致性 $\rightarrow$ 重试使用幂等键，防止重复副作用。”

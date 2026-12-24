@@ -18,6 +18,39 @@
   \item 若关系本身有时间、状态、结果或多次发生历史，提升为记录类。
 \end{enumerate}
 
+\subsection*{常用关系五分类}
+严格说只有 Association 译作“关联”，其余是容易在建模题中一起判断的相关关系。先按业务语义选择，再决定线和箭头：
+\begin{enumerate}
+  \item \textbf{关联 Association}：有持续业务联系，如实线表示；不自动代表成员变量、外键或调用。
+  \item \textbf{聚合 Aggregation}：整体与部分的较弱关系，空心菱形在整体端；部分可独立存在，如团队与成员。
+  \item \textbf{组合 Composition}：整体与部分的强生命周期关系，实心菱形在整体端；部分随整体创建和销毁，如订单与订单明细。
+  \item \textbf{泛化 Generalization}：一般与特殊，实线加空心三角指向父类，如 Person 与 Employee 的角色特化。
+  \item \textbf{依赖 Dependency}：临时使用，虚线加普通箭头指向被使用者；领域模型通常少用，不能拿它代替持续业务关联。
+\end{enumerate}
+关联类 Association Class 是关联的一种细化：当关系本身需要属性、状态或历史时，用关联类表示，而不是再把它算成另一种基本关系。
+
+\subsection*{Company--Person 的 Employer / Employee 角色}
+同一条 Company--Person 关联可以从两个方向命名：Company 是 Employer（雇主），Person 是 Employee（雇员）。角色%
+名说明“这一端在关系中做什么”，不是新的类。
+\begin{center}
+\begin{tikzpicture}[
+  class/.style={umlclass,font=\ttfamily\scriptsize,inner sep=3pt,
+    minimum width=1.8cm},
+  tag/.style={fill=white,inner sep=2pt,outer sep=1pt,
+    font=\scriptsize}]
+  \node[class] (company) at (0,0) {Company};
+  \node[class] (person) at (6,0) {Person};
+  \draw[umlassoc] (company) --
+    node[pos=0.16,above,tag]{1}
+    node[pos=0.32,above,tag]{Employer}
+    node[pos=0.5,above,tag]{雇用}
+    node[pos=0.68,above,tag]{Employee}
+    node[pos=0.84,above,tag]{0..*}
+    (person);
+\end{tikzpicture}
+\end{center}
+若雇佣关系需要入职日期、离职日期、职位、合同状态，或同一个人与同一家公司可以有多段雇佣，则提升为 Employment（或 Accountability）类；%
+否则保留普通关联即可。
 \subsection*{常见关联类型}
 
 \begin{center}

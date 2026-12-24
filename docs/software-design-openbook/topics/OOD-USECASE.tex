@@ -9,6 +9,56 @@
 用例描述外部参与者如何通过系统获得可观察的业务价值，是一组相关成功与失败场景的集合。用例名以动词开始，写参与者意图，不写按钮、窗口和内部算法。
 \end{answerbox}
 
+\subsection*{核心定义与三种详述程度}
+\begin{itemize}
+  \item \textbf{Actor 参与者}：具有行为的外部角色，可以是人、
+    软硬件系统或组织；它位于系统边界外并追求某个目标。
+  \item \textbf{Scenario 场景}：参与者和系统之间一条特定的活动与
+    交互序列，是用例的一次具体执行，也称用例实例。
+  \item \textbf{Use case 用例}：一组相关成功与失败场景的集合。
+    同一“处理销售”中，足额现金成功、商品号无效、支付被拒
+    是不同场景，不是不同用例。
+\end{itemize}
+
+\begin{center}
+\begin{tabular}{@{}p{2.0cm}p{6.4cm}p{5.6cm}@{}}
+\toprule
+形式 & 内容与用途 & 典型出现阶段 \\
+\midrule
+摘要 & 简洁的一段式，通常只概述主要成功场景 &
+早期需求分析，快速建立范围与非正式共识。 \\
+非正式 & 几个段落覆盖成功、失败等不同场景，格式灵活 &
+早期需求分析，补充摘要未表达的分支。 \\
+详述 & 完整步骤、变化、前置条件、成功保证及补充信息 &
+首次需求讨论会即可详细编写少量高价值用例；
+课件以约 10\% 为示例，不是所有用例都必须详述。 \\
+\bottomrule
+\end{tabular}
+\end{center}
+摘要 $\rightarrow$ 非正式 $\rightarrow$ 详述是逐步补充细节，不是三种互相替代的
+用例定义；详述比例由价值、风险和不稳定性决定。
+
+\subsection*{发现用例与有效性测试}
+\begin{enumerate}
+  \item \textbf{选系统边界}：明确哪些职责属于本系统。
+  \item \textbf{确定主要参与者}：找直接触发系统服务的外部角色。
+  \item \textbf{确定各参与者的目标}：说明希望通过系统完成什么。
+  \item \textbf{定义并命名用例}：用动宾短语表达用户目标，
+    再为该目标整理成功与失败场景。
+\end{enumerate}
+\begin{warnbox}{三个尺度不同的有效性测试}
+\begin{itemize}
+  \item \textbf{老板测试}：用例是否对组织业务有价值、值得投入？
+    老板关心经营结果，而不是窗口或数据库操作。
+  \item \textbf{EBP 测试}：是否构成基本业务过程（Elementary
+    Business Process），能增加可量化业务价值，并留下持久数据？
+    例如完成一次销售；“输入一个字符”通常只是一个内部步骤。
+  \item \textbf{规模测试}：详述用例是否包含过多步骤、需要数页，
+    暴露出目标过大、多个业务过程混杂或范围失控？
+\end{itemize}
+\end{warnbox}
+三个测试回答不同问题：值得做、业务粒度合适、文本规模可控。
+
 \subsection*{详述用例的必备部分}
 \begin{itemize}
   \item 名称、系统范围、级别、主要参与者。
@@ -38,6 +88,41 @@
 \end{enumerate}
 扩展：2a 无匹配工人，保持待调度并提示；4a 一次无法完成，结束本次活动并允许继续安排；任意阶段不满意，进入投诉流程。
 
+\subsection*{经典 POS：处理销售的四步场景}
+范围：NextGen POS。级别：用户目标。主要参与者：收银员。
+前置：顾客已携带商品到收银台，收银员已经过认证。
+成功保证：销售与支付已记录，库存已更新，顾客取得收据。
+\begin{enumerate}
+  \item 顾客携带所购商品或服务到收银台付款，收银员开始新销售，
+    系统建立本次销售。
+  \item 收银员输入商品号和数量，系统记录销售明细，并显示商品
+    描述、金额与累计总额。
+  \item 收银员重复第 2 步，直到所有商品录入完毕；随后结束录入，
+    系统给出含税总额。
+  \item 收银员告知顾客总额并收款，系统验证并记录支付，
+    给出找零和收据，更新库存。
+\end{enumerate}
+
+\subsection*{扩展编号与恢复位置}
+扩展编号中的数字指向 \textbf{MSS 的步骤号}，字母区分同一位置的
+不同分支；扩展自己的步骤再单独编号。恢复位置必须明确，
+不能只写“提示错误”而留下流程去向。
+\begin{answerbox}{处理销售：分支与出口}
+2a 商品号无效：1. 系统提示错误；2. 不记录本次明细，
+累计总额不变；3. 返回第 2 步，等待重新输入。
+\\
+3a 现金不足且商店只接受足额现金：1. 系统提示差额；
+2. 返回第 4 步，等待补收或改用其他支付方式。
+\\
+4a 支付被拒：1. 系统记录失败并提示；2. 不建立成功支付；
+3. 返回第 4 步，等待另选支付方式。
+\\
+若分支不能恢复，须说明终止条件与结果，例如多次失败后取消
+本次销售，并明确已录入明细是否保留。
+\end{answerbox}
+“恢复”既可用于设计失败恢复，也可用于文本控制流；
+这里的“返回第 2 步”是读者和实现者都能理解的场景出口。
+
 \subsection*{用户故事速记}
 \begin{center}
 \begin{tikzpicture}[font=\scriptsize]
@@ -48,28 +133,74 @@
     label={[anchor=north west]north west:物业报修系统}]
     (boundary) at (5.2,-0.3) {};
   \node[draw,rounded corners=9pt,minimum width=2.1cm,
-    minimum height=0.52cm] (register) at (3.7,1.2) {登记报修};
+    minimum height=0.52cm] (register) at (3.2,1.2) {登记报修};
   \node[draw,rounded corners=9pt,minimum width=2.1cm,
-    minimum height=0.52cm] (process) at (6.7,0) {处理报修};
+    minimum height=0.52cm] (execute) at (3.2,0) {执行维修};
   \node[draw,rounded corners=9pt,minimum width=2.1cm,
-    minimum height=0.52cm] (assign) at (3.7,-1.2) {安排维修};
+    minimum height=0.52cm] (assign) at (3.2,-1.2) {安排维修};
   \node[draw,rounded corners=9pt,minimum width=2.1cm,
-    minimum height=0.52cm] (rate) at (6.7,-2.0) {提交评价};
+    minimum height=0.52cm] (process) at (6.6,0) {处理报修};
+  \node[draw,rounded corners=9pt,minimum width=2.1cm,
+    minimum height=0.52cm] (rate) at (6.6,-2.0) {提交评价};
   \draw[umlassoc] (owner.east) -- (register.west);
-  \draw[umlassoc] (worker.east) -- (process.west);
+  \draw[umlassoc] (worker.east) -- (execute.west);
   \draw[umlassoc] (dispatcher.east) -- (assign.west);
   \draw[umlassoc,rounded corners=2mm]
-    (owner.north) -- (0,2.7) -- (9.7,2.7)
-    -- (9.7,-2.0) -- (rate.east);
+    (owner.north) -- (0,2.7) -- (8.7,2.7)
+    -- (8.7,-2.0) -- (rate.east);
   \draw[umldep,rounded corners=2mm]
-    (process.south) -- (6.7,-0.6) -- (3.7,-0.6) -- (assign.north)
+    (process.north west) -- (register.south east)
+    node[pos=0.5,above=3pt,fill=white,inner sep=1.5pt,
+      font=\scriptsize]{<<include>>};
+  \draw[umldep,rounded corners=2mm]
+    (process.west) -- (execute.east)
+    node[pos=0.5,above=3pt,fill=white,inner sep=1.5pt,
+      font=\scriptsize]{<<include>>};
+  \draw[umldep,rounded corners=2mm]
+    (process.south west) -- (assign.north east)
     node[pos=0.5,below=3pt,fill=white,inner sep=1.5pt,
       font=\scriptsize]{<<include>>};
 \end{tikzpicture}
 \end{center}
-\clearpage
 \subsection*{用户故事的用法}
 用户故事是较小的价值片段，细节通过对话澄清，用验收标准确认完成；不能代替完整用例流程。
+
+\begin{answerbox}{用户故事速记}
+As a ... / I want ... / so that ...
+3C：Card 卡片、Conversation 对话、Confirmation 确认。
+INVEST：独立、可协商、有价值、可估计、小、可测试。
+\end{answerbox}
+
+\subsection*{用户故事的 3C 与验收例}
+\begin{center}
+\begin{tabular}{@{}p{2.5cm}p{11.5cm}@{}}
+\toprule
+组成部分 & 作用与判据 \\
+\midrule
+Card 卡片 & 一句简短故事，供计划与提醒；不是完整需求记录。 \\
+Conversation 对话 & 围绕故事澄清规则、边界、异常与业务术语，
+    把未写出的细节变成共享理解。 \\
+Confirmation 确认 & 用可执行验收测试表达并归档细节，
+    据此判断故事何时完成。 \\
+\bottomrule
+\end{tabular}
+\end{center}
+卡片上的“As a \ldots / I want \ldots / so that \ldots”只是起点。
+没有对话，模糊词汇无法消除；没有确认，团队可能各自理解“完成”。
+
+\begin{answerbox}{故事与 Given/When/Then 验收例}
+故事：作为收银员，我希望能更正误录数量，以便正确结算。
+\\
+Given 当前销售尚未结束，且商品 A 已按数量 2 录入；
+When 收银员将 A 的数量改为 1；
+Then 该明细数量为 1，明细金额及累计总额减少一个 A 的单价。
+\\
+失败例：Given 商品号 X 不存在；When 收银员录入 X 和数量 1；
+Then 系统拒绝录入，未新增明细，原累计总额保持不变。
+\end{answerbox}
+Given 描述初始状态，When 描述触发事件，Then 描述可观察结果；
+多组前提或结果用 And 连接。验收例应能区分实现是否真的正确，
+不写“系统正常工作”这类不可判定的断言。
 
 \noindent include 从基础用例指向复用行为；extend 从条件扩展指向基础用例。
 文本中有异常分支，不代表一定要另画扩展用例。

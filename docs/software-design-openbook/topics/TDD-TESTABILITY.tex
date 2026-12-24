@@ -6,7 +6,8 @@
 \setlist{itemsep=0pt,topsep=1pt,parsep=0pt}
 \renewcommand{\arraystretch}{1.02}
 \Topic{TDD-TESTABILITY}{可测试性与依赖注入}{tdd-testability}{P0}
-{2026 tdd.pdf p.13--16、23--25、29--32；开卷复习手册 p.19--20；SOLID-2.pdf p.19--20}
+{2026 tdd.pdf p.13--16、23--25、29--32、35；开卷复习手册 p.19--20；SOLID-2.pdf
+p.19--20；reference/复习.md 的 OrderController 例题}
 
 \begin{answerbox}{30 秒答案}
 可测试必须同时满足“控制输入、观测输出”。随机数、时钟、全局状态和类内 new 使输入不可控；只打印或只写库使输出不可观测。先抽出接口形成接缝，再用
@@ -59,7 +60,7 @@ final class DiceGame {
 \begin{center}
 \begin{tikzpicture}[node distance=5mm,font=\scriptsize]
   \node[umlbox] (test) at (0,2.2) {Test};
-  \node[umlclass] (source) at (0,0.8) {RandomSource\nodepart{two}
+  \node[umlclass] (source) at (0,0.8) {«interface»\\RandomSource\nodepart{two}
     +nextInt(bound)};
   \node[umlclass] (default) at (-3.6,0.8) {DefaultRandom};
   \node[umlclass] (fixed) at (3.6,0.8) {FixedRandom};
@@ -85,6 +86,83 @@ final class DiceGame {
 \subsection*{DI 与 DIP 的得分句}
 DI 是把依赖从外部传入的装配手段；DIP 要求高层策略与底层细节都依赖抽象。只把具体类作为参数传入，虽然形式上是注入，业务仍可能耦合该类。IoC
   强调“不负责创建的对象由外部传入”；服务定位器仍会耦合具体服务。
+
+\subsection*{例题：SignInSheet 的 Clock 与 AuditLog}
+\begin{lstlisting}[language=Java]
+// 原代码：时间不可控、结果只打印、AuditLog 在类内 new
+class SignInSheet {
+    void signIn(String name) {
+        LocalDateTime now = LocalDateTime.now();
+        boolean late = now.getHour() >= 9;
+        System.out.println(name + (late ? " 迟到 " : " 已签到 "));
+        new AuditLog().write(name, now);
+    }
+}
+\end{lstlisting}
+测试困难依次是：系统时钟使 08:59/09:00 不可复现；控制台输出没有断言出口；类内创建 \texttt{AuditLog} 会写真实资源。抽出
+\texttt{Clock} 与 \texttt{AuditLog} 并构造器注入，判定结果作为返回值，打印交给调用层。
+\begin{lstlisting}[language=Java]
+interface Clock { LocalDateTime now(); }
+interface AuditLog {
+    void write(String name, LocalDateTime time);
+}
+final class SignInSheet {
+    private final Clock clock;
+    private final AuditLog auditLog;
+    SignInSheet(Clock clock, AuditLog auditLog) {
+        this.clock = clock;
+        this.auditLog = auditLog;
+    }
+    boolean signIn(String name) {
+        LocalDateTime now = clock.now();
+        boolean late = now.getHour() >= 9;
+        auditLog.write(name, now);
+        return late;
+    }
+}
+\end{lstlisting}
+\begin{lstlisting}[language=Java]
+@Test
+void distinguishesEightFiftyNineFromNine() {
+    List<String> events = new ArrayList<>();
+    AuditLog log = (name, time) -> events.add(name + "@" + time);
+    SignInSheet early = new SignInSheet(
+        () -> LocalDateTime.of(2026, 1, 1, 8, 59), log);
+    SignInSheet nine = new SignInSheet(
+        () -> LocalDateTime.of(2026, 1, 1, 9, 0), log);
+    assertFalse(early.signIn("Alice")); // 08:59：未迟到
+    assertTrue(nine.signIn("Alice"));   // 09:00：迟到
+    assertEquals(List.of(
+        "Alice@2026-01-01T08:59", "Alice@2026-01-01T09:00"), events);
+}
+\end{lstlisting}
+若“先打印、后审计”的顺序也是外部契约，应把展示依赖一并注入或在应用服务中保持原顺序；可测试性改造不能顺手改变可观察行为。
+
+\subsection*{例题：OrderController.pay 的 OrderRepo 与 Payment}
+\begin{lstlisting}[language=Java]
+interface OrderRepo {
+    Order load(String id);
+    void save(Order order);
+}
+interface Payment { void charge(long amount); }
+final class OrderController {
+    private final OrderRepo repo;
+    private final Payment payment;
+    OrderController(OrderRepo repo, Payment payment) {
+        this.repo = repo;
+        this.payment = payment;
+    }
+    void pay(String orderId) {
+        Order order = repo.load(orderId);
+        payment.charge(order.amount());
+        repo.save(order.paid());
+    }
+}
+\end{lstlisting}
+测试用内存 \texttt{FakeRepo} 和记录调用的 \texttt{RecordingPayment}：给定订单金额 100，调用
+\texttt{pay("1")} 后断言只扣款一次、保存的是已支付订单，并验证
+\texttt{load $\rightarrow$ charge $\rightarrow$ save} 的顺序。再测扣款抛异常时不保存、不产生已支付状态。%
+这样单元测试不连接数据库、不真实扣款；真实事务与支付渠道仍由少量集成测试验证。
 
 \textbf{评分点：}每条不可测点标明是输入、输出还是依赖获取问题；给出接口、注入点、生产实现与测试替身；说明返回值/断言出口，不只写“加 Mock”。
 

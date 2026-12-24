@@ -32,9 +32,16 @@
     维修活动\nodepart{two}开始\\结束\\处理内容};
   \node[umlclass,font=\ttfamily\scriptsize] (period) at (7.4,-2.9) {
     时间段\nodepart{two}开始\\结束};
-  \draw[umlassoc] (repair) --
-    node[pos=0.5,right,fill=white,inner sep=1pt,font=\scriptsize]{涉及}
-    (worker);
+  \draw[umlassoc] (repair.east) --
+    node[pos=0.2,above,fill=white,inner sep=1pt,font=\scriptsize]{1}
+    node[pos=0.5,above,fill=white,inner sep=1pt,font=\scriptsize]{经历}
+    node[pos=0.8,above,fill=white,inner sep=1pt,font=\scriptsize]{0..*}
+    (dispatch.west);
+  \draw[umlassoc] (dispatch.south east) to[bend right=18]
+    node[pos=0.2,above,fill=white,inner sep=1pt,font=\scriptsize]{1}
+    node[pos=0.5,above,fill=white,inner sep=1pt,font=\scriptsize]{派工}
+    node[pos=0.8,above,fill=white,inner sep=1pt,font=\scriptsize]{0..*}
+    (worker.north east);
   \draw[umlassoc] (dispatch) --
     node[pos=0.5,above,fill=white,inner sep=1pt,font=\scriptsize]{分解为}
     node[pos=0.22,below,fill=white,inner sep=1pt,font=\scriptsize]{1}
@@ -51,6 +58,28 @@
 \end{center}
 
 
+\subsection*{导出属性：/total : Money}
+UML 中属性名前加 \texttt{/} 表示导出属性，即由其他数据计算得到，默认不重复存储。销售总额可由各销售明细的小计求和得到：
+\begin{center}
+\begin{tikzpicture}
+  \node[umlclass,font=\ttfamily\scriptsize] (sale) at (0,0) {
+    Sale\nodepart{two}date\\/total : Money};
+  \node[umlclass,font=\ttfamily\scriptsize] (line) at (5,0) {
+    SaleLineItem\nodepart{two}quantity\\unitPrice : Money};
+  \draw[umlassoc] (sale) --
+    node[pos=0.25,above,fill=white,inner sep=1pt,font=\scriptsize]{1}
+    node[pos=0.5,above,fill=white,inner sep=1pt,font=\scriptsize]{包含}
+    node[pos=0.75,above,fill=white,inner sep=1pt,font=\scriptsize]{0..*}
+    (line);
+\end{tikzpicture}
+\end{center}
+其计算规则可写为：\texttt{total = sum(line.quantity × line.unitPrice)}，并按 Money 的币种和精度规则%
+汇总。只有明确需要优化查询或保存历史快照时，才把导出值另存为物理字段；此时必须定义同步时机和不变量，避免与明细不一致。
+
+\subsection*{共享属性放在共同父类}
+Person 与 Company 都需要名称、地址、电话、邮箱时，可把这些共同逻辑数据提升到 Party；Person 保留出生日期等个人属性，Company%
+ 保留成立日期、统一社会信用代码等组织属性。不要让 Person 和 Company 各自复制一套地址、电话和邮箱，也不要把子类特有属性硬塞进父类。%
+Address、Phone、Email 若需要结构或校验，可进一步作为值对象。
 \subsection*{何时扩充基本数据类型}
 \begin{itemize}
   \item 可以拆成有意义的部分，如地址、人名、电话号码。
@@ -74,7 +103,7 @@
     维修活动\nodepart{two}开始时间\\结束时间\\处理内容};
   \node[umlclass,font=\ttfamily\scriptsize] (period) at (4,0) {
     时间段\nodepart{two}开始\\结束};
-  \draw[umldep] (activity) --
+  \draw[umlassoc] (activity) --
     node[pos=0.5,above,fill=white,inner sep=1pt,font=\scriptsize]{使用}
     (period);
 \end{tikzpicture}

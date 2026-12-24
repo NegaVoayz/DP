@@ -38,11 +38,11 @@ Composite 用树形结构表达\Term{部分--整体}，使客户端对单个对�
       font=\scriptsize]{统一使用} (component);
   \draw[umlherit] (leaf.north) -- (component.south west);
   \draw[umlherit] (composite.north) -- (component.south east);
-  \draw[umlaggregate] (component.east) -- (5.3,1.1) -- (5.3,-0.9)
+  \draw[umlcomposite] (composite.east) -- (5.3,-0.9) -- (5.3,1.1)
     -- node[pos=0.5,above,fill=white,inner sep=1.5pt,
       font=\scriptsize]{children}
-    node[pos=0.8,below,fill=white,inner sep=1.5pt,
-      font=\scriptsize]{0..*} (composite.east);
+    node[pos=0.2,below,fill=white,inner sep=1.5pt,
+      font=\scriptsize]{0..*} (component.east);
 \end{tikzpicture}
 \end{center}
 
@@ -76,5 +76,44 @@ class Composite extends Component {
   \item Composite 的核心是统一接口，不是“有一个 children 字段”就算组合模式。
 \end{itemize}
 \end{warnbox}
+
+
+\subsection*{补充：使用 Composite 的三条判据}
+同时满足以下三条，组合模式才有清晰依据：
+\begin{enumerate}
+  \item \Term{部分--整体层次}：存在真实树形结构，容器由同类组件组成，且可以多层嵌套。
+  \item \Term{统一客户端契约}：客户端有权把 Leaf 与 Composite 都当作 Component 使用，例如都调用
+  \texttt{draw()}、\texttt{size()} 或 \texttt{check()}。
+  \item \Term{递归组合操作}：容器的操作应能按统一语义委托给子组件，而不是仅共享一个父类或都含有 children 字段。
+\end{enumerate}
+文件夹与文件满足三条：文件是叶子，文件夹包含文件或文件夹，客户端统一计算大小。普通“订单头与订单行”如果只是固定字段组合、没有递归容器语义，则不必强行使用
+Composite。若一个组件既可能是叶子又可能是容器，才体现“容器也能作为组件使用”的关键性质。
+
+\subsection*{补充：Leaf 的 add/remove 与透明式设计}
+透明式把 \texttt{add/remove} 放到 Component，客户端无需判断就能统一调用。代价是 Leaf 没有孩子，只能明确拒绝：
+\begin{lstlisting}
+class Leaf extends Component {
+    public void add(Component child) {
+        throw new UnsupportedOperationException("Leaf has no children");
+    }
+    public void remove(Component child) {
+        throw new UnsupportedOperationException("Leaf has no children");
+    }
+}
+\end{lstlisting}
+抛异常比静默成功更安全，因为静默忽略会让客户端误以为组件树已经改变。若客户端经常对叶子调用子管理，应重新检查职责，而不是到处捕获该异常。安全式把子管理移到
+Composite，Leaf 不再暴露无意义方法，但客户端必须判断当前节点是否为容器；这牺牲了完全统一的接口，却换来了更准确的类型契约。
+
+\subsection*{补充：环路、多父节点与重复添加约束}
+若把 Composite 直接或间接加入自己的后代，就会形成环。递归执行 \texttt{operation()} 将无限循环，最终栈溢出。add 前应沿候选%
+父节点向上检查：若发现候选节点就是当前组件，或当前组件已经出现在其祖先链中，就拒绝添加。也可以对深树设置明确的操作深度限制，但这只能降低风险，不能替代结构约束。
+
+\begin{itemize}
+  \item 树形模型通常要求每个节点最多一个父节点。将已有子节点加入新父节点时，应先从原父节点移除，或拒绝这次重挂。
+  \item 若允许多个父节点，模型实际变为 DAG；“整树大小”会重复计算共享子树，删除一个父引用也不意味着删除共享节点。必须据此定义遍历、删除和统计语义。
+  \item 重复添加同一子节点会产生重复输出。应按语义选择拒绝、忽略，或允许列表中的多个引用；列表容器通常应保证同一父节点下引用唯一。
+  \item 移除操作应处理“节点不在当前 children 中”的情况，并保持父节点记录的同步。
+  \item 结构约束属于组合不变量，不能只靠“客户端会正确调用”的假设。
+\end{itemize}
 
 \end{compact}

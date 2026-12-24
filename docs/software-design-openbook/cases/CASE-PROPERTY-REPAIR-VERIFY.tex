@@ -1,0 +1,90 @@
+\begin{compact}
+\setlist{itemsep=0pt,topsep=2pt,parsep=0pt}
+\setlength{\parskip}{2pt}
+\titlespacing*{\subsection}{0pt}{5pt}{2pt}
+\section*{物业报修：三场景验证与答题清单}
+\markboth{物业报修：验证与清单}{物业报修：验证与清单}
+
+\subsection*{场景 A：故障类别判断错误后重新调度}
+\begin{answerbox}{验证链}
+需求：第一次派工发现工种不匹配，需要重新派另一名工人。
+模型路径：报修单 $\rightarrow$ 调度历史 $\rightarrow$ 旧调度
+$\rightarrow$ 当前活动调度 $\rightarrow$ 新调度。
+状态变化：旧调度结束并保留，新调度创建并成为活动。
+关键查询：该报修经历哪些工人、每次调度时间和状态。
+缺少记录类则只能看到当前工人，历史丢失。
+\end{answerbox}
+
+\subsection*{场景 B：复杂故障分多次维修}
+\begin{answerbox}{验证链}
+需求：同一调度下工人多次到现场处理，可能跨越数天。
+模型路径：调度记录 $\rightarrow$ 维修活动集合 $\rightarrow$ 每次开始/结束/内容。
+关键查询：报修累计工时、工人某时间段工时、当前是否有未结束活动。
+不变量：每次活动独立开始和结束；未结束活动不能计入已完成工时。
+缺少活动记录则无法统计工作量。
+\end{answerbox}
+
+\subsection*{场景 C：不满意后多次投诉}
+\begin{answerbox}{验证链}
+需求：报修人可多次投诉，每次涉及当时参与的工人和调度员。
+模型路径：报修单 $\rightarrow$ 投诉集合 $\rightarrow$ 应说明人员
+$\rightarrow$ 情况说明 $\rightarrow$ 处理结果。
+状态变化：待说明 $\rightarrow$ 待处理 $\rightarrow$ 已关闭。
+关键查询：谁尚未提交说明、投诉处理结果。
+缺少情况说明则无法证明关闭条件成立。
+\end{answerbox}
+
+\subsection*{查询能力对照}
+\begin{itemize}
+  \item 报修状态与调度过程：报修单 + 全部调度记录 + 维修活动。
+  \item 工人当前任务与投诉：当前调度 + 未完成活动 + 涉及该工人的投诉。
+  \item 当前活动调度：报修单的 $0..1$ 活动关系，或由状态为活动的记录推导。
+  \item 工人是否空闲：是否存在当前活动调度或未结束维修活动。
+  \item 报修工时：该报修全部维修活动的有效时长之和。
+  \item 工人时间段工时：该工人在区间内维修活动的有效时长之和。
+\end{itemize}
+
+\subsection*{跨产物一致性答题链}
+\begin{answerbox}{一条线索贯穿所有产物}
+需求条款 $\rightarrow$ 用例/场景 $\rightarrow$ SSD 系统操作
+$\rightarrow$ 操作契约 $\rightarrow$ 对象交互与职责分配
+$\rightarrow$ 设计类图的方法、引用和依赖
+$\rightarrow$ 领域模型的不变量与三场景验证。
+\end{answerbox}
+以 assignWorker 为例：需求“按故障类别推荐工人、同一报修至多一个活动调度”对应处理报修场景；SSD 出现
+assignWorker(repairId, workerId)；契约规定新旧调度、当前指针和失败不变；交互图由 Controller 协调 Repair、%
+Worker、Dispatch；设计类图补上 assign、checkNoActiveDispatch、addDispatch 及长期引用；最后用两个调度员并%
+发派工和重复提交验证唯一性、原子性与幂等性。若契约写“创建调度”，交互图却没有创建消息，或类图没有承载调度历史的关系，就是产物不一致。
+
+\subsection*{领域建模六步法}
+来源：Chapter 9 pp.3--6、9--12、19--38；lab-ooad §4.4。以下把系统边界作为第 0 步，与候选类、分类、关系、属性、验证%
+合为六步。
+\begin{enumerate}
+  \item \textbf{定边界与目标}：本阶段只做报修处理，不做日常巡检；外部支付、短信等不纳入。写明及时响应、成本核算、业绩考核目标。
+  \item \textbf{找候选概念类}：从需求名词和分类列表识别报修单、调度记录、维修活动、投诉、评价等，排除按钮、页面、数据库表等技术对象。
+  \item \textbf{分类并确定记录类}：区分有身份的实体、值对象和事件/记录；多次发生的过程用调度记录、维修活动、情况说明保留历史，当前状态另建
+  $0..1$ 关系。
+  \item \textbf{建关联与多重性}：使用业务术语，逐一问“一个 X 对应几个 Y”；补报修人提交报修、投诉涉及参与人、参与人提交说明、经理处理投%
+  诉等关系。
+  \item \textbf{补必要属性}：只写业务需要的日期、状态、评分、起止时间和内容；概念之间的关系用关联表达，不把外键或对象引用当普通属性。
+  \item \textbf{用场景反向验证}：把正常流程、多次调度、多次维修、投诉闭环和查询统计逐项跑通；同时检查至多一个活动调度、完成后才能评价、说明齐%
+  全才能关闭等不变量。
+\end{enumerate}
+
+\subsection*{考场答题清单}
+\begin{enumerate}
+  \item 系统边界：报修登记、调度、维修、投诉与评价。
+  \item 从业务事实归纳概念类。
+  \item 画类、属性、关联和两端多重性，关联使用业务术语。
+  \item 多次发生的过程用记录类，当前状态与历史分开表达。
+  \item 在图旁写不变量：至多一个活动调度、关闭前说明齐全等。
+  \item 选三个场景验证查询、状态变化和约束。
+\end{enumerate}
+
+\subsection*{相关考点}
+\IndexLink{dm-scope}{领域模型边界}；
+\IndexLink{dm-history}{历史记录}；
+\IndexLink{dm-review}{领域模型审图}；
+\IndexLink{ood-contract}{操作契约}；
+\IndexLink{ood-grasp}{职责分配}。
+\end{compact}
