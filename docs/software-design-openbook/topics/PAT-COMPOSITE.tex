@@ -25,25 +25,24 @@ Composite 用树形结构表达\Term{部分--整体}，使客户端对单个对�
 
 \begin{center}
 \begin{tikzpicture}[node distance=1.2cm]
-  \node[umlclass] (component) at (0,0.9)
+  \node[umlclass] (component) at (0,1.1)
     {Component\nodepart{two}+operation()};
-  \node[umlbox] (client) at (-4,0.9) {Client};
-  \node[umlclass] (leaf) at (-2.8,-0.9)
+  \node[umlbox] (client) at (-4.2,1.1) {Client};
+  \node[umlclass] (leaf) at (-3,-0.9)
     {Leaf\nodepart{two}+operation()};
-  \node[umlclass3] (composite) at (3.4,-0.9)
+  \node[umlclass3] (composite) at (3,-0.9)
     {Composite\nodepart{two}-children : List~Component~
       \nodepart{three}+operation()};
-  \draw[umldep] (client) -- node[above,fill=white,inner sep=1.5pt,
-    font=\scriptsize]{统一使用} (component);
-  \draw[umlherit] (leaf.north east) -- (component.south west);
-  \draw[umlherit] (composite.north west) -- (component.south east);
-  \draw[umlaggregate] (composite.north east)
-    to[out=55,in=-25] node[pos=0.55,above right,fill=white,
-      inner sep=1.5pt,font=\scriptsize]{children}
-    node[pos=0.12,above right,fill=white,inner sep=1.5pt,
-      font=\scriptsize]{1}
-    node[pos=0.9,below right,fill=white,inner sep=1.5pt,
-      font=\scriptsize]{0..*} (component.east);
+  \draw[umldep] (client) --
+    node[above,fill=white,inner sep=1.5pt,
+      font=\scriptsize]{统一使用} (component);
+  \draw[umlherit] (leaf.north) -- (component.south west);
+  \draw[umlherit] (composite.north) -- (component.south east);
+  \draw[umlaggregate] (composite.east) --
+    ++(0.8,0) |- node[pos=0.25,above,fill=white,inner sep=1.5pt,
+      font=\scriptsize]{0..*}
+    node[pos=0.75,above,fill=white,inner sep=1.5pt,
+      font=\scriptsize]{children} (component.east);
 \end{tikzpicture}
 \end{center}
 
