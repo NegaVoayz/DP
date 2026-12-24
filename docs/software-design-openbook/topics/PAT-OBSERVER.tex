@@ -24,23 +24,25 @@ Observer 用于\Term{一个对象状态变化时，自动通知并更新一组�
 \end{itemize}
 
 \begin{center}
-\begin{tikzpicture}[font=\scriptsize]
-  \node[umlclass3, text width=3.15cm] (subject) at (0,0)
+\begin{tikzpicture}[font=\small,
+  observe label/.style={fill=white,inner sep=1.5pt,font=\scriptsize}]
+  \node[umlclass3,text width=3.3cm] (subject) at (0,0)
     {Subject\nodepart{two}-observers : List~Observer~
       \nodepart{three}+attach(o)\\+detach(o)\\+notify()};
-  \node[umlclass3, text width=2.95cm] (observer) at (5.05,0)
+  \node[umlclass3,text width=3.1cm] (observer) at (7.0,0)
     {Observer\nodepart{two}\nodepart{three}+update()};
-  \node[umlclass3, text width=3.15cm] (cs) at (0,-1.8)
+  \node[umlclass3,text width=3.3cm] (cs) at (0,-1.8)
     {ConcreteSubject\nodepart{two}-state
       \nodepart{three}+getState()};
-  \node[umlclass3, text width=3.25cm] (co) at (5.05,-1.8)
+  \node[umlclass3,text width=3.4cm] (co) at (7.0,-1.8)
     {ConcreteObserver\nodepart{two}-subject : ConcreteSubject
       \nodepart{three}+update()};
-  \draw[umlherit] (cs) --  (subject);
+  \draw[umlherit] (cs) -- (subject);
   \draw[umlrealize] (co) -- (observer);
-  \draw[umlassoc] (subject) --
-    node[above]{observers 0..*} (observer);
-  \draw[umldep] (co) -- node[below]{读取状态} (cs);
+  \draw[umlassoc] (subject.east) --
+    node[observe label,midway,above]{observers 0..*} (observer.west);
+  \draw[umldep] (co.west) --
+    node[observe label,midway,below]{读取状态} (cs.east);
 \end{tikzpicture}
 \end{center}
 

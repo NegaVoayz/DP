@@ -25,24 +25,28 @@
   要说明哪种变化被隔离、新增时修改哪一处。
 
 \begin{center}
-\begin{tikzpicture}[font=\scriptsize]
-  \node[umlclass3, text width=2.15cm] (client) at (0,0)
-    {Client\nodepart{two}\nodepart{three}};
-  \node[umlclass3, text width=2.35cm] (abstraction) at (3.65,0)
-    {Abstraction\nodepart{two}\nodepart{three}};
-  \node[umlclass3, text width=2.15cm] (a) at (3.65,-1.55)
-    {ConcreteA\nodepart{two}\nodepart{three}};
-  \node[umlclass3, text width=2.15cm] (b) at (6.95,-1.55)
-    {ConcreteB\nodepart{two}\nodepart{three}};
-  \node[umlclass3, text width=3.25cm] (context) at (0,-1.55)
-    {Context\nodepart{two}-strategy : Abstraction
-      \nodepart{three}+contextInterface()};
-  \draw[umldep] (client) -- node[above]{uses} (abstraction);
-  \draw[umlrealize] (a) --  (abstraction);
-  \draw[umlrealize] (b) --  (abstraction);
+\begin{tikzpicture}[font=\small,
+  selbox/.style={umlbox,minimum width=2.6cm,minimum height=0.8cm},
+  sel label/.style={fill=white,inner sep=1.5pt,font=\scriptsize}]
+  \node[selbox] (client) at (0,0) {Client};
+  \node[selbox] (abstraction) at (5.2,0) {Abstraction};
+  \node[selbox] (a) at (10.4,1.1) {ConcreteA};
+  \node[selbox] (b) at (10.4,-1.1) {ConcreteB};
+  \draw[umldep] (client) --
+    node[sel label,above]{uses} (abstraction);
+  \draw[umlrealize] (a.west) -- (abstraction.east);
+  \draw[umlrealize] (b.west) -- (abstraction.east);
+
+  \node[selbox] (context) at (0,-2.8) {Context};
+  \node[selbox] (strategy) at (5.2,-2.8) {Strategy};
+  \node[selbox] (sa) at (10.4,-1.7) {ConcreteStrategyA};
+  \node[selbox] (sb) at (10.4,-3.9) {ConcreteStrategyB};
   \draw[umlassoc] (context) --
-    node[pos=0.18,above]{1} node[pos=0.82,above]{0..1}
-    node[midway,below]{strategy} (abstraction);
+    node[sel label,pos=0.18,above]{1}
+    node[sel label,pos=0.82,above]{0..1}
+    node[sel label,midway,below]{strategy} (strategy);
+  \draw[umlrealize] (sa.west) -- (strategy.east);
+  \draw[umlrealize] (sb.west) -- (strategy.east);
 \end{tikzpicture}
 \end{center}
 
