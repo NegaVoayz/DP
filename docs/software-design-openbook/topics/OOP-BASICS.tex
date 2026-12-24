@@ -23,8 +23,10 @@
   \node[umlbox] (bad) at (0,0) {BadCanvas};
   \node[umlbox] (bc) at (2.2,0.35) {Circle};
   \node[umlbox] (bs) at (2.2,-0.35) {Square};
-  \draw[umldep] (bad) -- node[above]{type} (bc);
-  \draw[umldep] (bad) -- node[below]{type} (bs);
+  \draw[umldep] (bad) --
+    node[above,fill=white,inner sep=1pt]{type} (bc);
+  \draw[umldep] (bad) --
+    node[below,fill=white,inner sep=1pt]{type} (bs);
 
   \node[umlbox] (canvas) at (5.0,0) {Canvas};
   \node[umlbox] (shape) at (7.1,0) {Shape};
@@ -36,15 +38,18 @@
 
   \node[umlbox] (shop) at (0,-2.2) {ShoppingSimulator};
   \node[umlbox] (ican) at (2.5,-2.2) {«interface»\\ICanShopping};
-  \node[umlbox] (girl) at (5.0,-1.75) {Girl};
+  \node[umlbox] (girl) at (5.0,-1.65) {Girl};
   \node[umlbox] (boy) at (5.0,-2.65) {Boy};
-  \node[umlbox] (dog) at (7.0,-2.65) {Dog};
-  \node[umlbox] (person) at (7.0,-1.75) {Person};
-  \draw[umldep] (shop) -- node[above]{shop()} (ican);
+  \node[umlbox] (dog) at (7.2,-3.65) {Dog};
+  \node[umlbox] (person) at (7.2,-1.65) {Person};
+  \draw[umldep] (shop) --
+    node[above,fill=white,inner sep=1pt]{shop()} (ican);
   \draw[umlrealize] (girl) -- (ican);
   \draw[umlrealize] (boy) -- (ican);
-  \draw[umlrealize] (dog) -- (ican);
-  \draw[umlassoc] (girl) -- node[above]{组合} (person);
+  \draw[umlrealize] (dog.west) -- (3.0,-3.65) --
+    (3.0,-3.15) -- (ican.south);
+  \draw[umlassoc] (girl) --
+    node[above,fill=white,inner sep=1pt]{组合} (person);
 \end{tikzpicture}
 \end{center}
 Canvas 对 Shape 调用 draw，运行时选择实际实现；购物能力用接口表达，Person 的继承层次不被性别或 Dog 污染。

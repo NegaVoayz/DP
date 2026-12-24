@@ -58,18 +58,23 @@ final class DiceGame {
 
 \begin{center}
 \begin{tikzpicture}[node distance=5mm,font=\scriptsize]
-  \node[umlbox] (test) at (0,2.05) {Test};
+  \node[umlbox] (test) at (-3.5,2.1) {Test};
   \node[umlclass] (source) at (0,0.95) {RandomSource\nodepart{two}
     +nextInt(bound)};
-  \node[umlclass] (default) at (-2.9,0) {DefaultRandom};
-  \node[umlclass] (fixed) at (2.9,0) {FixedRandom};
+  \node[umlclass] (default) at (-3.5,-0.15) {DefaultRandom};
+  \node[umlclass] (fixed) at (3.5,-0.15) {FixedRandom};
   \node[umlclass] (game) at (0,-1.05) {DiceGame\nodepart{two}
     -random : RandomSource\\+play()};
   \draw[umlrealize] (default) -- (source);
   \draw[umlrealize] (fixed) -- (source);
-  \draw[umlassoc] (game) -- node[right,font=\tiny]{random} (source);
-  \draw[umldep] (test) -- node[left,font=\tiny]{创建} (game);
-  \draw[umldep] (test) -- node[above,font=\tiny]{创建并注入} (fixed);
+  \draw[umlassoc] (game) --
+    node[right,font=\tiny,fill=white,inner sep=1pt]{random} (source);
+  \draw[umldep] (test.south) -- ++(0,-0.15) -- (-1.7,-0.2) --
+    (-1.7,-1.05) --
+    node[left,font=\tiny,fill=white,inner sep=1pt]{创建} (game.west);
+  \draw[umldep] (test.east) -- ++(0.35,0) --
+    node[above,pos=0.55,font=\tiny,fill=white,inner sep=1pt]{创建并注入}
+    (fixed.north);
 \end{tikzpicture}
 \end{center}
 
