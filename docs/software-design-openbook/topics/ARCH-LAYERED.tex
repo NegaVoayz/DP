@@ -1,0 +1,66 @@
+\Topic{ARCH-LAYERED}{分层逻辑架构}{arch-layered}{P0}{
+2026《逻辑架构和UML包图》pp.4--16、20--30。；
+2026《课程简介》p.7。
+}
+
+\begin{compact}
+
+\begin{answerbox}{30 秒答案}
+分层按职责和抽象组织逻辑结构：表示层处理交互，应用层协调工作流，领域层承载业务概念与规则，技术服务层提供持久化、日志等能力。
+依赖通常由高层指向低层，避免低层反向耦合高层；逻辑架构不等同于数据库和服务器的部署图。
+\end{answerbox}
+
+\subsection*{识别信号}
+\begin{itemize}
+  \item 题目要求分析层次职责、依赖方向、包图或替换实现的收益。
+  \item UI、业务规则、SQL 混在一个类，换界面或数据库时修改遍布。
+  \item 把 MySQL、LDAP 等物理资源直接画成逻辑架构最底层。
+\end{itemize}
+
+\subsection*{最小反例与正例}
+\begin{uml}
+反例：UI --> JDBC / SQL
+UI --> 业务规则
+DAO --> UI : 反向依赖
+
+正例：UI --> Application
+Application --> Domain
+Domain --> Repository
+Domain --> TechService
+JdbcRepository ..|> Repository
+\end{uml}
+Repository 表达领域所需的数据能力，JDBC 只是可替换实现；物理数据库留在部署视图。
+
+\subsection*{诊断步骤}
+\begin{enumerate}
+  \item 列出交互、流程协调、领域规则、技术服务四类职责。
+  \item 标出每段代码实际依赖谁，检查跨层访问和反向依赖。
+  \item 检查业务规则是否泄漏到 UI 或 SQL，导致重复与变化扩散。
+  \item 区分概念模型、软件类、逻辑包和物理部署节点。
+  \item 根据规则复杂度选择 Transaction Script、Table Module 或 Domain Model。
+\end{enumerate}
+
+\subsection*{改造方案}
+\begin{itemize}
+  \item UI 只处理输入输出；应用层协调用例和事务边界。
+  \item 领域层集中行为和数据，通过稳定契约使用技术服务。
+  \item 技术服务层封装持久化、日志、审计、安全等横切能力。
+  \item 简单业务可用 Transaction Script；复杂规则优先 Domain Model。
+  \item 包图映射代码命名空间，并让依赖方向与模块边界一致。
+\end{itemize}
+
+\subsection*{易错点}
+\begin{warnbox}{不要这样答}
+\begin{itemize}
+  \item 把分层当固定三层盒图，不解释职责与依赖。
+  \item 将领域概念类图直接当领域层；领域层还包含软件行为和协作。
+  \item 用具体数据库代替技术服务能力，混淆逻辑视图和部署视图。
+\end{itemize}
+\end{warnbox}
+
+\subsection*{相关考点}
+\IndexLink{arch-dependency}{ARCH-DEPENDENCY}；
+\IndexLink{arch-mvc}{ARCH-MVC}；
+\IndexLink{mod-complexity}{MOD-COMPLEXITY}。
+
+\end{compact}

@@ -1,0 +1,64 @@
+\Topic{OOP-BASICS}{OOP 基本概念与复用选择}{oop-basics}{P0}{
+2026《程序设计范式及OOP回顾》pp.4--20、21--44。；
+2026《课程简介》p.6。
+}
+
+\begin{compact}
+
+\begin{answerbox}{30 秒答案}
+抽象决定“从哪一层看”，封装决定“只能从这一层看”；组合是 has-a，继承复制接口与实现，多态让客户只依赖稳定抽象。
+需要运行时替换行为或只为分类时，优先接口加组合；只有真正 is-a 且行为可替换时才考虑继承。
+\end{answerbox}
+
+\subsection*{识别信号}
+\begin{itemize}
+  \item 题目问抽象与封装、组合与继承、is-a 与 is-like-a、多态。
+  \item 代码用 instanceof 分支；按性别等分类建立继承；行为需动态切换。
+  \item “用了类但不是面向对象”：地图、角色、规则和输入输出仍混在一个过程中。
+\end{itemize}
+
+\subsection*{最小反例与正例}
+\begin{uml}
+反例：Canvas --> Circle / Square，按具体类型分支
+正例：Canvas --> Shape
+Shape <|-- Circle
+Shape <|-- Square
+ShoppingSimulator --> ICanShopping
+ICanShopping <|.. Girl
+ICanShopping <|.. Boy
+ICanShopping <|.. Dog
+Girl --> Person : 组合
+\end{uml}
+Canvas 对 Shape 调用 draw，运行时选择实际实现；购物能力用接口表达，Person 的继承层次不被性别或 Dog 污染。
+
+\subsection*{诊断步骤}
+\begin{enumerate}
+  \item 先问系统主要增加类型还是增加过程，确认分解策略是否匹配。
+  \item 分别写出五个特征在题中的证据，避免只背名词。
+  \item 检查子类是否兑现父类全部公开契约；不能则不是可替换 is-a。
+  \item 检查是否需要运行时替换、是否仅复用少量实现。
+  \item 将具体类型判断替换为统一消息，再用一个新类型验证调用方是否需修改。
+\end{enumerate}
+
+\subsection*{改造方案}
+\begin{itemize}
+  \item \Term{抽象}：按当前用途保留概念与行为，去掉无关细节。
+  \item \Term{封装}：只暴露完成职责所需的最窄接口，隐藏内部表示和规则。
+  \item \Term{组合}：私有持有协作者，通过其接口委托，可在运行时替换。
+  \item \Term{继承}：仅复用同一契约下的实现；新增子类不破坏客户假设。
+  \item \Term{多态}：客户依赖抽象，消除具体类型分支，扩展落在新实现。
+\end{itemize}
+
+\subsection*{易错点}
+\begin{warnbox}{不要这样答}
+\begin{itemize}
+  \item 把封装等同 private 加 getter/setter；交出内部表示仍是泄露。
+  \item 认为组合完全优于继承；两者可共存，关键是行为替换性。
+  \item 只写“高内聚、低耦合”，不指出题中哪种知识应隐藏。
+\end{itemize}
+\end{warnbox}
+
+\subsection*{相关考点}
+\IndexLink{solid-lsp}{SOLID-LSP}；\IndexLink{mod-complexity}{MOD-COMPLEXITY}。
+
+\end{compact}

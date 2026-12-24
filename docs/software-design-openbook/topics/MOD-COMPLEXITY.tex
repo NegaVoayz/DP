@@ -1,0 +1,66 @@
+\Topic{MOD-COMPLEXITY}{模块复杂度与深模块}{mod-complexity}{P0}{
+2026《设计原则（A Philosophy of Software Design）》。；
+pp.8--17、26--42、52--65。
+}
+
+\begin{compact}
+
+\begin{answerbox}{30 秒答案}
+设计总目标是降低复杂性，而非单纯减少代码或增加类。深模块用简单接口隐藏大量实现；信息隐藏保护设计决策，而不只是字段。
+应以变更放大、认知负荷和未知的未知判断设计，并让复杂性尽量在模块内部消化。
+\end{answerbox}
+
+\subsection*{识别信号}
+\begin{itemize}
+  \item 小改动要改很多处；改一处前必须理解许多模块外约定。
+  \item 不知道是否改全，或不知遗漏会影响哪个隐藏调用方。
+  \item 大量浅方法、直通转发、私有字段加完整 getter/setter。
+  \item 读、解析、写回按时间切类，同一格式知识重复出现。
+\end{itemize}
+
+\subsection*{最小反例与正例}
+\begin{uml}
+反例：Caller --> A --> B
+A.getX() 原样转发 B.getX()
+Reader --> 文件格式知识
+Parser --> 文件格式知识
+
+正例：Caller --> HttpRequest
+HttpRequest --> parse(connection)
+HttpRequest 内部掌握请求格式与读取过程
+\end{uml}
+深模块隐藏文件格式、边界条件和内部算法；调用者只需理解少量业务操作。
+
+\subsection*{诊断步骤}
+\begin{enumerate}
+  \item 选一个典型修改，列出必须改和必须理解的位置。
+  \item 分别归因：依赖是否过多，重要知识是否隐晦。
+  \item 标出横跨多个模块的同一设计决策，即信息泄露。
+  \item 比较接口成本与隐藏功能收益，识别浅模块和直通方法。
+  \item 判断复杂性应由开发者内部消化，还是被推给所有调用者。
+\end{enumerate}
+
+\subsection*{改造方案}
+\begin{itemize}
+  \item 合并共享知识、能简化接口或消除重复的模块。
+  \item 将格式、算法、默认策略放入一个深模块，提供窄而完整的接口。
+  \item 删除无实质工作的转发层；确需转发时重新分配职责。
+  \item 接口保持“稍微通用”：支持多种用途，功能只实现当前需要。
+  \item 下移复杂性须相关、能简化他处、能简化接口；避免拉错或拉过头。
+\end{itemize}
+
+\subsection*{易错点}
+\begin{warnbox}{不要这样答}
+\begin{itemize}
+  \item 以方法行数或类数量判断设计好坏，盲目拆成更多小模块。
+  \item 把信息隐藏等同 private；返回内部 Map 或两位年份仍泄露决策。
+  \item 为“以后可能用”引入投机抽象，或隐藏影响调用者正确性的行为。
+\end{itemize}
+\end{warnbox}
+
+\subsection*{相关考点}
+\IndexLink{oop-basics}{OOP-BASICS}；
+\IndexLink{solid-srp}{SOLID-SRP}；
+\IndexLink{arch-layered}{ARCH-LAYERED}。
+
+\end{compact}

@@ -1,0 +1,64 @@
+\Topic{SOLID-DIP}{依赖倒置原则 DIP}{solid-dip}{P0}{
+2026《SOLID-2》pp.15--20。；
+2026《TDD》pp.13--17。；
+2026 同学《开卷复习手册》[02-3]（补充）。
+}
+
+\begin{compact}
+
+\begin{answerbox}{30 秒答案}
+高层策略与低层细节都依赖抽象，抽象不依赖细节，细节依赖抽象。关键是让稳定策略定义所需契约，再由具体设备实现；依赖注入是外部装配手段，本身不自动等于 DIP。
+\end{answerbox}
+
+\subsection*{识别信号}
+\begin{itemize}
+  \item 恒温控制器直接 new 某型号温度计或加热器。
+  \item 业务层直接引用数据库驱动、邮件服务或设备类。
+  \item 新依赖导致业务规则、界面和基础设施一起修改和测试。
+\end{itemize}
+
+\subsection*{最小反例与正例}
+\begin{uml}
+反例：HeatingController --> ConcreteThermometer
+HeatingController --> ConcreteHeater
+
+正例：HeatingController --> Sensor
+HeatingController --> Heater
+Thermometer ..|> Sensor
+Radiator ..|> Heater
+Assembly --> Thermometer / Radiator : 创建并注入
+\end{uml}
+Controller 规定“读温度、开关加热”的抽象；设备细节实现契约，测试可注入替身。
+
+\subsection*{诊断步骤}
+\begin{enumerate}
+  \item 区分高层策略与低层机制，标出源码中的直接具体依赖。
+  \item 问“谁拥有变化”：若设备常变而规则稳定，契约应由策略侧塑造。
+  \item 抽取高层真正需要的窄接口，不照搬设备全部能力。
+  \item 把具体对象创建移到外部装配点，再注入协作者。
+  \item 用替身替换设备，验证高层规则可独立测试。
+\end{enumerate}
+
+\subsection*{改造方案}
+\begin{itemize}
+  \item 在高层与低层之间建立稳定抽象，反转源码依赖方向。
+  \item 必需依赖优先构造器注入，可选依赖可用 setter，单次值用参数。
+  \item 将真实实现与测试替身放在同一抽象之后。
+  \item 必要时用设备适配器实现高层契约，隔离型号与协议差异。
+\end{itemize}
+
+\subsection*{易错点}
+\begin{warnbox}{不要这样答}
+\begin{itemize}
+  \item 把“注入了具体数据库类”直接称为 DIP；注入只解决获取问题。
+  \item 混淆源码依赖与运行时调用：注入后消息仍可由高层发向设备。
+  \item 让抽象引用具体类，或为每个具体类复制一个几乎相同的接口。
+\end{itemize}
+\end{warnbox}
+
+\subsection*{相关考点}
+\IndexLink{solid-srp}{SOLID-SRP}；
+\IndexLink{arch-dependency}{ARCH-DEPENDENCY}；
+\IndexLink{tdd-testability}{TDD-TESTABILITY}。
+
+\end{compact}

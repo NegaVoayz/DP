@@ -1,0 +1,66 @@
+\Topic{ARCH-MVC}{MVC 架构模式}{arch-mvc}{P1}{
+2026《课程简介》p.7；《逻辑架构和UML包图》pp.18--19。；
+2026 同学《开卷复习手册》[09-2]（MVC 知识补充）。
+}
+
+\begin{compact}
+
+\begin{answerbox}{30 秒答案}
+Model 管理状态与业务行为，View 负责呈现，Controller 接收用户输入并协调动作。
+MVC 解决交互职责划分，分层解决系统职责与技术依赖；MVC 可位于表示层，Controller 通过应用或领域服务完成业务，不把规则塞进界面方法。
+\end{answerbox}
+
+\subsection*{识别信号}
+\begin{itemize}
+  \item 界面类既处理按钮事件，又计算金额、访问数据库并直接修改所有视图。
+  \item 更换表格为图表时，业务规则也随之修改。
+  \item 多个视图需要读取同一模型；观察者可用于 Model 与 View 的同步。
+\end{itemize}
+
+\subsection*{最小反例与正例}
+\begin{uml}
+反例：SalePanel --> 业务计算
+SalePanel --> 数据库
+SalePanel --> 所有其他界面控件
+
+正例：SaleController --> SaleService
+SaleController --> SaleView
+SaleModel <-- SaleView : 读取
+SaleModel --> Observer : 状态变化通知
+SaleService --> Domain
+\end{uml}
+Controller 接收输入并调用服务；Model 更新后由 View 呈现，领域规则不依赖具体控件。
+
+\subsection*{诊断步骤}
+\begin{enumerate}
+  \item 列出用户输入、业务动作、状态保存和界面展示四类工作。
+  \item 检查 Controller 是否包办查询、计算与持久化，成为臃肿中介。
+  \item 检查 View 是否包含业务规则，或非 UI 对象直接依赖 UI 对象。
+  \item 将业务动作交给应用或领域层，保持模型与视图分离。
+  \item 验证换一个 View 不需要修改领域规则或数据库访问。
+\end{enumerate}
+
+\subsection*{改造方案}
+\begin{itemize}
+  \item Controller 只做输入转换、动作选择和结果转交。
+  \item Model 提供状态与行为；必要时通过应用服务协调多个对象。
+  \item View 只读取模型并渲染，避免直接驱动业务流程。
+  \item 多视图可订阅模型，通知发生在状态一致更新之后。
+  \item 与分层组合时，表示层采用 MVC，业务逻辑仍归领域层。
+\end{itemize}
+
+\subsection*{易错点}
+\begin{warnbox}{不要这样答}
+\begin{itemize}
+  \item 把 MVC 与三层架构说成互斥方案；两者划分维度不同，可以组合。
+  \item 把 Controller 当万能对象，重新集中所有业务规则。
+  \item 将具体 View 类型注入 Model，破坏模型与视图分离。
+\end{itemize}
+\end{warnbox}
+
+\subsection*{相关考点}
+\IndexLink{arch-layered}{ARCH-LAYERED}；
+\IndexLink{arch-dependency}{ARCH-DEPENDENCY}；
+\IndexLink{mod-complexity}{MOD-COMPLEXITY}。
+
+\end{compact}

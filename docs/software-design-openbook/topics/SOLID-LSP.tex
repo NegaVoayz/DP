@@ -1,0 +1,63 @@
+\Topic{SOLID-LSP}{里氏替换原则 LSP}{solid-lsp}{P0}{
+2026《SOLID-2》pp.2--14。；
+2026《程序设计范式及OOP回顾》pp.23--33。
+}
+
+\begin{compact}
+
+\begin{answerbox}{30 秒答案}
+使用基类型的客户程序，换入子类型后原契约仍须成立。is-a 指外部行为可替换，不只是概念上相像；
+子类不能加强前置条件、削弱后置条件、破坏不变式或令客户必须识别子类型。
+\end{answerbox}
+
+\subsection*{识别信号}
+\begin{itemize}
+  \item 子类抛“不支持”异常，或让原本成功的操作失败。
+  \item 客户必须用 instanceof 区分子类后才能正确使用基类型。
+  \item 子类改变父类承诺：独立属性被联动修改，后置结果被削弱。
+\end{itemize}
+
+\subsection*{最小反例与正例}
+\begin{uml}
+反例：Rectangle <|-- Square
+setWidth(5); setHeight(4)
+Rectangle 期望 area = 20；Square 实际 area = 16
+
+正例：Shape <|-- Rectangle
+Shape <|-- Square
+Customer --> Shape : area()
+\end{uml}
+正例只承诺只读面积；可变矩形与正方形的构造约束由各自实现负责。
+
+\subsection*{诊断步骤}
+\begin{enumerate}
+  \item 从客户视角写出基类型的公开契约，而非只看字段和概念。
+  \item 检查前置条件是否被加强、后置条件是否被削弱。
+  \item 检查不变式、异常和可观察状态变化。
+  \item 找一个合法输入，让同一客户代码对子类型失败，即为反例。
+  \item 判断应重新抽象、组合委托，还是取消该继承关系。
+\end{enumerate}
+
+\subsection*{改造方案}
+\begin{itemize}
+  \item 只共享真正稳定的只读行为，用接口表达客户所需契约。
+  \item 把不同可变规则分别建模，不强迫 Square 支持独立设宽高。
+  \item 用组合封装差异；必要时拆分接口，避免空实现或异常拒绝。
+  \item 用同一组客户断言分别测试父类型和各子类型。
+\end{itemize}
+
+\subsection*{易错点}
+\begin{warnbox}{不要这样答}
+\begin{itemize}
+  \item 以“正方形是矩形”直接证明继承合法，忽略可变行为契约。
+  \item 只检查方法签名，不检查前置、后置、不变式和异常。
+  \item 在调用方增加子类型判断来修补，反而扩散 LSP 违规。
+\end{itemize}
+\end{warnbox}
+
+\subsection*{相关考点}
+\IndexLink{oop-basics}{OOP-BASICS}；
+\IndexLink{solid-ocp}{SOLID-OCP}；
+\IndexLink{solid-isp}{SOLID-ISP}。
+
+\end{compact}

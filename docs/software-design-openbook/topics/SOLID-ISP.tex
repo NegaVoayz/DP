@@ -1,0 +1,62 @@
+\Topic{SOLID-ISP}{接口隔离原则 ISP}{solid-isp}{P0}{
+2026《SOLID-2》pp.21--31。；
+2026《SOLID-1》p.3。
+}
+
+\begin{compact}
+
+\begin{answerbox}{30 秒答案}
+客户只依赖自己使用的接口。把因不同客户需求而膨胀的“胖接口”按稳定角色拆分，使普通实现不必被迫提供无关方法，也减少一个客户变化对其他客户的影响。
+\end{answerbox}
+
+\subsection*{识别信号}
+\begin{itemize}
+  \item 一个接口混入移动、加油、起飞、供餐等多种能力。
+  \item 类实现接口后，大量方法只能空写或抛异常。
+  \item 修改汽车功能会迫使自行车、飞机及所有接口实现一起修改。
+\end{itemize}
+
+\subsection*{最小反例与正例}
+\begin{uml}
+反例：Door --> startTimer(); timeout()
+所有门被迫实现定时能力
+
+正例：Timer --> TimerClient : timeout()
+TimedDoor ..|> TimerClient
+TimedDoor ..|> Door
+DoorClient --> Door
+\end{uml}
+定时器只依赖回调角色；普通门不实现定时能力，定时门通过适配连接两者。
+
+\subsection*{诊断步骤}
+\begin{enumerate}
+  \item 列出接口的每个客户，以及它实际调用的操作。
+  \item 找出没有客户使用的操作，或仅为另一类客户增加的操作。
+  \item 检查实现是否被迫空实现、抛异常或依赖无用协作者。
+  \item 按客户所需的内聚角色拆接口，不让小接口依赖大接口。
+  \item 验证普通客户的修改不再波及无关实现和接口。
+\end{enumerate}
+
+\subsection*{改造方案}
+\begin{itemize}
+  \item 将胖接口拆为多个角色接口，实现类按能力组合。
+  \item 让 Timer 等调用方依赖最小回调接口，而非完整 Door。
+  \item 用适配器把专用回调转给实现，避免用默认方法掩盖坏设计。
+  \item 保持接口内聚，避免拆成大量只有一个方法且无人理解的碎片。
+\end{itemize}
+
+\subsection*{易错点}
+\begin{warnbox}{不要这样答}
+\begin{itemize}
+  \item 把 ISP 与 LSP 混淆：无关方法强迫实现偏 ISP；违约支持的操作偏 LSP。
+  \item 认为接口越碎越好；拆分应服务真实客户并降低耦合。
+  \item 仅给胖接口加默认空方法，客户仍被迫看到无关职责。
+\end{itemize}
+\end{warnbox}
+
+\subsection*{相关考点}
+\IndexLink{solid-lsp}{SOLID-LSP}；
+\IndexLink{solid-srp}{SOLID-SRP}；
+\IndexLink{arch-dependency}{ARCH-DEPENDENCY}。
+
+\end{compact}

@@ -1,0 +1,69 @@
+\Topic{ARCH-DEPENDENCY}{模块依赖分析与改造}{arch-dependency}{P0}{
+2026《设计原则》pp.15--17、34--40、52--60。；
+2026《SOLID-2》pp.15--20。；
+2026《逻辑架构和UML包图》pp.5--16。
+}
+
+\begin{compact}
+
+\begin{answerbox}{30 秒答案}
+分析依赖时先画源码引用方向，再说明运行时调用，重点检查反向依赖、循环、具体实现耦合和信息泄露。
+目标是让变化影响范围可见且受限：高层依赖稳定抽象，模块隐藏设计决策，调用者不必理解内部协作。
+\end{answerbox}
+
+\subsection*{识别信号}
+\begin{itemize}
+  \item 底层 DAO 引用界面或具体业务对象，包间形成循环依赖。
+  \item 高层直接 new 具体基础设施，替换实现要修改多个调用方。
+  \item 同一格式、默认值或状态规则散落多处，接口暴露内部类型。
+  \item 一层只做直通转发，没有提供更高层抽象。
+\end{itemize}
+
+\subsection*{最小反例与正例}
+\begin{uml}
+反例：UI --> JdbcOrderRepository
+Report --> OrderRow
+OrderRow --> UI
+Reader --> FileFormat
+Writer --> FileFormat
+
+正例：OrderService --> OrderRepository
+OrderRepository <|.. JdbcOrderRepository
+OrderService --> Clock
+FileGateway --> 内部格式知识
+\end{uml}
+业务只依赖数据能力，文件读写共享同一格式知识；变化被限制在实现内部。
+
+\subsection*{诊断步骤}
+\begin{enumerate}
+  \item 列出主要模块和它们直接引用的类型，画包级依赖图。
+  \item 找出循环、低层到高层、跨层直达具体实现的关系。
+  \item 对每条关键依赖问：为何存在，能否反向或移除，变化是否可见。
+  \item 搜索重复知识和隐式约定，区分必要依赖与信息泄露。
+  \item 提出最小改造，并用一个替换实现或新增需求验证影响范围。
+\end{enumerate}
+
+\subsection*{改造方案}
+\begin{itemize}
+  \item 将变化点隐藏在接口后，让具体实现依赖稳定契约。
+  \item 合并掌握同一知识或只做转发的模块，减少浅层和接口数量。
+  \item 将格式、算法、设备协议下移到拥有相关功能的深模块。
+  \item 切断反向依赖；由外部装配点负责组合对象和具体实现。
+  \item 保留必要依赖，目标是更少、更显然，而非零耦合。
+\end{itemize}
+
+\subsection*{易错点}
+\begin{warnbox}{不要这样答}
+\begin{itemize}
+  \item 只按运行时消息画依赖，忽略源码引用和反向耦合。
+  \item 用“加一层接口”解决所有问题，制造直通层和额外复杂性。
+  \item 隐藏了影响调用者正确性的行为，形成虚假抽象。
+\end{itemize}
+\end{warnbox}
+
+\subsection*{相关考点}
+\IndexLink{solid-dip}{SOLID-DIP}；
+\IndexLink{arch-layered}{ARCH-LAYERED}；
+\IndexLink{mod-complexity}{MOD-COMPLEXITY}。
+
+\end{compact}

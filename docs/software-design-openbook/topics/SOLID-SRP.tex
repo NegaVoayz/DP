@@ -1,0 +1,63 @@
+\Topic{SOLID-SRP}{单一职责原则 SRP}{solid-srp}{P0}{
+2026《SOLID-1》pp.6--17。；
+2026《程序设计范式及OOP回顾》pp.14--20。
+}
+
+\begin{compact}
+
+\begin{answerbox}{30 秒答案}
+一个模块只对一个变化原因负责。SRP 不是“一个方法”或“一个类只做一件事”，而是把不同变化原因聚合的职责分开，
+使一种需求变化不迫使无关模块重编译、重测试和重理解。
+\end{answerbox}
+
+\subsection*{识别信号}
+\begin{itemize}
+  \item 一个类同时做几何计算与 GUI 绘制、连接管理与数据通信。
+  \item 修改业务规则时总连带改界面、持久化或报表代码。
+  \item 类的不同方法服务不同参与者，变化时间和变化原因不同。
+\end{itemize}
+
+\subsection*{最小反例与正例}
+\begin{uml}
+反例：Rectangle --> area()
+Rectangle --> draw()
+GeometryApp --> Rectangle
+GUIApp --> Rectangle
+
+正例：GeometryApp --> GeometricRectangle
+GUIRenderer --> GeometricRectangle
+\end{uml}
+矩形面积由几何规则决定，绘制由图形框架决定。拆分后 GUI 变化不牵连纯计算应用。
+
+\subsection*{诊断步骤}
+\begin{enumerate}
+  \item 列出模块服务的人或子系统，以及各自可能提出的需求变化。
+  \item 若两项变化可独立发生，就视为至少两个变化原因。
+  \item 找出被变化牵连的调用方，说明耦合后果。
+  \item 按职责边界拆分，而不是按方法数量机械切分。
+  \item 验证一次界面变化不再修改业务计算模块。
+\end{enumerate}
+
+\subsection*{改造方案}
+\begin{itemize}
+  \item 将不同职责放入不同模块，例如几何对象与渲染器分离。
+  \item 同一实现可承担多个窄角色，但分别通过独立接口暴露。
+  \item 让调用方只依赖自己需要的职责，减少无关变化扩散。
+  \item 用“谁因什么原因修改它”检查合并与拆分，而非只看代码行数。
+\end{itemize}
+
+\subsection*{易错点}
+\begin{warnbox}{不要这样答}
+\begin{itemize}
+  \item 把 SRP 解释成每个方法只有一个语句，导致大量浅模块。
+  \item 说“一个类只有一个职责”却不指出具体变化原因。
+  \item 把同一业务规则的无序实现细节拆开，增加接口而无隔离收益。
+\end{itemize}
+\end{warnbox}
+
+\subsection*{相关考点}
+\IndexLink{oop-basics}{OOP-BASICS}；
+\IndexLink{solid-ocp}{SOLID-OCP}；
+\IndexLink{mod-complexity}{MOD-COMPLEXITY}。
+
+\end{compact}

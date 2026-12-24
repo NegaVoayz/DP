@@ -1,0 +1,63 @@
+\Topic{SOLID-OCP}{开闭原则 OCP}{solid-ocp}{P0}{
+2026《SOLID-1》pp.18--30。；
+2026《SOLID-2》pp.3--10。
+}
+
+\begin{compact}
+
+\begin{answerbox}{30 秒答案}
+对预期扩展开放，对已有稳定代码的修改封闭。先识别变化轴，再用抽象和多态容纳新变体；目标不是永不修改，而是新增一种行为时不改变原有调用方和类型分支。
+\end{answerbox}
+
+\subsection*{识别信号}
+\begin{itemize}
+  \item 每新增形状、计费规则或支付方式，就修改一个 switch/if 链。
+  \item 同一类型判断在多个方法中重复出现。
+  \item Client 直接 new 具体 Server，更换实现必须改 Client。
+\end{itemize}
+
+\subsection*{最小反例与正例}
+\begin{uml}
+反例：Canvas --> Shape.type
+Canvas --> Circle / Square / Triangle : 类型分支
+
+正例：Canvas --> Shape : draw()
+Shape <|-- Circle
+Shape <|-- Square
+Shape <|-- Triangle
+Client --> ServerInterface
+\end{uml}
+增加 Triangle 时只新增实现并在装配处注册；Canvas 与 Client 的稳定逻辑保持不动。
+
+\subsection*{诊断步骤}
+\begin{enumerate}
+  \item 写出题目预期增加的变化，例如新形状或新服务实现。
+  \item 标出为容纳该变化必须修改的所有旧模块。
+  \item 找出重复类型判断背后的稳定操作契约。
+  \item 把变化点封装到实现或策略中，让客户只调用抽象。
+  \item 用“新增一个变体”检查旧模块是否仍需修改。
+\end{enumerate}
+
+\subsection*{改造方案}
+\begin{itemize}
+  \item 以多态取代类型条件，新增实现继承或实现稳定接口。
+  \item 把可替换服务隐藏在抽象后，由外部装配选择具体实现。
+  \item 将顺序、规则等另一条变化轴独立出来，避免再次修改消费循环。
+  \item 只对真实、反复出现的扩展建立抽象；固定的小分支可保留。
+\end{itemize}
+
+\subsection*{易错点}
+\begin{warnbox}{不要这样答}
+\begin{itemize}
+  \item 声称“增加类就是 OCP”，却仍需修改多处 switch。
+  \item 把 OCP 等同于零修改；装配代码和错误修正仍可能变化。
+  \item 未识别变化方向就引入接口，造成无收益的间接层。
+\end{itemize}
+\end{warnbox}
+
+\subsection*{相关考点}
+\IndexLink{solid-srp}{SOLID-SRP}；
+\IndexLink{solid-lsp}{SOLID-LSP}；
+\IndexLink{arch-dependency}{ARCH-DEPENDENCY}。
+
+\end{compact}
