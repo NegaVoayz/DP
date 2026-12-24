@@ -10,7 +10,7 @@
 
 \begin{answerbox}{30 秒答案}
 坏味道是“代码可能难以变化”的症状，不是机械规则。先引用代码证据，再说明它导致重复变化、耦合或职责混乱，最后给出一个能恢复行为、缩小变化范围的重构手法。
-  今年不需要写完整改后代码。
+  不需要写完整改后代码。
 \end{answerbox}
 
 \subsection*{题干识别词}
@@ -62,7 +62,7 @@ String html(int days, boolean vip) {
 \textbf{易错点：}“长方法都拆”：先看职责；深模块未必需要很多小方法；“重复都提取”：偶然相似、未来可能分化的规则不要硬合并；只写
   Strategy/Factory，不说明谁持有什么、什么保持不变。
 
-\textbf{相关考点：}\IndexLink{ref-definition}{REF-DEFINITION}；
-  \IndexLink{ref-moves}{REF-MOVES}；\IndexLink{ref-to-pattern}{REF-TO-PATTERN}；
-  \IndexLink{solid-srp}{SOLID-SRP}。
+\textbf{相关考点：}\IndexLink{ref-definition}{重构定义}；
+  \IndexLink{ref-moves}{重构手法}；\IndexLink{ref-to-pattern}{重构到模式}；
+  \IndexLink{solid-srp}{单一职责}。
 \endgroup

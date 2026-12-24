@@ -10,7 +10,7 @@
 
 \begin{answerbox}{30 秒答案}
 重构是在\Term{不改变可观察行为}的前提下调整内部结构，使代码更易理解、修改和测试。返回值、异常、输出格式、调用顺序与外部副作用都可能属于行为。修
-  bug、加功能、改业务规则不是重构；今年作答以指出坏味道、给出改法和验证方案为主，不要求写完整改后代码。
+  bug、加功能、改业务规则不是重构；作答时以指出坏味道、给出改法和验证方案为主，不要求写完整改后代码。
 \end{answerbox}
 
 \subsection*{题干识别词}
@@ -47,7 +47,6 @@ void receiptKeepsOldContract() {
 \textbf{易错点：}只说“提高性能”：性能若可被观察，改变它可能是行为变化；把增加新价格类型当重构；它新增行为，应另写测试；先大改再补测试，
   无法证明旧行为被保留；认为行数变少、文件变多就必然更好；评价修改影响与认知成本。
 
-\textbf{相关考点：}\IndexLink{ref-smells}{REF-SMELLS}；\IndexLink{ref-moves}
-  {REF-MOVES}；\IndexLink{tdd-cycle}{TDD-CYCLE}；\IndexLink{solid-ocp}
-  {SOLID-OCP}。
+\textbf{相关考点：}\IndexLink{ref-smells}{代码坏味道}；\IndexLink{ref-moves}{重构手法}；
+\IndexLink{tdd-cycle}{TDD 循环}；\IndexLink{solid-ocp}{开闭原则}。
 \endgroup

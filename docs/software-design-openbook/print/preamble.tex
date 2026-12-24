@@ -10,6 +10,18 @@
 \usepackage{tcolorbox}
 \usepackage{listings}
 \usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds,shapes.multipart}
+\tikzset{
+  umlbox/.style={draw,rectangle,align=left,font=\ttfamily\small,inner sep=5pt},
+  umlclass/.style={draw,rectangle split,rectangle split parts=2,
+    align=left,font=\ttfamily\small,inner sep=5pt},
+  umlherit/.style={-{Triangle[length=3mm]},thick},
+  umldep/.style={-{Latex[length=2mm]},dashed},
+  umlassoc/.style={thick},
+  life/.style={dashed,thick},
+  msg/.style={-{Latex[length=2mm]}},
+  ret/.style={-{Latex[length=2mm]},dashed}
+}
 \usepackage{amsmath,amssymb}
 \usepackage[colorlinks=true,linkcolor=black,urlcolor=black]{hyperref}
 \usepackage{bookmark}
@@ -44,12 +56,14 @@
 \newtcolorbox{answerbox}[1]{
   colback=soft,colframe=accent,boxrule=0.6pt,arc=2pt,
   left=5pt,right=5pt,top=3pt,bottom=3pt,
-  title={#1},fonttitle=\bfseries,coltitle=accent
+  title={#1},fonttitle=\bfseries,coltitle=black,
+  colbacktitle=white,titlerule=0.4pt
 }
 \newtcolorbox{warnbox}[1]{
   colback=warn,colframe=black,boxrule=0.5pt,arc=2pt,
   left=5pt,right=5pt,top=3pt,bottom=3pt,
-  title={#1},fonttitle=\bfseries,coltitle=black
+  title={#1},fonttitle=\bfseries,coltitle=black,
+  colbacktitle=white,titlerule=0.4pt
 }
 \newenvironment{uml}{\small\begin{tcolorbox}[
   colback=codebg,colframe=black!35,boxrule=0.4pt,arc=1pt,
@@ -66,16 +80,16 @@
 }
 \lstset{style=code}
 
-\newcommand{\Source}[1]{\par\vspace{2pt}{\footnotesize\color{muted}来源：#1}\par}
-\newcommand{\Priority}[1]{\par{\small\color{accent}优先级：#1}\par}
+\newcommand{\Source}[1]{}
+\newcommand{\Priority}[1]{}
 \newcommand{\Topic}[5]{%
   \clearpage
-  \section*{#1\quad #2}
-  \markboth{#1 #2}{#1 #2}
+  \section*{#2}
+  \markboth{#2}{#2}
   \label{#3}
   \Priority{#4}
   \Source{#5}
 }
 \newcommand{\IndexLink}[2]{\hyperref[#1]{#2}}
+\newcommand{\PageLink}[2]{\hyperref[#1]{#2}（\pageref{#1}）}
 \newcommand{\Term}[1]{\textbf{#1}}
-

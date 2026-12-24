@@ -70,7 +70,6 @@ class FailingOnceGateway implements PaymentGateway {
 \textbf{易错点：}全部用 Mock，导致测试与私有实现细节紧耦合；只验证“调用过”，不检查参数、次数或最终状态；用 Fake 证明数据库事务、
   网络协议或真实接口兼容。
 
-\textbf{相关考点：}\IndexLink{tdd-testability}{TDD-TESTABILITY}；
-  \IndexLink{tdd-case-design}{TDD-CASE-DESIGN}；\IndexLink{pat-command}
-  {PAT-COMMAND}。
+\textbf{相关考点：}\IndexLink{tdd-testability}{可测试性}；
+  \IndexLink{tdd-case-design}{测试用例设计}；\IndexLink{pat-command}{命令模式}。
 \endgroup

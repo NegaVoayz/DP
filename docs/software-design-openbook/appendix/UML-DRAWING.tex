@@ -1,0 +1,193 @@
+\Topic{APP-UML-DRAWING}{UML 绘制实例与步骤}{app-uml-drawing}{P0}
+{2026 设计模式课件；Chapter 9、10、13；2026 模拟卷}
+
+\begin{answerbox}{30 秒原则}
+先定角色，再定关系，最后标多重性和方法。类图先画方框与继承，
+再画持有/依赖；时序图先画生命线，再按时间从上到下画消息。
+领域模型只画概念、属性和业务关联，不画软件方法。
+\end{answerbox}
+
+\subsection*{工具推荐}
+\begin{itemize}
+  \item \textbf{TikZ}：本资料集使用，矢量、黑白打印清晰、无需额外安装。
+  \item \textbf{Mermaid}：适合快速画 \texttt{classDiagram} 和
+  \texttt{sequenceDiagram}，语法短。
+  \item \textbf{PlantUML}：类图、时序图、状态图表达更细，适合长期维护。
+  \item \textbf{draw.io}：适合拖拽绘图和手绘风格草图。
+\end{itemize}
+
+\subsection*{类图符号速查}
+\begin{center}
+\begin{tabular}{p{0.22\textwidth}p{0.64\textwidth}}
+\toprule
+符号 & 画法与含义 \\
+\midrule
+实线 + 空心三角 & 泛化，箭头指向父类 \\
+虚线 + 空心三角 & 接口实现，箭头指向接口 \\
+虚线 + 开放箭头 & 依赖，指向被依赖者 \\
+实线 & 关联，可标角色和多重性 \\
+空心菱形 & 聚合，菱形在整体端 \\
+实心菱形 & 组合，菱形在整体端 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{类图方框}
+\begin{center}
+\begin{tikzpicture}
+  \node[umlclass] (c) at (0,0) {
+    ClassName\nodepart{two}-attribute : Type\\+operation()};
+\end{tikzpicture}
+\end{center}
+
+上格写类名，中格写属性，下格写方法。领域模型通常只保留上格和中格。
+
+\clearpage
+\subsection*{实例一：Observer 类图怎么画}
+\begin{enumerate}
+  \item 找四个角色：Subject、Observer、ConcreteSubject、ConcreteObserver。
+  \item Subject 持有 \texttt{List<Observer>}，所以画 Subject 到 Observer 的关联。
+  \item ConcreteSubject 继承 Subject；ConcreteObserver 继承 Observer。
+  \item ConcreteObserver 需要读 Subject 状态时，画一条依赖或关联。
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[node distance=1.6cm]
+  \node[umlclass] (subject) {Subject\nodepart{two}
+    -observers : List~Observer~\\+attach(o)\\+detach(o)\\+notify()};
+  \node[umlclass, right=of subject] (observer) {Observer\nodepart{two}
+    +update()};
+  \node[umlclass, below=of subject] (cs) {ConcreteSubject};
+  \node[umlclass, below=of observer] (co) {ConcreteObserver};
+  \draw[umlherit] (cs) -- (subject);
+  \draw[umlherit] (co) -- (observer);
+  \draw[umlassoc] (subject) -- node[above]{observers} (observer);
+  \draw[umldep] (co) -- node[right]{state} (cs);
+\end{tikzpicture}
+\end{center}
+
+\begin{warnbox}{常见错误}
+不要把 ConcreteSubject 直接连到每一个 ConcreteObserver；
+Subject 应依赖 Observer 抽象。通知方法写在 Subject 中，
+具体更新写在 ConcreteObserver 中。
+\end{warnbox}
+
+\clearpage
+\subsection*{实例二：Command 类图怎么画}
+\begin{enumerate}
+  \item 先画 Invoker、Command、Receiver 的稳定关系。
+  \item Invoker 持有 Command；ConcreteCommand 持有 Receiver。
+  \item Command 是抽象，ConcreteCommand 实现它。
+  \item Client 创建 ConcreteCommand 并设置 Receiver，用依赖表示。
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[node distance=1.5cm]
+  \node[umlbox] (client) at (0,1.5) {Client};
+  \node[umlbox] (invoker) at (5,1.5) {Invoker};
+  \node[umlclass] (command) at (5,-0.3) {Command\nodepart{two}
+    +execute()\\+undo()};
+  \node[umlclass] (concrete) at (2.5,-2.3) {
+    ConcreteCommand\nodepart{two}-receiver : Receiver\\+execute()\\+undo()};
+  \node[umlbox] (receiver) at (5,-4.2) {Receiver};
+  \draw[umldep] (client) -- node[above,font=\scriptsize]{创建}
+    node[below,font=\scriptsize]{装配} (concrete);
+  \draw[umlassoc] (invoker) -- node[right]{command} (command);
+  \draw[umlherit] (concrete) -- node[right]{实现} (command);
+  \draw[umlassoc] (concrete) -- node[right]{receiver} (receiver);
+\end{tikzpicture}
+\end{center}
+
+\subsection*{对应的调用顺序}
+\begin{center}
+\begin{tikzpicture}
+  \node[font=\small] (c) at (0,0) {Client};
+  \node[font=\small] (i) at (3,0) {Invoker};
+  \node[font=\small] (k) at (6,0) {Command};
+  \node[font=\small] (r) at (9,0) {Receiver};
+  \draw[msg] (0,-0.8) -- node[above,font=\scriptsize]{创建并设置 Receiver}
+    (6,-0.8);
+  \draw[msg] (3,-1.8) -- node[above,font=\scriptsize]{execute()} (6,-1.8);
+  \draw[msg] (6,-2.8) -- node[above,font=\scriptsize]{action()} (9,-2.8);
+\end{tikzpicture}
+\end{center}
+
+\clearpage
+\subsection*{实例三：SSD 时序图怎么画}
+\begin{enumerate}
+  \item 只画外部 Actor 和黑盒 System，不展开内部对象。
+  \item 每个对象先画方框，再向下画虚线生命线。
+  \item 消息从上到下表示时间顺序；实线箭头表示调用，
+  虚线箭头表示返回。
+  \item 循环、条件用虚线片段框住，并标 \texttt{loop} 或 \texttt{alt}。
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[font=\small] (actor) at (0,0) {调度员};
+  \node[font=\small] (system) at (7,0) {System};
+  \draw[life] (actor) -- (0,-7.2);
+  \draw[life] (system) -- (7,-7.2);
+  \draw[msg] (0,-1) -- node[above,font=\scriptsize]{
+    assign(repairId, workerId)} (7,-1);
+  \draw (7.12,-1) rectangle (7.32,-4.6);
+  \draw[ret] (7,-1.8) -- node[below,font=\scriptsize]{
+    dispatchResult} (0,-1.8);
+  \draw[dashed] (6.7,-2.5) rectangle (7.7,-3.6);
+  \node[anchor=west,font=\scriptsize] at (6.7,-2.5) {loop};
+  \draw[msg] (0,-2.9) -- node[above,font=\scriptsize]{
+    startActivity(dispatchId)} (7,-2.9);
+  \draw[ret] (7,-3.4) -- node[below,font=\scriptsize]{
+    activityId} (0,-3.4);
+  \draw[msg] (0,-4.4) -- node[above,font=\scriptsize]{
+    finishActivity(activityId)} (7,-4.4);
+  \draw[ret] (7,-5.1) -- node[below,font=\scriptsize]{
+    finishResult} (0,-5.1);
+\end{tikzpicture}
+\end{center}
+
+\begin{warnbox}{SSD 不要画自消息}
+SSD 是黑盒系统视图。``检查库存''``创建明细''等内部动作
+不要画成 System $\rightarrow$ System；它们属于协作图或操作契约。
+\end{warnbox}
+
+\clearpage
+\subsection*{实例四：领域模型概念类图怎么画}
+\begin{enumerate}
+  \item 类名用业务术语，只写基本属性，不写软件方法。
+  \item 先画``报修单--调度记录--维修活动''主干。
+  \item 再补维修工与活动的关联。
+  \item 标两端多重性，并把``至多一个活动调度''写成文字不变量。
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[node distance=2.2cm]
+  \node[umlclass] (repair) {报修单\nodepart{two}
+    报修时间\\状态};
+  \node[umlclass, right=of repair] (dispatch) {调度记录\nodepart{two}
+    调度时间\\状态};
+  \node[umlclass, below=of dispatch] (activity) {维修活动\nodepart{two}
+    开始时间\\结束时间\\处理内容};
+  \node[umlclass, below=of repair] (worker) {维修工\nodepart{two}
+    工号\\姓名};
+  \draw[umlassoc] (repair) --
+    node[pos=0.12,above]{1} node[pos=0.88,below]{0..*} (dispatch);
+  \draw[umlassoc] (dispatch) --
+    node[pos=0.12,above]{1} node[pos=0.88,below]{0..*} (activity);
+  \draw[umlassoc] (worker) --
+    node[pos=0.12,above]{1} node[pos=0.88,below]{0..*} (activity);
+\end{tikzpicture}
+\end{center}
+
+\begin{answerbox}{图旁必须补的文字}
+同一报修单在同一时刻至多一个活动中调度；维修活动结束后才允许关闭；
+工人空闲状态和累计工时由活动记录推导，避免只存一个不可靠布尔值。
+\end{answerbox}
+
+\subsection*{交卷前检查}
+\begin{itemize}
+  \item 类名是否是业务词汇，有没有混入按钮、数据库表、控制器？
+  \item 关联两端是否都标了多重性，数字是否通过场景验证？
+  \item 历史活动是否被当前状态覆盖？
+  \item 图无法表达的约束是否用文字补充？
+\end{itemize}

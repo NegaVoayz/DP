@@ -3,41 +3,42 @@
 
 \begin{longtable}{p{0.20\textwidth}p{0.12\textwidth}p{0.46\textwidth}}
 \toprule
-官方条目 & 分值 & 对应考点 \\
+考试条目 & 分值 & 对应考点与页码 \\
 \midrule
 \endhead
 设计模式 & 第一部分内 &
-\IndexLink{pat-selection}{PAT-SELECTION}；
-八种模式页 \\
+\PageLink{pat-selection}{模式选型}；八种模式页 \\
 重构 & 第一部分内 &
-\IndexLink{ref-definition}{REF-DEFINITION}；
-\IndexLink{ref-smells}{REF-SMELLS}；
-\IndexLink{ref-moves}{REF-MOVES} \\
+\PageLink{ref-definition}{重构定义}；
+\PageLink{ref-smells}{坏味道}；\PageLink{ref-moves}{重构手法} \\
 TDD & 第一部分内 &
-\IndexLink{tdd-testability}{TDD-TESTABILITY}；
-\IndexLink{tdd-doubles}{TDD-DOUBLES} \\
+\PageLink{tdd-testability}{可测试性}；
+\PageLink{tdd-doubles}{测试替身} \\
 SOLID 与架构 & 第一部分内 &
-\IndexLink{solid-srp}{SOLID-SRP} 至
-\IndexLink{solid-dip}{SOLID-DIP}；
-\IndexLink{arch-dependency}{ARCH-DEPENDENCY} \\
+\PageLink{solid-srp}{单一职责}至\PageLink{solid-dip}{依赖倒置}；
+\PageLink{arch-dependency}{模块依赖} \\
 领域模型 & 25\% &
-\IndexLink{dm-scope}{DM-SCOPE} 至
-\IndexLink{dm-review}{DM-REVIEW}；
-\IndexLink{case-property-repair}{CASE-PROPERTY-REPAIR} \\
+\PageLink{dm-scope}{领域模型}至\PageLink{dm-review}{审图}；
+\PageLink{case-property-repair}{物业报修} \\
 判断题 & 15\% &
-\IndexLink{oop-basics}{OOP-BASICS}；SOLID；模式辨析 \\
+\PageLink{oop-basics}{OOP 基础}；SOLID；模式辨析 \\
 简答题 & 10\% &
 定义、职责、步骤、坏味道、测试替身 \\
 问答题 & 75\% &
-模式选型与 UML；重构；TDD；领域建模/审图 \\
+\PageLink{pat-selection}{模式选型与 UML}；重构；TDD；
+\PageLink{dm-review}{领域建模/审图} \\
 \bottomrule
 \end{longtable}
 
 \subsection*{支撑技能}
-用例、SSD、操作契约、GRASP 未在官方说明中单列，但今年模拟卷明确出现，
-因此作为领域模型与对象设计题的支撑技能保留。
+\PageLink{ood-usecase}{用例}、\PageLink{ood-ssd}{SSD}、
+\PageLink{ood-contract}{操作契约}、\PageLink{ood-grasp}{职责分配}
+作为支撑技能保留。
+
+\subsection*{绘图专项}
+\PageLink{app-uml-drawing}{UML 绘制实例与步骤}覆盖类图、模式类图、
+SSD 时序图和领域模型概念类图。
 
 \subsection*{附录内容}
-Abstract Factory、Template Method、State、Memento、DDD/微服务等
-未列入本次八种模式考查清单，放在附录，避免挤占核心考点。
-
+\PageLink{app-extra-patterns}{非核心模式}、
+\PageLink{app-old-lab3}{补充方法}不替代核心考点。

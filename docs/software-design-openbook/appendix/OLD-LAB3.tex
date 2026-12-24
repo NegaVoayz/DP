@@ -1,12 +1,12 @@
-\Topic{APP-OLD-LAB3}{去年物流 Lab 的方法迁移}{app-old-lab3}{P2}
-{2025 reference/lab3；2025《设计方法.md》；仅迁移方法}
+\Topic{APP-OLD-LAB3}{物流案例的建模方法}{app-old-lab3}{P2}
+{补充案例}
 
-\begin{warnbox}{不要照搬类图}
-今年领域模型主案例是物业报修。去年快递物流的类清单、运单划分和
-路径规划类不能直接当作今年答案。
+\begin{warnbox}{案例边界}
+物流类图不能直接代替物业报修类图。可迁移的是记录类、历史、
+不变量和场景验证的方法，而不是具体类清单。
 \end{warnbox}
 
-\subsection*{可复用的四种方法}
+\subsection*{四种可复用方法}
 \begin{enumerate}
   \item \textbf{记录类}：一个对象经历多次业务活动时，每次活动独立记录。
   \item \textbf{历史与当前分离}：当前状态用于快速查询，历史记录用于追溯。
@@ -23,12 +23,12 @@
   \item 路径规划是系统能力还是领域类，要看是否有独立身份、历史和业务规则。
 \end{itemize}
 
-\subsection*{旧资料中的问题}
+\subsection*{常见问题}
 \begin{itemize}
-  \item 运单是否独立类前后矛盾，应按当前需求说明取舍。
+  \item 运单是否独立类不能机械判断，应按当前需求说明理由。
   \item 只写当前状态，无法回答历史轨迹和路线变更。
   \item 把路径规划无条件画成领域类，容易混淆算法能力与业务概念。
-  \item 多重性曾出现非法写法，应统一为 \texttt{1..*} 等合法形式。
+  \item 多重性应使用 \texttt{1..*} 等合法形式，并结合场景验证。
 \end{itemize}
 
 \subsection*{迁移到物业报修}
