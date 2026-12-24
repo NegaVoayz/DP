@@ -69,34 +69,42 @@
 \subsection*{物业报修示例}
 \begin{center}
 \begin{tikzpicture}
-  \node[umlclass,font=\ttfamily\scriptsize] (repair) at (0,0) {报修单};
-  \node[umlclass,font=\ttfamily\scriptsize] (dispatch) at (3.2,0) {调度记录};
-  \node[umlclass,font=\ttfamily\scriptsize] (activity) at (3.2,-1.45) {
+  \node[umlclass,font=\ttfamily\scriptsize] (repair) at (0,1.2) {报修单};
+  \node[umlclass,font=\ttfamily\scriptsize] (complaint) at (3.4,1.2) {
+    投诉};
+  \node[umlclass,font=\ttfamily\scriptsize] (dispatch) at (0,-0.6) {
+    调度记录};
+  \node[umlclass,font=\ttfamily\scriptsize] (activity) at (3.4,-0.6) {
     维修活动};
-  \node[umlclass,font=\ttfamily\scriptsize] (worker) at (0,-1.45) {维修工};
-  \node[umlclass,font=\ttfamily\scriptsize] (category) at (3.2,-2.7) {
+  \node[umlclass,font=\ttfamily\scriptsize] (worker) at (-3.4,-0.6) {
+    维修工};
+  \node[umlclass,font=\ttfamily\scriptsize] (category) at (-3.4,-2.3) {
     故障类别};
-  \node[umlclass,font=\ttfamily\scriptsize] (complaint) at (6.4,-1.45) {投诉};
-  \draw[umlassoc] (repair) --
-    node[pos=0.5,above,font=\scriptsize]{调度历史}
-    node[pos=0.12,above,font=\scriptsize]{1}
-    node[pos=0.88,below,font=\scriptsize]{0..*} (dispatch);
-  \draw[umlassoc] (repair.south east) to[bend right=22]
-    node[pos=0.5,below,font=\scriptsize]{当前活动}
-    node[pos=0.12,below,font=\scriptsize]{1}
-    node[pos=0.88,below,font=\scriptsize]{0..1} (dispatch.south west);
+  \draw[umlassoc] (repair.west) to[bend left=28]
+    node[pos=0.5,left,fill=white,inner sep=1pt,font=\scriptsize]{调度历史}
+    node[pos=0.12,left,fill=white,inner sep=1pt,font=\scriptsize]{1}
+    node[pos=0.88,left,fill=white,inner sep=1pt,font=\scriptsize]{0..*}
+    (dispatch.west);
+  \draw[umlassoc] (repair.east) to[bend right=28]
+    node[pos=0.5,right,fill=white,inner sep=1pt,font=\scriptsize]{当前活动}
+    node[pos=0.12,right,fill=white,inner sep=1pt,font=\scriptsize]{1}
+    node[pos=0.88,right,fill=white,inner sep=1pt,font=\scriptsize]{0..1}
+    (dispatch.east);
   \draw[umlassoc] (dispatch) --
-    node[right,font=\scriptsize]{执行历史}
-    node[pos=0.12,left,font=\scriptsize]{1}
-    node[pos=0.88,left,font=\scriptsize]{0..*} (activity);
+    node[pos=0.5,above,fill=white,inner sep=1pt,font=\scriptsize]{执行历史}
+    node[pos=0.12,above,fill=white,inner sep=1pt,font=\scriptsize]{1}
+    node[pos=0.88,below,fill=white,inner sep=1pt,font=\scriptsize]{0..*}
+    (activity);
   \draw[umlassoc] (worker) --
-    node[pos=0.5,above,font=\scriptsize]{能处理}
-    node[pos=0.12,above,font=\scriptsize]{0..*}
-    node[pos=0.88,below,font=\scriptsize]{0..*} (category);
-  \draw[umlassoc] (repair.east) to[bend left=25]
-    node[pos=0.5,above,font=\scriptsize]{收到}
-    node[pos=0.12,above,font=\scriptsize]{1}
-    node[pos=0.88,below,font=\scriptsize]{0..*} (complaint.north);
+    node[right,fill=white,inner sep=1pt,font=\scriptsize]{能处理}
+    node[pos=0.12,left,fill=white,inner sep=1pt,font=\scriptsize]{0..*}
+    node[pos=0.88,left,fill=white,inner sep=1pt,font=\scriptsize]{0..*}
+    (category);
+  \draw[umlassoc] (repair) --
+    node[pos=0.5,above,fill=white,inner sep=1pt,font=\scriptsize]{收到}
+    node[pos=0.12,above,fill=white,inner sep=1pt,font=\scriptsize]{1}
+    node[pos=0.88,below,fill=white,inner sep=1pt,font=\scriptsize]{0..*}
+    (complaint);
 \end{tikzpicture}
 \end{center}
 

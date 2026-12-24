@@ -28,23 +28,24 @@
 \subsection*{候选分类速查}
 \begin{center}
 \begin{tikzpicture}
-  \node[font=\scriptsize\bfseries] at (0,0.95) {概念类};
-  \node[umlclass,font=\ttfamily\scriptsize] (repair) at (0,0) {
+  \node[font=\scriptsize\bfseries] at (0,1.75) {概念类};
+  \node[umlclass,font=\ttfamily\scriptsize] (repair) at (-3.2,0.6) {
     报修单\nodepart{two}故障内容\\报修来源\\状态};
-  \node[umlclass,font=\ttfamily\scriptsize] (activity) at (3.3,0) {
+  \node[umlclass,font=\ttfamily\scriptsize] (activity) at (0,0.6) {
     维修活动\nodepart{two}开始\\结束\\处理内容};
-  \node[umlclass,font=\ttfamily\scriptsize] (worker) at (6.6,0) {
+  \node[umlclass,font=\ttfamily\scriptsize] (worker) at (3.2,0.6) {
     维修工\nodepart{two}工号\\姓名};
-  \node[font=\scriptsize\bfseries] at (1.65,-1.25) {值对象};
-  \node[umlclass,font=\ttfamily\scriptsize] (period) at (1.65,-2.05) {
-    时间段\nodepart{two}开始\\结束};
-  \node[umlclass,font=\ttfamily\scriptsize] (money) at (4.95,-2.05) {
-    金额\nodepart{two}数值\\币种};
-  \node[font=\scriptsize\bfseries] at (8.25,-1.25) {外部系统};
-  \node[umlbox,font=\ttfamily\scriptsize] (external) at (8.25,-2.05)
+  \node[font=\scriptsize\bfseries] at (-3.2,-0.15) {外部系统};
+  \node[font=\scriptsize\bfseries] at (1.6,-0.15) {值对象};
+  \node[umlbox,font=\ttfamily\scriptsize] (external) at (-3.2,-1.0)
     {支付系统};
+  \node[umlclass,font=\ttfamily\scriptsize] (period) at (0,-1.0) {
+    时间段\nodepart{two}开始\\结束};
+  \node[umlclass,font=\ttfamily\scriptsize] (money) at (3.2,-1.0) {
+    金额\nodepart{two}数值\\币种};
   \draw[umlassoc] (activity.south) --
-    node[right,font=\scriptsize]{使用} (period.north);
+    node[right,fill=white,inner sep=1pt,font=\scriptsize]{使用}
+    (period.north);
 \end{tikzpicture}
 \end{center}
 
