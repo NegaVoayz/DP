@@ -7,15 +7,6 @@
 领域模型只画概念、属性和业务关联，不画软件方法。
 \end{answerbox}
 
-\subsection*{工具推荐}
-\begin{itemize}
-  \item \textbf{TikZ}：本资料集使用，矢量、黑白打印清晰、无需额外安装。
-  \item \textbf{Mermaid}：适合快速画 \texttt{classDiagram} 和
-  \texttt{sequenceDiagram}，语法短。
-  \item \textbf{PlantUML}：类图、时序图、状态图表达更细，适合长期维护。
-  \item \textbf{draw.io}：适合拖拽绘图和手绘风格草图。
-\end{itemize}
-
 \subsection*{类图符号速查}
 \begin{center}
 \begin{tabular}{p{0.22\textwidth}p{0.64\textwidth}}
@@ -179,9 +170,9 @@ SSD 是黑盒系统视图。``检查库存''``创建明细''等内部动作
 \end{tikzpicture}
 \end{center}
 
-\begin{answerbox}{图旁必须补的文字}
+\begin{answerbox}{不变量}
 同一报修单在同一时刻至多一个活动中调度；维修活动结束后才允许关闭；
-工人空闲状态和累计工时由活动记录推导，避免只存一个不可靠布尔值。
+工人空闲状态和累计工时由维修活动记录推导。
 \end{answerbox}
 
 \subsection*{交卷前检查}

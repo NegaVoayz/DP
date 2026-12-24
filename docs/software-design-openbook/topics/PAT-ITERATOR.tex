@@ -59,7 +59,7 @@ interface Iterable<T> {
 \begin{itemize}
   \item 不要将游标位置放进 Aggregate，否则多个遍历会互相干扰。
   \item \texttt{next()} 的终止、越界和并发修改语义必须明确。
-  \item 没有 Aggregate 并不影响模式成立；按需数列是反例边界。
+  \item 按需数列可由 Iterator 直接生成，无需 Aggregate。
   \item 多种遍历可通过不同工厂入口返回不同迭代器，而非暴露数组。
 \end{itemize}
 \end{warnbox}
