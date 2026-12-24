@@ -26,28 +26,31 @@ Iterator 把\Term{遍历职责从聚合对象中分离}，让客户端只依赖�
 
 \begin{center}
 \begin{tikzpicture}[font=\small,
-  iterate label/.style={fill=white,inner sep=1.5pt,font=\scriptsize}]
-  \node[umlclass3,text width=3.2cm] (aggregate) at (-5.8,0)
+  iterate label/.style={fill=white,inner sep=1.5pt,font=\scriptsize},
+  iterateclass/.style={umlclass3,font=\ttfamily\scriptsize,inner sep=4pt}]
+  \node[iterateclass,text width=3.1cm] (aggregate) at (-6.6,0)
     {Aggregate<T>\nodepart{two}\nodepart{three}
       +iterator() : Iterator<T>};
-  \node[umlclass3,text width=3.4cm] (ca) at (-2.0,0)
+  \node[iterateclass,text width=3.3cm] (ca) at (-2.2,0)
     {ConcreteAggregate<T>\nodepart{two}-items
       \nodepart{three}+iterator()};
-  \node[umlclass3,text width=3.2cm] (iterator) at (1.8,0)
+  \node[iterateclass,text width=3.3cm] (iterator) at (2.2,0)
     {Iterator<T>\nodepart{two}\nodepart{three}
       +hasNext() : boolean\\+next() : T};
-  \node[umlclass3,text width=3.4cm] (ci) at (5.6,0)
+  \node[iterateclass,text width=3.3cm] (ci) at (6.6,0)
     {ConcreteIterator<T>\nodepart{two}-index : int
       \nodepart{three}+hasNext()\\+next()};
-  \node[umlbox] (client) at (0,1.25) {Client};
+  \node[umlbox] (client) at (2.2,1.75) {Client};
   \draw[umlrealize] (ca.west) -- (aggregate.east);
   \draw[umlrealize] (ci.west) -- (iterator.east);
-  \draw[umldep] (client.south east) --
-    node[iterate label,above right]{使用} (iterator.north west);
-  \draw[umldep] (ca.south east) -- ++(0,-0.5) -|
-    node[iterate label,pos=0.5,below]{创建} (ci.south west);
-  \draw[umlassoc] (ci.south east) -- ++(0,-0.95) -|
-    node[iterate label,pos=0.5,below]{遍历数据} (ca.south west);
+  \draw[umldep] (client.south) --
+    node[iterate label,right]{使用} (iterator.north);
+  \draw[umldep] (ca.south east) -- ++(0,-0.5) -| (ci.south west);
+  \node[iterate label,below] at
+    ($(ca.south east)!0.18!(ci.south west)+(0,-0.62)$) {创建};
+  \draw[umlassoc] (ci.south east) -- ++(0,-1.0) -| (ca.south west);
+  \node[iterate label,below] at
+    ($(ci.south east)!0.18!(ca.south west)+(0,-1.12)$) {遍历数据};
 \end{tikzpicture}
 \end{center}
 

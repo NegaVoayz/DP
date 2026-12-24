@@ -28,23 +28,23 @@
 \begin{tikzpicture}[font=\small,
   selbox/.style={umlbox,minimum width=2.6cm,minimum height=0.8cm},
   sel label/.style={fill=white,inner sep=1.5pt,font=\scriptsize}]
-  \node[selbox] (client) at (0,0) {Client};
-  \node[selbox] (abstraction) at (5.2,0) {Abstraction};
-  \node[selbox] (a) at (10.4,1.1) {ConcreteA};
-  \node[selbox] (b) at (10.4,-1.1) {ConcreteB};
-  \draw[umldep] (client) --
-    node[sel label,above]{uses} (abstraction);
+  \node[selbox] (client) at (0,0.6) {Client};
+  \node[selbox] (abstraction) at (5.4,0.6) {Abstraction};
+  \node[selbox] (a) at (10.8,1.5) {ConcreteA};
+  \node[selbox] (b) at (10.8,-0.3) {ConcreteB};
+  \draw[umldep] (client.east) --
+    node[sel label,above]{uses} (abstraction.west);
   \draw[umlrealize] (a.west) -- (abstraction.east);
   \draw[umlrealize] (b.west) -- (abstraction.east);
 
-  \node[selbox] (context) at (0,-2.8) {Context};
-  \node[selbox] (strategy) at (5.2,-2.8) {Strategy};
-  \node[selbox] (sa) at (10.4,-1.7) {ConcreteStrategyA};
-  \node[selbox] (sb) at (10.4,-3.9) {ConcreteStrategyB};
-  \draw[umlassoc] (context) --
-    node[sel label,pos=0.18,above]{1}
-    node[sel label,pos=0.82,above]{0..1}
-    node[sel label,midway,below]{strategy} (strategy);
+  \node[selbox] (context) at (0,-2.6) {Context};
+  \node[selbox] (strategy) at (5.4,-2.6) {Strategy};
+  \node[selbox] (sa) at (10.8,-1.6) {ConcreteStrategyA};
+  \node[selbox] (sb) at (10.8,-3.6) {ConcreteStrategyB};
+  \draw[umlassoc] (context.east) --
+    node[sel label,pos=0.12,above]{1}
+    node[sel label,pos=0.88,above]{0..1}
+    node[sel label,midway,below]{strategy} (strategy.west);
   \draw[umlrealize] (sa.west) -- (strategy.east);
   \draw[umlrealize] (sb.west) -- (strategy.east);
 \end{tikzpicture}
