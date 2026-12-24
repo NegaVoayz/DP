@@ -24,16 +24,27 @@ Decorator 在运行时给\Term{单个对象动态叠加职责}。Component 定�
   \item \Term{Client}：只依赖 Component，通过嵌套装配组合功能。
 \end{itemize}
 
-\begin{uml}
-Component : +operation()
-Decorator : -component : Component
-Decorator : +operation()
-Component <|.. ConcreteComponent
-Component <|.. Decorator
-Decorator <|-- ConcreteDecorator
-Decorator o--> Component : 转发
-ConcreteDecorator --> ConcreteComponent : 可嵌套包装
-\end{uml}
+\begin{center}
+\begin{tikzpicture}[node distance=0.8cm]
+  \node[umlclass] (component) at (0,1.3) {Component\nodepart{two}
+    +operation()};
+  \node[umlbox] (client) at (-3.5,1.3) {Client};
+  \node[umlclass] (concrete) at (-3.2,-1.1) {ConcreteComponent
+    \nodepart{two}+operation()};
+  \node[umlclass3] (decorator) at (3,1.3) {Decorator\nodepart{two}
+    -component : Component\nodepart{three}+operation()};
+  \node[umlclass] (cd) at (3,-1.1) {ConcreteDecorator\nodepart{two}
+    +operation()};
+  \draw[umldep] (client) -- node[above,font=\scriptsize]{使用} (component);
+  \draw[umlherit] (concrete) -- (component);
+  \draw[umlrealize] (decorator) -- (component);
+  \draw[umlherit] (cd) -- (decorator);
+  \draw[umlassoc] (component.east) to[out=-20,in=200]
+    node[below,pos=0.15,font=\scriptsize]{component}
+    node[above,pos=0.15,font=\scriptsize]{1}
+    node[above,pos=0.85,font=\scriptsize]{1} (decorator.west);
+\end{tikzpicture}
+\end{center}
 
 \subsection*{答题步骤}
 \begin{enumerate}

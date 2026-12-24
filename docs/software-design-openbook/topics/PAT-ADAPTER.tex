@@ -23,15 +23,22 @@ Adapter 把一个已有类的接口转换成客户端期望的接口，同时\Te
   \item \Term{Adapter}：实现 Target，持有并调用 Adaptee。
 \end{itemize}
 
-\begin{uml}
-Target : +request()
-Adaptee : +specificRequest()
-Adapter : -adaptee : Adaptee
-Adapter : +request()
-Target <|.. Adapter
-Adapter o--> Adaptee : specificRequest()
-Client --> Target : 使用
-\end{uml}
+\begin{center}
+\begin{tikzpicture}[node distance=0.8cm]
+  \node[umlbox] (client) at (0,1.2) {Client};
+  \node[umlclass] (target) at (3.3,1.2) {Target\nodepart{two}
+    +request()};
+  \node[umlclass3] (adapter) at (6.8,-0.6) {Adapter\nodepart{two}
+    -adaptee : Adaptee\nodepart{three}+request()};
+  \node[umlclass] (adaptee) at (6.8,-2.6) {Adaptee\nodepart{two}
+    +specificRequest()};
+  \draw[umldep] (client) -- node[above,font=\scriptsize]{使用} (target);
+  \draw[umlrealize] (adapter.north west) -- (target.south east);
+  \draw[umlassoc] (adapter) -- node[right,pos=0.15,font=\scriptsize]{adaptee}
+    node[left,pos=0.15,font=\scriptsize]{1}
+    node[left,pos=0.85,font=\scriptsize]{1} (adaptee);
+\end{tikzpicture}
+\end{center}
 
 \subsection*{答题步骤}
 \begin{enumerate}

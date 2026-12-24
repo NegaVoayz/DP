@@ -23,16 +23,26 @@ Composite 用树形结构表达\Term{部分--整体}，使客户端对单个对�
   \item \Term{Client}：只依赖 Component，一致对待叶子与容器。
 \end{itemize}
 
-\begin{uml}
-Component : +operation()
-Leaf : +operation()
-Composite : -children : List~Component~
-Composite : +operation()
-Component <|.. Leaf
-Component <|.. Composite
-Composite o--> Component : children
-Client --> Component : 统一使用
-\end{uml}
+\begin{center}
+\begin{tikzpicture}[node distance=0.6cm]
+  \node[umlclass,font=\ttfamily\scriptsize,inner sep=3pt] (component)
+    at (0,0.8) {Component\nodepart{two}+operation()};
+  \node[umlbox,font=\ttfamily\scriptsize,inner sep=3pt] (client)
+    at (-3.2,0.8) {Client};
+  \node[umlclass,font=\ttfamily\scriptsize,inner sep=3pt] (leaf)
+    at (-3,-0.7) {Leaf\nodepart{two}+operation()};
+  \node[umlclass3,font=\ttfamily\scriptsize,inner sep=3pt] (composite)
+    at (2.6,-0.7) {Composite\nodepart{two}
+      -children : List~Component~\nodepart{three}+operation()};
+  \draw[umldep] (client) -- node[above,font=\scriptsize]{统一使用}
+    (component);
+  \draw[umlherit] (leaf) -- (component);
+  \draw[umlherit] (composite) -- (component);
+  \draw[umlaggregate] (component.east) to[out=25,in=100]
+    node[above,font=\scriptsize]{children 0..*}
+    node[right,pos=0.9,font=\scriptsize]{1} (composite.north);
+\end{tikzpicture}
+\end{center}
 
 \subsection*{答题步骤}
 \begin{enumerate}

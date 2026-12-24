@@ -24,18 +24,30 @@ Command 把请求封装成对象，使请求可以\Term{存储、传递、排队
   \item \Term{ConcreteCommand}：保存 Receiver 与参数，负责转发请求。
 \end{itemize}
 
-\begin{uml}
-Command : +execute()
-Command : +undo()
-ConcreteCommand : -receiver : Receiver
-ConcreteCommand : +execute()
-Receiver : +action()
-Invoker : -command : Command
-Command <|.. ConcreteCommand
-ConcreteCommand o--> Receiver : 调用
-Invoker o--> Command : 触发
-Client ..> ConcreteCommand : 创建、装配
-\end{uml}
+\begin{center}
+\begin{tikzpicture}[node distance=0.6cm]
+  \node[umlbox,font=\ttfamily\scriptsize,inner sep=3pt] (client)
+    at (0,1) {Client};
+  \node[umlclass,font=\ttfamily\scriptsize,inner sep=3pt] (invoker)
+    at (5.1,1) {Invoker\nodepart{two}-command : Command};
+  \node[umlclass,font=\ttfamily\scriptsize,inner sep=3pt] (command)
+    at (5.1,0) {Command\nodepart{two}+execute()\\+undo()};
+  \node[umlclass3,font=\ttfamily\scriptsize,inner sep=3pt] (concrete)
+    at (2.3,-1.2) {ConcreteCommand\nodepart{two}
+      -receiver : Receiver\nodepart{three}+execute()\\+undo()};
+  \node[umlclass,font=\ttfamily\scriptsize,inner sep=3pt] (receiver)
+    at (5.1,-1.2) {Receiver\nodepart{two}+action()};
+  \draw[umldep] (client) -- node[above,font=\scriptsize]{创建、装配}
+    (concrete);
+  \draw[umlassoc] (invoker) -- node[right,font=\scriptsize]{command}
+    node[left,pos=0.15,font=\scriptsize]{0..1}
+    node[left,pos=0.85,font=\scriptsize]{1} (command);
+  \draw[umlrealize] (concrete) -- (command);
+  \draw[umlassoc] (concrete) -- node[above,font=\scriptsize]{receiver}
+    node[left,font=\scriptsize]{1} node[right,font=\scriptsize]{1}
+    (receiver);
+\end{tikzpicture}
+\end{center}
 
 \subsection*{答题步骤}
 \begin{enumerate}
