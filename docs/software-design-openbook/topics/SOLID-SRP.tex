@@ -18,15 +18,26 @@
 \end{itemize}
 
 \subsection*{最小反例与正例}
-\begin{uml}
-反例：Rectangle --> area()
-Rectangle --> draw()
-GeometryApp --> Rectangle
-GUIApp --> Rectangle
+\begin{center}
+\begin{tikzpicture}[font=\scriptsize,node distance=0.45cm]
+  \node[umlbox] (geometry) at (-0.8,0.55) {GeometryApp};
+  \node[umlbox] (gui) at (-0.8,-0.55) {GUIApp};
+  \node[umlclass] (rectangle) at (3.0,0) {
+    Rectangle\nodepart{two}+area()\\+draw()};
+  \draw[umldep] (geometry) -- node[above]{area()} (rectangle);
+  \draw[umldep] (gui) -- node[below]{draw()} (rectangle);
 
-正例：GeometryApp --> GeometricRectangle
-GUIRenderer --> GeometricRectangle
-\end{uml}
+  \node[umlbox] (geometry2) at (-0.8,-2.2) {GeometryApp};
+  \node[umlclass] (rectangle2) at (3.0,-2.2) {
+    Rectangle\nodepart{two}+area()};
+  \node[umlbox] (gui2) at (6.5,-1.65) {GUIApp};
+  \node[umlclass] (renderer) at (6.5,-2.75) {
+    RectangleRenderer\nodepart{two}+draw()};
+  \draw[umldep] (geometry2) -- node[above]{area()} (rectangle2);
+  \draw[umldep] (gui2) -- node[above]{draw()} (renderer);
+  \draw[umldep] (renderer) -- node[below]{读取} (rectangle2);
+\end{tikzpicture}
+\end{center}
 矩形面积由几何规则决定，绘制由图形框架决定。拆分后 GUI 变化不牵连纯计算应用。
 
 \subsection*{诊断步骤}

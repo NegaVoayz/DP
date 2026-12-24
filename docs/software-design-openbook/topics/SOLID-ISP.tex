@@ -17,15 +17,27 @@
 \end{itemize}
 
 \subsection*{最小反例与正例}
-\begin{uml}
-反例：Door --> startTimer(); timeout()
-所有门被迫实现定时能力
+\begin{center}
+\begin{tikzpicture}[font=\scriptsize,node distance=0.4cm]
+  \node[umlclass] (fat) at (1.9,0) {
+    «interface» FatDoor\nodepart{two}
+    +open()\\+close()\\+startTimer()\\+timeout()};
+  \node[umlbox] (ordinary) at (1.9,-1.35) {OrdinaryDoor};
+  \draw[umlrealize] (ordinary) -- (fat);
+  \node[align=left,font=\scriptsize] at (5.2,-0.45) {
+    普通门被迫实现\\startTimer() / timeout()};
 
-正例：Timer --> TimerClient : timeout()
-TimedDoor ..|> TimerClient
-TimedDoor ..|> Door
-DoorClient --> Door
-\end{uml}
+  \node[umlbox] (timer) at (-0.6,-2.8) {Timer};
+  \node[umlbox] (timerclient) at (2.6,-2.8) {«interface» TimerClient};
+  \node[umlbox] (timeddoor) at (5.7,-2.15) {TimedDoor};
+  \node[umlbox] (door) at (8.5,-2.15) {«interface» Door};
+  \node[umlbox] (doorclient) at (8.5,-3.25) {DoorClient};
+  \draw[umldep] (timer) -- node[above]{timeout()} (timerclient);
+  \draw[umlrealize] (timeddoor) -- (timerclient);
+  \draw[umlrealize] (timeddoor) -- (door);
+  \draw[umldep] (doorclient) -- node[right]{open()/close()} (door);
+\end{tikzpicture}
+\end{center}
 定时器只依赖回调角色；普通门不实现定时能力，定时门通过适配连接两者。
 
 \subsection*{诊断步骤}

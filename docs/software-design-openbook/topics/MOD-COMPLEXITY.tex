@@ -19,16 +19,29 @@ pp.8--17、26--42、52--65。
 \end{itemize}
 
 \subsection*{最小反例与正例}
-\begin{uml}
-反例：Caller --> A --> B
-A.getX() 原样转发 B.getX()
-Reader --> 文件格式知识
-Parser --> 文件格式知识
+\begin{center}
+\begin{tikzpicture}[font=\scriptsize,node distance=0.45cm]
+  \node[umlbox] (caller) at (0,0) {Caller};
+  \node[umlbox] (a) at (2.0,0) {A};
+  \node[umlbox] (b) at (4.0,0) {B};
+  \node[umlbox] (format) at (7.0,0) {文件格式知识};
+  \node[umlbox] (reader) at (5.2,0.65) {Reader};
+  \node[umlbox] (parser) at (5.2,-0.65) {Parser};
+  \draw[umldep] (caller) -- node[above]{getX()} (a);
+  \draw[umldep] (a) -- node[above]{转发} (b);
+  \draw[umldep] (reader) -- node[above]{解析} (format);
+  \draw[umldep] (parser) -- node[below]{解析} (format);
 
-正例：Caller --> HttpRequest
-HttpRequest --> parse(connection)
-HttpRequest 内部掌握请求格式与读取过程
-\end{uml}
+  \node[umlbox] (client) at (0,-2.3) {Caller};
+  \node[umlclass] (http) at (2.7,-2.3) {
+    HttpRequest\nodepart{two}+get(url)};
+  \node[umlbox] (innerparser) at (5.5,-1.8) {Parser};
+  \node[umlbox] (connection) at (5.5,-2.8) {Connection};
+  \draw[umldep] (client) -- node[above]{请求} (http);
+  \draw[umlcomposite] (innerparser) -- node[above]{内部} (http);
+  \draw[umlcomposite] (connection) -- node[below]{内部} (http);
+\end{tikzpicture}
+\end{center}
 深模块隐藏文件格式、边界条件和内部算法；调用者只需理解少量业务操作。
 
 \subsection*{诊断步骤}

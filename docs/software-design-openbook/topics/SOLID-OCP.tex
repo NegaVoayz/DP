@@ -17,16 +17,33 @@
 \end{itemize}
 
 \subsection*{最小反例与正例}
-\begin{uml}
-反例：Canvas --> Shape.type
-Canvas --> Circle / Square / Triangle : 类型分支
+\begin{center}
+\begin{tikzpicture}[font=\scriptsize,node distance=0.4cm]
+  \node[umlbox] (bad) at (0,0) {Canvas};
+  \node[umlclass] (badshape) at (2.6,0) {
+    Shape\nodepart{two}+type};
+  \node[umlbox] (bc) at (5.0,0.55) {Circle};
+  \node[umlbox] (bs) at (5.0,-0.55) {Square};
+  \node[umlbox] (bt) at (7.2,0) {Triangle};
+  \draw[umldep] (bad) -- node[above]{switch(type)} (badshape);
+  \draw[umldep] (bad) -- (bc);
+  \draw[umldep] (bad) -- (bs);
+  \draw[umldep] (bad) -- (bt);
 
-正例：Canvas --> Shape : draw()
-Shape <|-- Circle
-Shape <|-- Square
-Shape <|-- Triangle
-Client --> ServerInterface
-\end{uml}
+  \node[umlbox] (canvas) at (0,-2.2) {Canvas};
+  \node[umlbox] (shape) at (2.2,-2.2) {Shape};
+  \node[umlbox] (circle) at (4.4,-1.55) {Circle};
+  \node[umlbox] (square) at (4.4,-2.2) {Square};
+  \node[umlbox] (triangle) at (4.4,-2.85) {Triangle};
+  \node[umlbox] (client) at (6.8,-2.2) {Client};
+  \node[umlbox] (server) at (9.2,-2.2) {ServerInterface};
+  \draw[umldep] (canvas) -- node[above]{draw()} (shape);
+  \draw[umlherit] (circle) -- (shape);
+  \draw[umlherit] (square) -- (shape);
+  \draw[umlherit] (triangle) -- (shape);
+  \draw[umldep] (client) -- node[above]{使用} (server);
+\end{tikzpicture}
+\end{center}
 增加 Triangle 时只新增实现并在装配处注册；Canvas 与 Client 的稳定逻辑保持不动。
 
 \subsection*{诊断步骤}

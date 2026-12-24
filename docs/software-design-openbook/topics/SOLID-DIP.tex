@@ -18,16 +18,28 @@
 \end{itemize}
 
 \subsection*{最小反例与正例}
-\begin{uml}
-反例：HeatingController --> ConcreteThermometer
-HeatingController --> ConcreteHeater
+\begin{center}
+\begin{tikzpicture}[font=\scriptsize,node distance=0.4cm]
+  \node[umlbox] (bad) at (0,0) {HeatingController};
+  \node[umlbox] (thermometer) at (3.1,0.55) {ConcreteThermometer};
+  \node[umlbox] (heater) at (3.1,-0.55) {ConcreteHeater};
+  \draw[umldep] (bad) -- node[above]{new} (thermometer);
+  \draw[umldep] (bad) -- node[below]{new} (heater);
 
-正例：HeatingController --> Sensor
-HeatingController --> Heater
-Thermometer ..|> Sensor
-Radiator ..|> Heater
-Assembly --> Thermometer / Radiator : 创建并注入
-\end{uml}
+  \node[umlbox] (controller) at (-1.0,-2.5) {HeatingController};
+  \node[umlbox] (sensor) at (2.5,-1.85) {«interface» Sensor};
+  \node[umlbox] (heaterif) at (2.5,-3.15) {«interface» Heater};
+  \node[umlbox] (thermometer2) at (5.7,-1.85) {Thermometer};
+  \node[umlbox] (radiator) at (5.7,-3.15) {Radiator};
+  \node[umlbox] (assembly) at (8.8,-2.5) {Assembly};
+  \draw[umldep] (controller) -- node[pos=0.55,above]{read()} (sensor);
+  \draw[umldep] (controller) -- node[pos=0.55,below]{switch()} (heaterif);
+  \draw[umlrealize] (thermometer2) -- (sensor);
+  \draw[umlrealize] (radiator) -- (heaterif);
+  \draw[umldep] (assembly) -- node[pos=0.55,above]{创建} (thermometer2);
+  \draw[umldep] (assembly) -- node[pos=0.55,below]{注入} (radiator);
+\end{tikzpicture}
+\end{center}
 Controller 规定“读温度、开关加热”的抽象；设备细节实现契约，测试可注入替身。
 
 \subsection*{诊断步骤}

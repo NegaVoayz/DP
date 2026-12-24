@@ -18,15 +18,26 @@
 \end{itemize}
 
 \subsection*{最小反例与正例}
-\begin{uml}
-反例：Rectangle <|-- Square
-setWidth(5); setHeight(4)
-Rectangle 期望 area = 20；Square 实际 area = 16
+\begin{center}
+\begin{tikzpicture}[font=\scriptsize,node distance=0.4cm]
+  \node[umlclass] (rectangle) at (1.8,0) {
+    Rectangle\nodepart{two}+setWidth(w)\\+setHeight(h)\\+area()};
+  \node[umlbox] (square) at (1.8,-1.15) {Square};
+  \draw[umlherit] (square) -- (rectangle);
+  \node[align=left,font=\scriptsize] at (5.1,-0.35) {
+    setWidth(5); setHeight(4)\\
+    Rectangle: area = 20\\
+    Square: area = 16};
 
-正例：Shape <|-- Rectangle
-Shape <|-- Square
-Customer --> Shape : area()
-\end{uml}
+  \node[umlbox] (shape) at (1.8,-2.65) {Shape};
+  \node[umlbox] (rectangle2) at (0,-3.65) {Rectangle};
+  \node[umlbox] (square2) at (3.6,-3.65) {Square};
+  \node[umlbox] (customer) at (6.3,-2.65) {Customer};
+  \draw[umlherit] (rectangle2) -- (shape);
+  \draw[umlherit] (square2) -- (shape);
+  \draw[umldep] (customer) -- node[above]{area()} (shape);
+\end{tikzpicture}
+\end{center}
 正例只承诺只读面积；可变矩形与正方形的构造约束由各自实现负责。
 
 \subsection*{诊断步骤}
