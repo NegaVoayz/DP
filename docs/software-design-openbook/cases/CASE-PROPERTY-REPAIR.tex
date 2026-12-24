@@ -64,95 +64,106 @@
 
 \begin{center}
 \begin{tikzpicture}
-  \node[font=\small\bfseries] at (3.4,3.5) {调度与维修};
+  \node[font=\small\bfseries] at (3.6,3.8) {调度与维修};
   \node[umlclass,font=\ttfamily\normalsize,inner sep=4pt]
     (repair) at (0,0) {
     报修单\nodepart{two}~};
   \node[umlclass,font=\ttfamily\normalsize,inner sep=4pt]
-    (dispatch) at (3.4,0) {
+    (dispatch) at (3.6,0) {
     调度记录\nodepart{two}~};
   \node[umlclass,font=\ttfamily\normalsize,inner sep=4pt]
-    (worker) at (6.8,0) {
+    (worker) at (7.2,0) {
     维修工\nodepart{two}~};
   \node[umlclass,font=\ttfamily\normalsize,inner sep=4pt]
-    (dispatcher) at (3.4,2.1) {
+    (dispatcher) at (3.6,2.2) {
     调度员\nodepart{two}~};
   \node[umlclass,font=\ttfamily\normalsize,inner sep=4pt]
-    (category) at (6.8,2.1) {
+    (category) at (7.2,2.2) {
     故障类别\nodepart{two}~};
   \node[umlclass,font=\ttfamily\normalsize,inner sep=4pt]
-    (activity) at (6.8,-2.1) {
+    (activity) at (7.2,-2.2) {
     维修活动\nodepart{two}~};
-  \draw[umlassoc] (repair.north west) to[bend left=20]
-    node[pos=0.5,above,fill=white,inner sep=1pt,font=\small]{经历}
-    node[pos=0.12,above,fill=white,inner sep=1pt,font=\small]{1}
-    node[pos=0.88,above,fill=white,inner sep=1pt,font=\small]{0..*}
-    (dispatch.north east);
-  \draw[umlassoc] (repair.south east) to[bend right=20]
-    node[pos=0.5,below,fill=white,inner sep=1pt,font=\small]{当前活动}
+  \draw[umlassoc,shorten >=2mm,shorten <=2mm]
+    (repair.north east) to[bend left=22]
     node[pos=0.12,below,fill=white,inner sep=1pt,font=\small]{1}
-    node[pos=0.88,below,fill=white,inner sep=1pt,font=\small]{0..1}
-    (dispatch.south west);
-  \draw[umlassoc] (dispatcher) --
-    node[right,fill=white,inner sep=1pt,font=\small]{执行}
-    node[pos=0.12,left,fill=white,inner sep=1pt,font=\small]{1}
-    node[pos=0.88,left,fill=white,inner sep=1pt,font=\small]{0..*}
-    (dispatch);
-  \draw[umlassoc] (dispatch) --
-    node[pos=0.5,above,fill=white,inner sep=1pt,font=\small]{承接}
-    node[pos=0.12,above,fill=white,inner sep=1pt,font=\small]{1}
+    node[midway,above,fill=white,inner sep=1pt,font=\small]{经历}
     node[pos=0.88,below,fill=white,inner sep=1pt,font=\small]{0..*}
-    (worker);
-  \draw[umlassoc] (worker) --
-    node[right,fill=white,inner sep=1pt,font=\small]{能处理}
-    node[pos=0.12,left,fill=white,inner sep=1pt,font=\small]{0..*}
-    node[pos=0.88,left,fill=white,inner sep=1pt,font=\small]{0..*}
-    (category);
-  \draw[umlassoc] (category.north) -- (6.8,2.9)
-    node[pos=0.5,above,fill=white,inner sep=1pt,font=\small]{分类}
-    node[pos=0.1,above,fill=white,inner sep=1pt,font=\small]{1}
-    node[pos=0.9,above,fill=white,inner sep=1pt,font=\small]{0..*}
-    (0,2.9) -- (repair.north);
-  \draw[umlassoc] (dispatch.south east) --
-    node[pos=0.5,above,fill=white,inner sep=1pt,font=\small]{分解为}
+    (dispatch.north west);
+  \draw[umlassoc,shorten >=2mm,shorten <=2mm]
+    (repair.south east) to[bend right=22]
     node[pos=0.12,above,fill=white,inner sep=1pt,font=\small]{1}
+    node[midway,below,fill=white,inner sep=1pt,font=\small]{当前活动}
+    node[pos=0.88,above,fill=white,inner sep=1pt,font=\small]{0..1}
+    (dispatch.south west);
+  \draw[umlassoc,shorten >=2mm,shorten <=2mm]
+    (dispatcher.south) --
+    node[pos=0.5,right,fill=white,inner sep=1pt,font=\small]{执行}
+    node[pos=0.15,left,fill=white,inner sep=1pt,font=\small]{1}
+    node[pos=0.85,left,fill=white,inner sep=1pt,font=\small]{0..*}
+    (dispatch.north);
+  \draw[umlassoc,shorten >=2mm,shorten <=2mm]
+    (dispatch.east) --
+    node[pos=0.12,below,fill=white,inner sep=1pt,font=\small]{1}
+    node[midway,above,fill=white,inner sep=1pt,font=\small]{承接}
+    node[pos=0.88,below,fill=white,inner sep=1pt,font=\small]{0..*}
+    (worker.west);
+  \draw[umlassoc,shorten >=2mm,shorten <=2mm]
+    (worker.north) --
+    node[pos=0.5,right,fill=white,inner sep=1pt,font=\small]{能处理}
+    node[pos=0.15,left,fill=white,inner sep=1pt,font=\small]{0..*}
+    node[pos=0.85,left,fill=white,inner sep=1pt,font=\small]{0..*}
+    (category.south);
+  \draw[umlassoc,shorten >=2mm,shorten <=2mm,rounded corners=2mm]
+    (category.north) -- (7.2,3.25)
+    -- node[pos=0.15,above,fill=white,inner sep=1pt,font=\small]{1}
+    node[midway,above,fill=white,inner sep=1pt,font=\small]{分类}
+    node[pos=0.85,above,fill=white,inner sep=1pt,font=\small]{0..*}
+    (0,3.25) -- (repair.north);
+  \draw[umlassoc,shorten >=2mm,shorten <=2mm]
+    (dispatch.south east) --
+    node[pos=0.12,below,fill=white,inner sep=1pt,font=\small]{1}
+    node[midway,above,fill=white,inner sep=1pt,font=\small]{分解为}
     node[pos=0.88,below,fill=white,inner sep=1pt,font=\small]{0..*}
     (activity.north west);
-  \draw[umlassoc] (worker) --
-    node[right,fill=white,inner sep=1pt,font=\small]{执行}
-    node[pos=0.12,left,fill=white,inner sep=1pt,font=\small]{1}
-    node[pos=0.88,left,fill=white,inner sep=1pt,font=\small]{0..*}
-    (activity);
+  \draw[umlassoc,shorten >=2mm,shorten <=2mm]
+    (worker.south) --
+    node[pos=0.5,right,fill=white,inner sep=1pt,font=\small]{执行}
+    node[pos=0.15,left,fill=white,inner sep=1pt,font=\small]{1}
+    node[pos=0.85,left,fill=white,inner sep=1pt,font=\small]{0..*}
+    (activity.north);
 
   \begin{scope}[xshift=9.2cm]
-    \node[font=\small\bfseries] at (1.7,1.5) {投诉与评价};
+    \node[font=\small\bfseries] at (1.8,1.3) {投诉与评价};
     \node[umlclass,font=\ttfamily\normalsize,inner sep=4pt]
       (repair2) at (0,0) {
       报修单\nodepart{two}~};
     \node[umlclass,font=\ttfamily\normalsize,inner sep=4pt]
-      (review) at (3.4,0) {
+      (review) at (3.6,0) {
       评价\nodepart{two}~};
     \node[umlclass,font=\ttfamily\normalsize,inner sep=4pt]
-      (complaint) at (0,-2.1) {
+      (complaint) at (0,-2.2) {
       投诉\nodepart{two}~};
     \node[umlclass,font=\ttfamily\normalsize,inner sep=4pt]
-      (statement) at (3.4,-2.1) {
+      (statement) at (3.6,-2.2) {
       情况说明\nodepart{two}~};
-    \draw[umlassoc] (repair2) --
-      node[pos=0.5,above,fill=white,inner sep=1pt,font=\small]{获得}
-      node[pos=0.12,above,fill=white,inner sep=1pt,font=\small]{1}
+    \draw[umlassoc,shorten >=2mm,shorten <=2mm]
+      (repair2.east) --
+      node[pos=0.12,below,fill=white,inner sep=1pt,font=\small]{1}
+      node[midway,above,fill=white,inner sep=1pt,font=\small]{获得}
       node[pos=0.88,below,fill=white,inner sep=1pt,font=\small]{0..1}
-      (review);
-    \draw[umlassoc] (repair2) --
-      node[left,fill=white,inner sep=1pt,font=\small]{收到}
-      node[pos=0.12,right,fill=white,inner sep=1pt,font=\small]{1}
-      node[pos=0.88,right,fill=white,inner sep=1pt,font=\small]{0..*}
-      (complaint);
-    \draw[umlassoc] (complaint) --
-      node[pos=0.5,above,fill=white,inner sep=1pt,font=\small]{要求}
-      node[pos=0.12,above,fill=white,inner sep=1pt,font=\small]{1}
+      (review.west);
+    \draw[umlassoc,shorten >=2mm,shorten <=2mm]
+      (repair2.south) --
+      node[pos=0.5,left,fill=white,inner sep=1pt,font=\small]{收到}
+      node[pos=0.15,right,fill=white,inner sep=1pt,font=\small]{1}
+      node[pos=0.85,right,fill=white,inner sep=1pt,font=\small]{0..*}
+      (complaint.north);
+    \draw[umlassoc,shorten >=2mm,shorten <=2mm]
+      (complaint.east) --
+      node[pos=0.12,below,fill=white,inner sep=1pt,font=\small]{1}
+      node[midway,above,fill=white,inner sep=1pt,font=\small]{要求}
       node[pos=0.88,below,fill=white,inner sep=1pt,font=\small]{0..*}
-      (statement);
+      (statement.west);
   \end{scope}
 \end{tikzpicture}
 \end{center}

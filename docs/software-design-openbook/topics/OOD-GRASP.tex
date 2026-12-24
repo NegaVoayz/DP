@@ -23,12 +23,16 @@ GRASP 用信息专家、创建者、控制器等原则回答“谁来做”。�
 \begin{tikzpicture}[font=\scriptsize,node distance=5mm]
   \node[umlclass3] (controller) {Controller\nodepart{two}
     Doing：接收、协调\nodepart{three}Knowing：上下文};
-  \node[umlclass3,right=of controller] (repair) {Repair\nodepart{two}
+  \node[umlclass3] (repair) at (4.6,0) {Repair\nodepart{two}
     Doing：检查、汇总\nodepart{three}Knowing：调度历史};
-  \node[umlclass3,right=of repair] (dispatch) {Dispatch\nodepart{two}
+  \node[umlclass3] (dispatch) at (9.2,0) {Dispatch\nodepart{two}
     Doing：创建、记录\nodepart{three}Knowing：时间、人员};
-  \draw[msg] (controller) -- node[above,font=\tiny]{assign} (repair);
-  \draw[msg] (repair) -- node[above,font=\tiny]{create} (dispatch);
+  \draw[msg,shorten >=3mm,shorten <=3mm]
+    (controller) -- node[midway,above,fill=white,inner sep=1pt,
+    font=\tiny]{assign} (repair);
+  \draw[msg,shorten >=3mm,shorten <=3mm]
+    (repair) -- node[midway,above,fill=white,inner sep=1pt,
+    font=\tiny]{create} (dispatch);
 \end{tikzpicture}
 \end{center}
 
@@ -49,10 +53,14 @@ GRASP 用信息专家、创建者、控制器等原则回答“谁来做”。�
   \node[umlbox,below right=of system] (usecase) {Use Case Controller};
   \node[umlbox,below=7mm of facade] (few) {事件较少：统一入口};
   \node[umlbox,below=7mm of usecase] (many) {事件多：按用例划分};
-  \draw[umlassoc] (system) -- (facade);
-  \draw[umlassoc] (system) -- (usecase);
-  \draw[umlassoc] (facade) -- (few);
-  \draw[umlassoc] (usecase) -- (many);
+  \draw[umlassoc,shorten >=2mm,shorten <=2mm]
+    (system) -- (facade);
+  \draw[umlassoc,shorten >=2mm,shorten <=2mm]
+    (system) -- (usecase);
+  \draw[umlassoc,shorten >=2mm,shorten <=2mm]
+    (facade) -- (few);
+  \draw[umlassoc,shorten >=2mm,shorten <=2mm]
+    (usecase) -- (many);
 \end{tikzpicture}
 \end{center}
 

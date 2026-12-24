@@ -20,22 +20,24 @@
 \begin{center}
 \begin{tikzpicture}[font=\scriptsize,node distance=0.4cm]
   \node[umlclass] (fat) at (1.9,0) {
-    «interface» FatDoor\nodepart{two}
+    «interface»\\FatDoor\nodepart{two}
     +open()\\+close()\\+startTimer()\\+timeout()};
-  \node[umlbox] (ordinary) at (1.9,-1.35) {OrdinaryDoor};
-  \draw[umlrealize] (ordinary) -- (fat);
+  \node[umlbox] (ordinary) at (1.9,-1.95) {OrdinaryDoor};
+  \draw[umlrealize] (ordinary.north) -- (fat.south);
   \node[align=left,font=\scriptsize] at (5.2,-0.45) {
     普通门被迫实现\\startTimer() / timeout()};
 
-  \node[umlbox] (timer) at (-0.6,-2.8) {Timer};
-  \node[umlbox] (timerclient) at (2.6,-2.8) {«interface» TimerClient};
-  \node[umlbox] (timeddoor) at (5.7,-2.15) {TimedDoor};
-  \node[umlbox] (door) at (8.5,-2.15) {«interface» Door};
-  \node[umlbox] (doorclient) at (8.5,-3.25) {DoorClient};
-  \draw[umldep] (timer) -- node[above]{timeout()} (timerclient);
+  \node[umlbox] (timer) at (-1.0,-2.8) {Timer};
+  \node[umlbox] (timerclient) at (2.8,-2.8) {«interface»\\TimerClient};
+  \node[umlbox] (timeddoor) at (6.0,-2.15) {TimedDoor};
+  \node[umlbox] (door) at (9.0,-2.15) {«interface»\\Door};
+  \node[umlbox] (doorclient) at (9.0,-3.45) {DoorClient};
+  \draw[umldep] (timer.east) --
+    node[above,pos=0.5,fill=white,inner sep=1pt]{timeout()} (timerclient.west);
   \draw[umlrealize] (timeddoor) -- (timerclient);
   \draw[umlrealize] (timeddoor) -- (door);
-  \draw[umldep] (doorclient) -- node[right]{open()/close()} (door);
+  \draw[umldep] (doorclient.north) --
+    node[right,pos=0.5,fill=white,inner sep=1pt]{open()/close()} (door.south);
 \end{tikzpicture}
 \end{center}
 定时器只依赖回调角色；普通门不实现定时能力，定时门通过适配连接两者。

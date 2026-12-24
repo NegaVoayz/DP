@@ -28,9 +28,14 @@
     -active : Dispatch};
   \node[umlclass] (new) at (10.7,0) {Dispatch\nodepart{two}
     -state : active};
-  \draw[umlassoc] (before) -- node[above,font=\tiny]{1} (old);
-  \draw[umlassoc] (after) -- node[above,font=\tiny]{1} (new);
-  \draw[msg] (4.8,0.25) -- node[above,font=\tiny]{assignWorker} (6.2,0.25);
+  \draw[umlassoc,shorten >=2mm,shorten <=2mm]
+    (before) -- node[above,font=\tiny]{1} (old);
+  \draw[umlassoc,shorten >=2mm,shorten <=2mm]
+    (after) -- node[above,font=\tiny]{1} (new);
+  \draw[msg,shorten >=2mm,shorten <=2mm,rounded corners=2mm]
+    (old.north) -- ++(0,0.8)
+    -- node[midway,above,fill=white,inner sep=1pt,font=\tiny]{assignWorker}
+    (after.north);
   \node[font=\tiny,anchor=north] at (1.7,-1.0) {前置：旧调度保留};
   \node[font=\tiny,anchor=north] at (9.0,-1.0) {后置：新调度成为活动};
 \end{tikzpicture}

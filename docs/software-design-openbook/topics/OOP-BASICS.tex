@@ -32,12 +32,13 @@
   \node[umlbox] (shape) at (2.6,1.4) {Shape};
   \node[umlbox] (circle) at (5.2,2.1) {Circle};
   \node[umlbox] (square) at (5.2,0.7) {Square};
-  \draw[umldep] (canvas) -- node[above]{draw()} (shape);
+  \draw[umldep] (canvas) --
+    node[above,fill=white,inner sep=1pt]{draw()} (shape);
   \draw[umlherit] (circle) -- (shape);
   \draw[umlherit] (square) -- (shape);
 
   \node[umlbox] (shop) at (-6,-1.6) {ShoppingSimulator};
-  \node[umlbox] (ican) at (-2.7,-1.6) {«interface»\\ICanShopping};
+  \node[umlbox] (ican) at (-1.9,-1.6) {«interface»\\ICanShopping};
   \node[umlbox] (girl) at (0.8,-0.6) {Girl};
   \node[umlbox] (boy) at (0.8,-1.6) {Boy};
   \node[umlbox] (dog) at (0.8,-2.6) {Dog};
@@ -46,8 +47,8 @@
     node[above,fill=white,inner sep=1pt]{shop()} (ican);
   \draw[umlrealize] (girl.west) -- (ican.east);
   \draw[umlrealize] (boy.west) -- (ican.east);
-  \draw[umlrealize] (dog.west) -- (-0.7,-2.6) --
-    (-0.7,-2.9) -- (ican.south);
+  \draw[umlrealize] (dog.west) -- (-0.55,-2.6)
+    -- (-0.55,-1.6) -- (ican.east);
   \draw[umlassoc] (girl) --
     node[above,fill=white,inner sep=1pt]{组合} (person);
 \end{tikzpicture}

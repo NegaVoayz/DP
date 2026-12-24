@@ -58,15 +58,17 @@ final class Cart {
 
 \begin{center}
 \begin{tikzpicture}[node distance=6mm,font=\scriptsize]
-  \node[umlclass] (strategy) at (0,0.75) {PricingStrategy\nodepart{two}
+  \node[umlclass] (strategy) at (0,1.1) {PricingStrategy\nodepart{two}
     +charge(order)};
-  \node[umlclass] (task) at (2.8,-0.35) {PerTaskStrategy};
-  \node[umlclass] (hour) at (2.8,-1.65) {PerHourStrategy};
-  \node[umlclass] (cart) at (-2.2,-0.35) {Cart\nodepart{two}
+  \node[umlclass] (task) at (3.4,-0.35) {PerTaskStrategy};
+  \node[umlclass] (hour) at (3.4,-1.75) {PerHourStrategy};
+  \node[umlclass] (cart) at (-3,-0.45) {Cart\nodepart{two}
     -strategy : PricingStrategy\\+checkout(order)};
-  \draw[umlherit] (task) -- (strategy);
-  \draw[umlherit] (hour) -- (strategy);
-  \draw[umlassoc] (cart) -- node[above,font=\tiny]{strategy} (strategy);
+  \draw[umlherit] (task.west) -- (strategy.south east);
+  \draw[umlherit] (hour.west) -- (strategy.south west);
+  \draw[umlassoc] (cart.east) --
+    node[midway,above=2pt,fill=white,inner sep=2pt,font=\tiny]{strategy}
+    (strategy.west);
 \end{tikzpicture}
 \end{center}
 

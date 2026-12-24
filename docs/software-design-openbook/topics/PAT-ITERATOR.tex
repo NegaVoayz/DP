@@ -47,10 +47,10 @@ Iterator 把\Term{遍历职责从聚合对象中分离}，让客户端只依赖�
     node[iterate label,right]{使用} (iterator.north);
   \draw[umldep] (ca.south east) -- ++(0,-0.5) -| (ci.south west);
   \node[iterate label,below] at
-    ($(ca.south east)!0.18!(ci.south west)+(0,-0.62)$) {创建};
-  \draw[umlassoc] (ci.south east) -- ++(0,-1.0) -| (ca.south west);
+    ($(ca.south east)!0.5!(ci.south west)+(0,-0.62)$) {创建};
+  \draw[umlassoc] (ci.south) -- ++(0,-1.05) -| (ca.south);
   \node[iterate label,below] at
-    ($(ci.south east)!0.18!(ca.south west)+(0,-1.12)$) {遍历数据};
+    ($(ci.south)!0.5!(ca.south)+(0,-1.17)$) {遍历数据};
 \end{tikzpicture}
 \end{center}
 

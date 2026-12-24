@@ -4,7 +4,7 @@
 \begin{compact}
 \setlist{itemsep=0pt,topsep=2pt,parsep=0pt}
 \setlength{\parskip}{2pt}
-\titlespacing*{\subsection}{0pt}{5pt}{2pt}
+\titlespacing*{\subsection}{0pt}{3pt}{2pt}
 \begin{answerbox}{30 秒答案}
 SSD 针对用例的一个场景，把系统作为黑盒，只画外部 Actor 与 System 之间的系统事件、输入、返回和顺序。它不展开领域对象协作。
 \end{answerbox}
@@ -27,27 +27,36 @@ SSD 针对用例的一个场景，把系统作为黑盒，只画外部 Actor 与
 
 \subsection*{物业报修 SSD 示例}
 \begin{center}
-\begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize]
+\begin{tikzpicture}[x=1cm,y=0.7cm,font=\scriptsize]
   \node[font=\small] (actor) at (0,0) {调度员};
   \node[font=\small] (system) at (10,0) {System};
-  \draw[life] (actor) -- (0,-5.2);
-  \draw[life] (system) -- (10,-5.2);
-  \draw (10.12,-0.7) rectangle (10.32,-5.0);
-  \draw[msg] (0,-0.8) -- node[above,font=\tiny]{
-    registerRepair(content, source, reporter)} (10,-0.8);
-  \draw[ret] (10,-1.15) -- node[below,font=\tiny]{repairId} (0,-1.15);
-  \draw[msg] (0,-1.5) -- node[above,font=\tiny]{
-    recommendWorkers(repairId, categoryId)} (10,-1.5);
-  \draw[ret] (10,-1.85) -- node[below,font=\tiny]{workerList} (0,-1.85);
-  \draw[msg] (0,-2.2) -- node[above,font=\tiny]{
-    assignWorker(repairId, workerId)} (10,-2.2);
-  \draw[ret] (10,-2.55) -- node[below,font=\tiny]{dispatchResult} (0,-2.55);
-  \draw[msg] (0,-2.9) -- node[above,font=\tiny]{
-    startActivity(dispatchId)} (10,-2.9);
-  \draw[ret] (10,-3.25) -- node[below,font=\tiny]{activityId} (0,-3.25);
-  \draw[msg] (0,-3.6) -- node[above,font=\tiny]{
-    finishActivity(activityId, result)} (10,-3.6);
-  \draw[ret] (10,-3.95) -- node[below,font=\tiny]{recorded} (0,-3.95);
+  \draw[life] (actor.south) -- (0,-8.0);
+  \draw[life] (system.south) -- (10,-8.0);
+  \draw[msg] (0,-1.0) -- node[midway,above,fill=white,
+    inner sep=1pt,font=\tiny]{
+    registerRepair(content, source, reporter)} (10,-1.0);
+  \draw[ret] (10,-1.7) -- node[midway,below,fill=white,
+    inner sep=1pt,font=\tiny]{repairId} (0,-1.7);
+  \draw[msg] (0,-2.5) -- node[midway,above,fill=white,
+    inner sep=1pt,font=\tiny]{
+    recommendWorkers(repairId, categoryId)} (10,-2.5);
+  \draw[ret] (10,-3.2) -- node[midway,below,fill=white,
+    inner sep=1pt,font=\tiny]{workerList} (0,-3.2);
+  \draw[msg] (0,-4.0) -- node[midway,above,fill=white,
+    inner sep=1pt,font=\tiny]{
+    assignWorker(repairId, workerId)} (10,-4.0);
+  \draw[ret] (10,-4.7) -- node[midway,below,fill=white,
+    inner sep=1pt,font=\tiny]{dispatchResult} (0,-4.7);
+  \draw[msg] (0,-5.5) -- node[midway,above,fill=white,
+    inner sep=1pt,font=\tiny]{
+    startActivity(dispatchId)} (10,-5.5);
+  \draw[ret] (10,-6.2) -- node[midway,below,fill=white,
+    inner sep=1pt,font=\tiny]{activityId} (0,-6.2);
+  \draw[msg] (0,-7.0) -- node[midway,above,fill=white,
+    inner sep=1pt,font=\tiny]{
+    finishActivity(activityId, result)} (10,-7.0);
+  \draw[ret] (10,-7.7) -- node[midway,below,fill=white,
+    inner sep=1pt,font=\tiny]{recorded} (0,-7.7);
 \end{tikzpicture}
 \end{center}
 

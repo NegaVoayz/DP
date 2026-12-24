@@ -28,23 +28,23 @@
 \subsection*{候选分类速查}
 \begin{center}
 \begin{tikzpicture}
-  \node[font=\scriptsize\bfseries] at (0,1.75) {概念类};
-  \node[umlclass,font=\ttfamily\scriptsize] (repair) at (-3.2,0.6) {
+  \node[font=\scriptsize\bfseries] at (0,2.2) {概念类};
+  \node[umlclass,font=\ttfamily\scriptsize] (repair) at (-3.6,0.8) {
     报修单\nodepart{two}故障内容\\报修来源\\状态};
-  \node[umlclass,font=\ttfamily\scriptsize] (activity) at (0,0.6) {
+  \node[umlclass,font=\ttfamily\scriptsize] (activity) at (0,0.8) {
     维修活动\nodepart{two}开始\\结束\\处理内容};
-  \node[umlclass,font=\ttfamily\scriptsize] (worker) at (3.2,0.6) {
+  \node[umlclass,font=\ttfamily\scriptsize] (worker) at (3.6,0.8) {
     维修工\nodepart{two}工号\\姓名};
-  \node[font=\scriptsize\bfseries] at (-3.2,-0.15) {外部系统};
-  \node[font=\scriptsize\bfseries] at (1.6,-0.15) {值对象};
-  \node[umlbox,font=\ttfamily\scriptsize] (external) at (-3.2,-1.0)
+  \node[font=\scriptsize\bfseries] at (-3.6,-0.7) {外部系统};
+  \node[font=\scriptsize\bfseries] at (0,-0.7) {值对象};
+  \node[umlbox,font=\ttfamily\scriptsize] (external) at (-3.6,-2.1)
     {支付系统};
-  \node[umlclass,font=\ttfamily\scriptsize] (period) at (0,-1.0) {
+  \node[umlclass,font=\ttfamily\scriptsize] (period) at (0,-2.1) {
     时间段\nodepart{two}开始\\结束};
-  \node[umlclass,font=\ttfamily\scriptsize] (money) at (3.2,-1.0) {
+  \node[umlclass,font=\ttfamily\scriptsize] (money) at (3.6,-2.1) {
     金额\nodepart{two}数值\\币种};
   \draw[umlassoc] (activity.south) --
-    node[right,fill=white,inner sep=1pt,font=\scriptsize]{使用}
+    node[pos=0.5,right,fill=white,inner sep=1pt,font=\scriptsize]{使用}
     (period.north);
 \end{tikzpicture}
 \end{center}
@@ -62,28 +62,32 @@
 \begin{center}
 \begin{tikzpicture}
   \node[umlclass,font=\ttfamily\scriptsize] (repair) at (0,0) {报修单};
-  \node[umlclass,font=\ttfamily\scriptsize] (dispatch) at (3.2,0) {调度记录};
-  \node[umlclass,font=\ttfamily\scriptsize] (activity) at (6.4,0) {维修活动};
-  \node[umlclass,font=\ttfamily\scriptsize] (complaint) at (0,-1.55) {投诉};
-  \node[umlclass,font=\ttfamily\scriptsize] (worker) at (3.2,-1.55) {维修工};
-  \node[umlclass,font=\ttfamily\scriptsize] (category) at (6.4,-1.55) {
+  \node[umlclass,font=\ttfamily\scriptsize] (dispatch) at (3.8,0) {调度记录};
+  \node[umlclass,font=\ttfamily\scriptsize] (activity) at (7.6,0) {维修活动};
+  \node[umlclass,font=\ttfamily\scriptsize] (complaint) at (0,-2.3) {投诉};
+  \node[umlclass,font=\ttfamily\scriptsize] (worker) at (3.8,-2.3) {维修工};
+  \node[umlclass,font=\ttfamily\scriptsize] (category) at (7.6,-2.3) {
     故障类别};
   \draw[umlassoc] (repair) --
-    node[pos=0.5,above,font=\scriptsize]{经历}
-    node[pos=0.12,above,font=\scriptsize]{1}
-    node[pos=0.88,below,font=\scriptsize]{0..*} (dispatch);
+    node[pos=0.5,above,fill=white,inner sep=1pt,font=\scriptsize]{经历}
+    node[pos=0.22,below,fill=white,inner sep=1pt,font=\scriptsize]{1}
+    node[pos=0.78,below,fill=white,inner sep=1pt,font=\scriptsize]{0..*}
+    (dispatch);
   \draw[umlassoc] (dispatch) --
-    node[pos=0.5,above,font=\scriptsize]{分解为}
-    node[pos=0.12,above,font=\scriptsize]{1}
-    node[pos=0.88,below,font=\scriptsize]{0..*} (activity);
+    node[pos=0.5,above,fill=white,inner sep=1pt,font=\scriptsize]{分解为}
+    node[pos=0.22,below,fill=white,inner sep=1pt,font=\scriptsize]{1}
+    node[pos=0.78,below,fill=white,inner sep=1pt,font=\scriptsize]{0..*}
+    (activity);
   \draw[umlassoc] (repair) --
-    node[pos=0.5,above,font=\scriptsize]{收到}
-    node[pos=0.12,above,font=\scriptsize]{1}
-    node[pos=0.88,below,font=\scriptsize]{0..*} (complaint);
+    node[pos=0.5,left,fill=white,inner sep=1pt,font=\scriptsize]{收到}
+    node[pos=0.25,right,fill=white,inner sep=1pt,font=\scriptsize]{1}
+    node[pos=0.75,right,fill=white,inner sep=1pt,font=\scriptsize]{0..*}
+    (complaint);
   \draw[umlassoc] (worker) --
-    node[pos=0.5,above,font=\scriptsize]{能处理}
-    node[pos=0.12,above,font=\scriptsize]{0..*}
-    node[pos=0.88,below,font=\scriptsize]{0..*} (category);
+    node[pos=0.5,above,fill=white,inner sep=1pt,font=\scriptsize]{能处理}
+    node[pos=0.22,below,fill=white,inner sep=1pt,font=\scriptsize]{0..*}
+    node[pos=0.78,below,fill=white,inner sep=1pt,font=\scriptsize]{0..*}
+    (category);
 \end{tikzpicture}
 \end{center}
 

@@ -16,36 +16,36 @@
 \begin{center}
 \begin{tikzpicture}[scale=0.9,transform shape]
   \tikzset{relbox/.style={draw,rectangle,font=\ttfamily\scriptsize,
-    inner sep=3pt}}
+    inner sep=7pt,minimum width=1.5cm,minimum height=0.65cm}}
   \node[relbox] (c) at (0,2) {Child};
-  \node[relbox] (b) at (2.8,2) {Base};
-  \draw[umlherit] (c) -- (b);
-  \node[anchor=west,font=\scriptsize] at (0,2.45) {泛化};
+  \node[relbox] (b) at (3.6,2) {Base};
+  \draw[umlherit,shorten >=2mm,shorten <=3mm] (c) -- (b);
+  \node[anchor=south west,font=\scriptsize] at (0,2.42) {泛化};
 
   \node[relbox] (i) at (6,2) {Impl};
-  \node[relbox] (it) at (8.8,2) {Interface};
-  \draw[umlrealize] (i) -- (it);
-  \node[anchor=west,font=\scriptsize] at (6,2.45) {实现};
+  \node[relbox] (it) at (9.6,2) {Interface};
+  \draw[umlrealize,shorten >=2mm,shorten <=3mm] (i) -- (it);
+  \node[anchor=south west,font=\scriptsize] at (6,2.42) {实现};
 
   \node[relbox] (a) at (0,0) {A};
-  \node[relbox] (d) at (2.8,0) {B};
-  \draw[umldep] (a) -- (d);
-  \node[anchor=west,font=\scriptsize] at (0,0.45) {依赖};
+  \node[relbox] (d) at (3.6,0) {B};
+  \draw[umldep,shorten >=2mm,shorten <=2mm] (a) -- (d);
+  \node[anchor=south west,font=\scriptsize] at (0,0.42) {依赖};
 
   \node[relbox] (e) at (6,0) {A};
-  \node[relbox] (f) at (8.8,0) {B};
-  \draw[umlassoc] (e) -- (f);
-  \node[anchor=west,font=\scriptsize] at (6,0.45) {关联};
+  \node[relbox] (f) at (9.6,0) {B};
+  \draw[umlassoc,shorten >=2mm,shorten <=2mm] (e) -- (f);
+  \node[anchor=south west,font=\scriptsize] at (6,0.42) {关联};
 
   \node[relbox] (g) at (0,-2) {A};
-  \node[relbox] (h) at (2.8,-2) {B};
-  \draw[umlaggregate] (g) -- (h);
-  \node[anchor=west,font=\scriptsize] at (0,-1.55) {聚合};
+  \node[relbox] (h) at (3.6,-2) {B};
+  \draw[umlaggregate,shorten >=2mm,shorten <=3mm] (g) -- (h);
+  \node[anchor=south west,font=\scriptsize] at (0,-1.58) {聚合};
 
   \node[relbox] (j) at (6,-2) {A};
-  \node[relbox] (k) at (8.8,-2) {B};
-  \draw[umlcomposite] (j) -- (k);
-  \node[anchor=west,font=\scriptsize] at (6,-1.55) {组合};
+  \node[relbox] (k) at (9.6,-2) {B};
+  \draw[umlcomposite,shorten >=2mm,shorten <=3mm] (j) -- (k);
+  \node[anchor=south west,font=\scriptsize] at (6,-1.58) {组合};
 \end{tikzpicture}
 \end{center}
 

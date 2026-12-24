@@ -53,18 +53,22 @@ Extract Strategy & 算法独立变化并需要切换 & Context 原调用契约�
 \subsection*{最小模板}
 \begin{center}
 \begin{tikzpicture}[node distance=6mm,font=\scriptsize]
-  \node[umlclass] (rule) at (0,0.8) {PriceRule\nodepart{two}
+  \node[umlclass] (rule) at (0,1) {PriceRule\nodepart{two}
     +charge(days)};
-  \node[umlclass] (regular) at (-2.5,-0.45) {RegularPrice};
-  \node[umlclass] (new) at (2.5,-0.45) {NewReleasePrice};
-  \node[umlclass] (receipt) at (-2.5,-1.9) {Receipt\nodepart{two}
+  \node[umlclass] (regular) at (-3,-0.35) {RegularPrice};
+  \node[umlclass] (new) at (3,-0.35) {NewReleasePrice};
+  \node[umlclass] (receipt) at (-3,-2.15) {Receipt\nodepart{two}
     +amount()};
-  \node[umlclass] (rental) at (2.5,-1.9) {Rental\nodepart{two}
+  \node[umlclass] (rental) at (0,-2.15) {Rental\nodepart{two}
     +charge(days)};
   \draw[umlherit] (regular) -- (rule);
   \draw[umlherit] (new) -- (rule);
-  \draw[umldep] (rental) -- node[right,font=\tiny]{priceRule} (rule);
-  \draw[umldep] (receipt) -- node[above,font=\tiny]{amount()} (rental);
+  \draw[umldep] (rental.north) --
+    node[midway,left,fill=white,inner sep=1pt,font=\tiny]{priceRule}
+    (rule.south);
+  \draw[umldep] (receipt) --
+    node[midway,above,fill=white,inner sep=1pt,font=\tiny]{amount()}
+    (rental);
 \end{tikzpicture}
 \end{center}
 关键不是类图变复杂，而是新增价格规则时不再修改 Receipt 的多个出口。

@@ -14,41 +14,49 @@
 \begin{center}
 \begin{tikzpicture}
   \node[umlbox,font=\ttfamily\scriptsize] (a1) at (0,0) {A};
-  \node[umlbox,font=\ttfamily\scriptsize] (b1) at (1.25,0) {B};
+  \node[umlbox,font=\ttfamily\scriptsize] (b1) at (1.5,0) {B};
   \draw[umlassoc] (a1) --
-    node[pos=0.86,above,font=\scriptsize]{1}
-    node[pos=0.5,below,font=\scriptsize]{恰好一个} (b1);
+    node[pos=0.8,above,fill=white,inner sep=1pt,font=\scriptsize]{1}
+    node[pos=0.5,below,fill=white,inner sep=1pt,font=\scriptsize]{恰好一个}
+    (b1);
   \node[umlbox,font=\ttfamily\scriptsize] (a2) at (4.1,0) {A};
-  \node[umlbox,font=\ttfamily\scriptsize] (b2) at (5.35,0) {B};
+  \node[umlbox,font=\ttfamily\scriptsize] (b2) at (5.6,0) {B};
   \draw[umlassoc] (a2) --
-    node[pos=0.86,above,font=\scriptsize]{0..1}
-    node[pos=0.5,below,font=\scriptsize]{零个或一个} (b2);
+    node[pos=0.8,above,fill=white,inner sep=1pt,font=\scriptsize]{0..1}
+    node[pos=0.5,below,fill=white,inner sep=1pt,font=\scriptsize]{零个或一个}
+    (b2);
   \node[umlbox,font=\ttfamily\scriptsize] (a3) at (8.2,0) {A};
-  \node[umlbox,font=\ttfamily\scriptsize] (b3) at (9.45,0) {B};
+  \node[umlbox,font=\ttfamily\scriptsize] (b3) at (9.7,0) {B};
   \draw[umlassoc] (a3) --
-    node[pos=0.86,above,font=\scriptsize]{*}
-    node[pos=0.5,below,font=\scriptsize]{零个或多个} (b3);
+    node[pos=0.8,above,fill=white,inner sep=1pt,font=\scriptsize]{*}
+    node[pos=0.5,below,fill=white,inner sep=1pt,font=\scriptsize]{零个或多个}
+    (b3);
   \node[umlbox,font=\ttfamily\scriptsize] (a4) at (12.3,0) {A};
-  \node[umlbox,font=\ttfamily\scriptsize] (b4) at (13.55,0) {B};
+  \node[umlbox,font=\ttfamily\scriptsize] (b4) at (13.8,0) {B};
   \draw[umlassoc] (a4) --
-    node[pos=0.86,above,font=\scriptsize]{1..*}
-    node[pos=0.5,below,font=\scriptsize]{一个或多个} (b4);
+    node[pos=0.8,above,fill=white,inner sep=1pt,font=\scriptsize]{1..*}
+    node[pos=0.5,below,fill=white,inner sep=1pt,font=\scriptsize]{一个或多个}
+    (b4);
 
-  \node[umlbox,font=\ttfamily\scriptsize] (a5) at (0,-0.8) {A};
-  \node[umlbox,font=\ttfamily\scriptsize] (b5) at (1.25,-0.8) {B};
+  \node[umlbox,font=\ttfamily\scriptsize] (a5) at (0,-1.8) {A};
+  \node[umlbox,font=\ttfamily\scriptsize] (b5) at (1.5,-1.8) {B};
   \draw[umlassoc] (a5) --
-    node[pos=0.86,above,font=\scriptsize]{0..n}
-    node[pos=0.5,below,font=\scriptsize]{零个到 n 个} (b5);
-  \node[umlbox,font=\ttfamily\scriptsize] (a6) at (4.1,-0.8) {A};
-  \node[umlbox,font=\ttfamily\scriptsize] (b6) at (5.35,-0.8) {B};
+    node[pos=0.8,above,fill=white,inner sep=1pt,font=\scriptsize]{0..n}
+    node[pos=0.5,below,fill=white,inner sep=1pt,font=\scriptsize]{零个到 n 个}
+    (b5);
+  \node[umlbox,font=\ttfamily\scriptsize] (a6) at (4.1,-1.8) {A};
+  \node[umlbox,font=\ttfamily\scriptsize] (b6) at (5.6,-1.8) {B};
   \draw[umlassoc] (a6) --
-    node[pos=0.86,above,font=\scriptsize]{1..40}
-    node[pos=0.5,below,font=\scriptsize]{一到四十个} (b6);
-  \node[umlbox,font=\ttfamily\scriptsize] (a7) at (8.2,-0.8) {A};
-  \node[umlbox,font=\ttfamily\scriptsize] (b7) at (9.45,-0.8) {B};
+    node[pos=0.8,above,fill=white,inner sep=1pt,font=\scriptsize]{1..40}
+    node[pos=0.5,below,fill=white,inner sep=1pt,font=\scriptsize]{一到四十个}
+    (b6);
+  \node[umlbox,font=\ttfamily\scriptsize] (a7) at (8.2,-1.8) {A};
+  \node[umlbox,font=\ttfamily\scriptsize] (b7) at (9.7,-1.8) {B};
   \draw[umlassoc] (a7) --
-    node[pos=0.86,above,font=\scriptsize]{3,5,8}
-    node[pos=0.5,below,font=\scriptsize]{三个、五个或八个} (b7);
+    node[pos=0.8,above,fill=white,inner sep=1pt,font=\scriptsize]{3,5,8}
+    node[pos=0.5,below,fill=white,inner sep=1pt,font=\scriptsize]
+      {三个、五个或八个}
+    (b7);
 \end{tikzpicture}
 \end{center}
 
@@ -70,40 +78,40 @@
 \begin{center}
 \begin{tikzpicture}
   \node[umlclass,font=\ttfamily\scriptsize] (repair) at (0,1.2) {报修单};
-  \node[umlclass,font=\ttfamily\scriptsize] (complaint) at (3.4,1.2) {
+  \node[umlclass,font=\ttfamily\scriptsize] (complaint) at (3.8,1.2) {
     投诉};
-  \node[umlclass,font=\ttfamily\scriptsize] (dispatch) at (0,-0.6) {
+  \node[umlclass,font=\ttfamily\scriptsize] (dispatch) at (0,-0.8) {
     调度记录};
-  \node[umlclass,font=\ttfamily\scriptsize] (activity) at (3.4,-0.6) {
+  \node[umlclass,font=\ttfamily\scriptsize] (activity) at (3.8,-0.8) {
     维修活动};
-  \node[umlclass,font=\ttfamily\scriptsize] (worker) at (-3.4,-0.6) {
+  \node[umlclass,font=\ttfamily\scriptsize] (worker) at (-3.8,-0.8) {
     维修工};
-  \node[umlclass,font=\ttfamily\scriptsize] (category) at (-3.4,-2.3) {
+  \node[umlclass,font=\ttfamily\scriptsize] (category) at (-3.8,-2.8) {
     故障类别};
-  \draw[umlassoc] (repair.west) to[bend left=28]
+  \draw[umlassoc] (repair.west) to[bend right=28]
+    node[pos=0.22,left,fill=white,inner sep=1pt,font=\scriptsize]{1}
     node[pos=0.5,left,fill=white,inner sep=1pt,font=\scriptsize]{调度历史}
-    node[pos=0.12,left,fill=white,inner sep=1pt,font=\scriptsize]{1}
-    node[pos=0.88,left,fill=white,inner sep=1pt,font=\scriptsize]{0..*}
+    node[pos=0.78,left,fill=white,inner sep=1pt,font=\scriptsize]{0..*}
     (dispatch.west);
-  \draw[umlassoc] (repair.east) to[bend right=28]
+  \draw[umlassoc] (repair.east) to[bend left=28]
+    node[pos=0.22,right,fill=white,inner sep=1pt,font=\scriptsize]{1}
     node[pos=0.5,right,fill=white,inner sep=1pt,font=\scriptsize]{当前活动}
-    node[pos=0.12,right,fill=white,inner sep=1pt,font=\scriptsize]{1}
-    node[pos=0.88,right,fill=white,inner sep=1pt,font=\scriptsize]{0..1}
+    node[pos=0.78,right,fill=white,inner sep=1pt,font=\scriptsize]{0..1}
     (dispatch.east);
   \draw[umlassoc] (dispatch) --
     node[pos=0.5,above,fill=white,inner sep=1pt,font=\scriptsize]{执行历史}
-    node[pos=0.12,above,fill=white,inner sep=1pt,font=\scriptsize]{1}
-    node[pos=0.88,below,fill=white,inner sep=1pt,font=\scriptsize]{0..*}
+    node[pos=0.22,below,fill=white,inner sep=1pt,font=\scriptsize]{1}
+    node[pos=0.78,below,fill=white,inner sep=1pt,font=\scriptsize]{0..*}
     (activity);
   \draw[umlassoc] (worker) --
-    node[right,fill=white,inner sep=1pt,font=\scriptsize]{能处理}
-    node[pos=0.12,left,fill=white,inner sep=1pt,font=\scriptsize]{0..*}
-    node[pos=0.88,left,fill=white,inner sep=1pt,font=\scriptsize]{0..*}
+    node[pos=0.5,right,fill=white,inner sep=1pt,font=\scriptsize]{能处理}
+    node[pos=0.25,left,fill=white,inner sep=1pt,font=\scriptsize]{0..*}
+    node[pos=0.75,left,fill=white,inner sep=1pt,font=\scriptsize]{0..*}
     (category);
   \draw[umlassoc] (repair) --
     node[pos=0.5,above,fill=white,inner sep=1pt,font=\scriptsize]{收到}
-    node[pos=0.12,above,fill=white,inner sep=1pt,font=\scriptsize]{1}
-    node[pos=0.88,below,fill=white,inner sep=1pt,font=\scriptsize]{0..*}
+    node[pos=0.22,below,fill=white,inner sep=1pt,font=\scriptsize]{1}
+    node[pos=0.78,below,fill=white,inner sep=1pt,font=\scriptsize]{0..*}
     (complaint);
 \end{tikzpicture}
 \end{center}

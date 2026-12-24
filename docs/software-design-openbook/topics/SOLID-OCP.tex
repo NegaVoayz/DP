@@ -21,33 +21,33 @@
 \begin{tikzpicture}[font=\scriptsize,node distance=0.4cm]
   \node[font=\bfseries] (badlabel) at (-1.7,0.45) {反例};
   \node[umlbox] (bad) at (0,0) {Canvas};
-  \node[umlclass] (badshape) at (2.8,0) {
+  \node[umlclass] (badshape) at (3.5,0) {
     Shape\nodepart{two}+type};
-  \node[umlbox] (bc) at (5.8,1.0) {Circle};
-  \node[umlbox] (bs) at (5.8,0) {Square};
-  \node[umlbox] (bt) at (5.8,-1.0) {Triangle};
+  \node[umlbox] (bc) at (6.5,1.0) {Circle};
+  \node[umlbox] (bs) at (6.5,0) {Square};
+  \node[umlbox] (bt) at (6.5,-1.0) {Triangle};
   \draw[umldep] (bad) --
-    node[below,pos=0.45,fill=white,inner sep=1pt]{switch(type)} (badshape);
+    node[below,pos=0.5,fill=white,inner sep=1pt]{switch(type)} (badshape);
   \draw[umlherit] (bc.west) -- (badshape.35);
   \draw[umlherit] (bs.west) -- (badshape.0);
   \draw[umlherit] (bt.west) -- (badshape.-35);
 
   \node[font=\bfseries] (goodlabel) at (-1.7,-2.55) {正例};
   \node[umlbox] (canvas) at (0,-3.0) {Canvas};
-  \node[umlclass] (shape) at (2.8,-3.0) {
+  \node[umlclass] (shape) at (3.5,-3.0) {
     Shape\nodepart{two}+draw()};
-  \node[umlbox] (circle) at (5.8,-2.15) {Circle};
-  \node[umlbox] (square) at (5.8,-3.0) {Square};
-  \node[umlbox] (triangle) at (5.8,-3.85) {Triangle};
-  \node[umlbox] (client) at (8.6,-3.0) {Client};
-  \node[umlbox] (server) at (11.3,-3.0) {ServerInterface};
+  \node[umlbox] (circle) at (6.5,-2.15) {Circle};
+  \node[umlbox] (square) at (6.5,-3.0) {Square};
+  \node[umlbox] (triangle) at (6.5,-3.85) {Triangle};
+  \node[umlbox] (client) at (8.8,-3.0) {Client};
+  \node[umlbox] (server) at (12.2,-3.0) {ServerInterface};
   \draw[umldep] (canvas) --
-    node[above,fill=white,inner sep=1pt]{draw()} (shape);
+    node[above,pos=0.5,fill=white,inner sep=1pt]{draw()} (shape);
   \draw[umlherit] (circle.west) -- (shape.35);
   \draw[umlherit] (square.west) -- (shape.0);
   \draw[umlherit] (triangle.west) -- (shape.-35);
   \draw[umldep] (client) --
-    node[above,fill=white,inner sep=1pt]{使用} (server);
+    node[above,pos=0.5,fill=white,inner sep=1pt]{使用} (server);
 \end{tikzpicture}
 \end{center}
 增加 Triangle 时只新增实现并在装配处注册；Canvas 与 Client 的稳定逻辑保持不动。

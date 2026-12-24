@@ -4,7 +4,7 @@
 \begin{compact}
 \setlist{itemsep=0pt,topsep=2pt,parsep=0pt}
 \setlength{\parskip}{2pt}
-\titlespacing*{\subsection}{0pt}{5pt}{2pt}
+\titlespacing*{\subsection}{0pt}{0pt}{0pt}
 \begin{answerbox}{30 秒答案}
 职责驱动设计先确定系统事件由谁接收，再沿交互逐次分配给掌握信息的对象。消息接收者需要相应方法，长期访问关系进入设计类图，临时参数只形成使用依赖。
 \end{answerbox}
@@ -19,18 +19,30 @@
 
 \subsection*{物业报修：assignWorker 协作}
 \begin{center}
-\begin{tikzpicture}[font=\scriptsize,node distance=6mm]
-  \node[umlbox] (controller) at (0,0) {1 : RepairController};
-  \node[umlbox] (rr) at (4.2,0.45) {r : RepairRepository};
-  \node[umlbox] (wr) at (4.2,-0.45) {w : WorkerRepository};
-  \node[umlbox] (repair) at (8.4,0) {2 : Repair};
-  \node[umlbox] (dispatch) at (8.4,-1.10) {3 : Dispatch};
-  \draw[msg] (controller) -- node[above,font=\tiny]{find repair} (rr);
-  \draw[msg] (controller) -- node[below,font=\tiny]{find worker} (wr);
-  \draw[msg] (controller) --
-    node[above,font=\tiny]{assign(dispatcher, worker)} (repair);
-  \draw[msg] (repair) --
-    node[right,font=\tiny]{create; addDispatch} (dispatch);
+\begin{tikzpicture}[x=1cm,y=0.5cm,font=\scriptsize,node distance=6mm]
+  \node[umlbox,font=\ttfamily\scriptsize]
+    (controller) at (0,0) {1 : RepairController};
+  \node[umlbox,font=\ttfamily\scriptsize]
+    (rr) at (3.8,0) {r : RepairRepository};
+  \node[umlbox,font=\ttfamily\scriptsize]
+    (wr) at (7.6,0) {w : WorkerRepository};
+  \node[umlbox,font=\ttfamily\scriptsize]
+    (repair) at (11,0) {2 : Repair};
+  \node[umlbox,font=\ttfamily\scriptsize]
+    (dispatch) at (14,0) {3 : Dispatch};
+  \draw[life] (controller.south) -- (0,-4.6);
+  \draw[life] (rr.south) -- (3.8,-4.6);
+  \draw[life] (wr.south) -- (7.6,-4.6);
+  \draw[life] (repair.south) -- (11,-4.6);
+  \draw[life] (dispatch.south) -- (14,-4.6);
+  \draw[msg] (0,-1.0) -- node[midway,above,fill=white,
+    inner sep=1pt,font=\tiny]{find repair} (3.8,-1.0);
+  \draw[msg] (0,-2.0) -- node[pos=0.25,above,fill=white,
+    inner sep=1pt,font=\tiny]{find worker} (7.6,-2.0);
+  \draw[msg] (0,-3.0) -- node[pos=0.52,above,fill=white,
+    inner sep=1pt,font=\tiny]{assign(dispatcher, worker)} (11,-3.0);
+  \draw[msg] (11,-4.0) -- node[midway,above,fill=white,
+    inner sep=1pt,font=\tiny]{create; addDispatch} (14,-4.0);
 \end{tikzpicture}
 \end{center}
 

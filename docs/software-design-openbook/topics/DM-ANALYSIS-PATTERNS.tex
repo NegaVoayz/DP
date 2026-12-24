@@ -24,9 +24,9 @@
 \begin{center}
 \begin{tikzpicture}
   \node[umlclass,font=\ttfamily\scriptsize] (party)  at (0,0.5) {Party};
-  \node[umlclass,font=\ttfamily\scriptsize] (person) at (-2,2) {Person};
-  \node[umlclass,font=\ttfamily\scriptsize] (company) at (2,2) {Company};
-  \node[umlclass,font=\ttfamily\scriptsize] (acc) at (0,-1.4) {
+  \node[umlclass,font=\ttfamily\scriptsize] (person) at (-2,2.2) {Person};
+  \node[umlclass,font=\ttfamily\scriptsize] (company) at (2,2.2) {Company};
+  \node[umlclass,font=\ttfamily\scriptsize] (acc) at (0,-1.8) {
     Accountability};
   \draw[umlherit] (person) -- (party);
   \draw[umlherit] (company) -- (party);
@@ -37,17 +37,18 @@
     node[pos=0.5,right,fill=white,inner sep=1pt,font=\scriptsize]
       {responsible} (party.east);
 
-  \node[umlclass,font=\ttfamily\scriptsize] (account) at (5.6,1) {Account};
-  \node[umlclass,font=\ttfamily\scriptsize] (entry) at (8.2,0) {Entry};
-  \node[umlclass,font=\ttfamily\scriptsize] (transaction) at (5.6,-1.2) {
+  \node[umlclass,font=\ttfamily\scriptsize] (account) at (5.6,1.3) {
+    Account};
+  \node[umlclass,font=\ttfamily\scriptsize] (entry) at (8.8,0) {Entry};
+  \node[umlclass,font=\ttfamily\scriptsize] (transaction) at (5.6,-1.3) {
     Transaction};
   \draw[umlassoc] (account) --
-    node[pos=0.12,above,fill=white,inner sep=1pt,font=\scriptsize]{1}
-    node[pos=0.88,below,fill=white,inner sep=1pt,font=\scriptsize]{0..*}
+    node[pos=0.25,above,fill=white,inner sep=1pt,font=\scriptsize]{1}
+    node[pos=0.75,above,fill=white,inner sep=1pt,font=\scriptsize]{0..*}
     (entry);
   \draw[umlassoc] (transaction) --
-    node[pos=0.12,below,fill=white,inner sep=1pt,font=\scriptsize]{1}
-    node[pos=0.88,above,fill=white,inner sep=1pt,font=\scriptsize]{2}
+    node[pos=0.25,below,fill=white,inner sep=1pt,font=\scriptsize]{1}
+    node[pos=0.75,below,fill=white,inner sep=1pt,font=\scriptsize]{2}
     (entry);
 \end{tikzpicture}
 \end{center}

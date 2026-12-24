@@ -59,12 +59,20 @@
   \node[draw,rounded corners=9pt,minimum width=2.1cm,
     minimum height=0.52cm] (rate)
     at (6.7,-1.05) {提交评价};
-  \draw[umlassoc] (owner) -- (register);
-  \draw[umlassoc] (owner) -- (rate);
-  \draw[umlassoc] (dispatcher) -- (assign);
-  \draw[umlassoc] (worker) -- (process);
-  \draw[umldep] (process) --
-    node[above,font=\tiny]{<<include>>} (assign);
+  \draw[umlassoc,shorten >=2mm,shorten <=2mm]
+    (owner.east) -- (register.west);
+  \draw[umlassoc,shorten >=2mm,shorten <=2mm,rounded corners=2mm]
+    (owner.north east) -- (2.55,1.0) -- (2.55,-1.75)
+    -- (6.7,-1.75) -- (rate.south);
+  \draw[umlassoc,shorten >=2mm,shorten <=2mm]
+    (dispatcher.east) -- (assign.west);
+  \draw[umlassoc,shorten >=2mm,shorten <=2mm,rounded corners=2mm]
+    (worker.east) -- (1.8,-1.8) -- (1.8,-1.45)
+    -- (5.35,-1.45) -- (5.35,0) -- (process.west);
+  \draw[umldep,shorten >=2mm,shorten <=2mm,rounded corners=2mm]
+    (process.west) -- (5.25,0) -- (5.25,-1.2) --
+    node[midway,above,font=\tiny]{<<include>>} (3.8,-1.2) --
+    (assign.south);
 \end{tikzpicture}
 \end{center}
 用户故事是较小的价值片段，细节通过对话澄清，用验收标准确认完成；不能代替完整用例流程。

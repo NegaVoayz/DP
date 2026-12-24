@@ -2,6 +2,9 @@
 {2026《Decorator》pp.10--32；2025《复习.md》§1.8}
 
 \begin{compact}
+\setlength{\parskip}{0pt}
+\setlist{itemsep=0pt,topsep=2pt,parsep=0pt}
+\titlespacing*{\subsection}{0pt}{3pt}{2pt}
 \begin{answerbox}{30 秒答案}
 Decorator 在运行时给\Term{单个对象动态叠加职责}。Component 定义统一接口；ConcreteComponent 完成核心功能；
   Decorator 实现同一接口并持有 Component；ConcreteDecorator 在转发前后增加边框、滚动、日志、压缩等行为。
@@ -26,30 +29,30 @@ Decorator 在运行时给\Term{单个对象动态叠加职责}。Component 定�
 
 \begin{center}
 \begin{tikzpicture}[node distance=1.2cm]
-  \node[umlclass] (component) at (-1,0.8)
+  \node[umlclass] (component) at (-1,1.0)
     {Component\nodepart{two}+operation()};
-  \node[umlbox] (client) at (-5,0.8) {Client};
-  \node[umlclass] (concrete) at (-1,-0.9)
+  \node[umlbox] (client) at (-5,1.0) {Client};
+  \node[umlclass] (concrete) at (-1,-0.95)
     {ConcreteComponent\nodepart{two}+operation()};
-  \node[umlclass3] (decorator) at (3.5,0.8)
+  \node[umlclass3] (decorator) at (4.8,1.0)
     {Decorator\nodepart{two}-component : Component
       \nodepart{three}+operation()};
-  \node[umlclass] (cd) at (3.5,-0.9)
+  \node[umlclass] (cd) at (4.8,-0.95)
     {ConcreteDecorator\nodepart{two}+operation()};
   \draw[umldep] (client) --
     node[above,fill=white,inner sep=1.5pt,
       font=\scriptsize]{使用} (component);
   \draw[umlherit] (concrete.north) -- (component.south);
   \draw[umlrealize] (decorator.north)
-    to[out=105,in=75] node[above,fill=white,inner sep=1.5pt,
+    to[out=100,in=80] node[above,fill=white,inner sep=1.5pt,
       font=\scriptsize]{实现} (component.north);
   \draw[umlherit] (cd.north) -- (decorator.south);
   \draw[umlassoc] (decorator.west) --
-    node[above,pos=0.15,fill=white,inner sep=1.5pt,
+    node[above,pos=0.2,fill=white,inner sep=1.5pt,
       font=\scriptsize]{1}
     node[below,pos=0.5,fill=white,inner sep=1.5pt,
       font=\scriptsize]{component}
-    node[below,pos=0.85,fill=white,inner sep=1.5pt,
+    node[below,pos=0.8,fill=white,inner sep=1.5pt,
       font=\scriptsize]{0..1} (component.east);
 \end{tikzpicture}
 \end{center}
@@ -64,7 +67,8 @@ Decorator 在运行时给\Term{单个对象动态叠加职责}。Component 定�
 \end{enumerate}
 
 \subsection*{最小 Java 骨架}
-\begin{lstlisting}
+\begin{lstlisting}[
+  basicstyle=\ttfamily\footnotesize,aboveskip=2pt,belowskip=2pt]
 abstract class Decorator implements Component {
     protected final Component component;
     Decorator(Component component) { this.component = component; }
