@@ -27,14 +27,42 @@
 \end{answerbox}
 
 \subsection*{物业报修的范围示例}
-\begin{uml}
-范围内：
-  录入报修 -> 多次调度 -> 多次维修活动 -> 投诉处理 -> 评价
-  查询当前活动调度、工人空闲、报修工时、工人时间段工时
 
-范围外：
-  日常巡检、物资采购、真实支付、物业收费系统内部实现
-\end{uml}
+\begin{center}
+\begin{tikzpicture}[node distance=1.2cm]
+  \node[umlclass,font=\ttfamily\scriptsize] (repair) {报修单\nodepart{two}
+    报修时间\\状态};
+  \node[umlclass,font=\ttfamily\scriptsize,right=of repair] (dispatch) {
+    调度记录\nodepart{two}调度时间\\状态};
+  \node[umlclass,font=\ttfamily\scriptsize,right=of dispatch] (activity) {
+    维修活动\nodepart{two}开始\\结束};
+  \node[umlclass,font=\ttfamily\scriptsize,below=1.3cm of repair]
+    (complaint) {投诉\nodepart{two}状态};
+  \node[umlclass,font=\ttfamily\scriptsize,right=of complaint] (review) {
+    评价\nodepart{two}响应\\态度\\结果};
+  \node[draw,dashed,rounded corners,inner sep=7pt,
+    fit=(repair)(dispatch)(activity)(complaint)(review)] (boundary) {};
+  \node[font=\scriptsize\bfseries,above=5pt of boundary.north]
+    {物业报修系统};
+  \draw[umlassoc] (repair) --
+    node[pos=0.5,above,font=\scriptsize]{经历}
+    node[pos=0.12,above,font=\scriptsize]{1}
+    node[pos=0.88,below,font=\scriptsize]{0..*} (dispatch);
+  \draw[umlassoc] (dispatch) --
+    node[pos=0.5,above,font=\scriptsize]{分解为}
+    node[pos=0.12,above,font=\scriptsize]{1}
+    node[pos=0.88,below,font=\scriptsize]{0..*} (activity);
+  \draw[umlassoc] (repair) --
+    node[pos=0.5,above,font=\scriptsize]{收到}
+    node[pos=0.12,above,font=\scriptsize]{1}
+    node[pos=0.88,below,font=\scriptsize]{0..*} (complaint);
+  \draw[umlassoc] (repair.east) to[bend left=18]
+    node[pos=0.5,above,font=\scriptsize]{获得}
+    node[pos=0.12,above,font=\scriptsize]{1}
+    node[pos=0.88,below,font=\scriptsize]{0..1} (review.west);
+\end{tikzpicture}
+\end{center}
+
 
 \subsection*{五个建模动作}
 \begin{enumerate}

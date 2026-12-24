@@ -27,19 +27,37 @@
 \end{answerbox}
 
 \subsection*{物业报修三个必验场景}
-\begin{uml}
-场景 A：多次调度
-  旧调度保留历史 -> 旧调度结束 -> 新调度成为活动
-  验证：同一报修单 0..* 调度历史 + 0..1 当前活动调度
 
-场景 B：多次维修与工时
-  一次调度含多次维修活动 -> 各自开始/结束
-  验证：报修工时与工人时间段工时均可汇总
+\begin{center}
+\begin{tikzpicture}
+  \node[umlclass,font=\ttfamily\scriptsize] (repair) at (0,0) {报修单};
+  \node[umlclass,font=\ttfamily\scriptsize] (dispatch) at (3.6,0) {调度记录};
+  \node[umlclass,font=\ttfamily\scriptsize] (activity) at (7.2,0) {维修活动};
+  \node[umlclass,font=\ttfamily\scriptsize] (complaint) at (0,-2.2) {投诉};
+  \node[umlclass,font=\ttfamily\scriptsize] (statement) at (3.6,-2.2) {
+    情况说明};
+  \node[font=\scriptsize\bfseries] at (1.8,0.7) {A 多次调度};
+  \node[font=\scriptsize\bfseries] at (5.4,0.7) {B 多次维修};
+  \node[font=\scriptsize\bfseries] at (1.8,-3) {C 投诉闭环};
+  \draw[umlassoc] (repair) --
+    node[pos=0.5,above,font=\scriptsize]{经历}
+    node[pos=0.12,above,font=\scriptsize]{1}
+    node[pos=0.88,below,font=\scriptsize]{0..*} (dispatch);
+  \draw[umlassoc] (dispatch) --
+    node[pos=0.5,above,font=\scriptsize]{分解为}
+    node[pos=0.12,above,font=\scriptsize]{1}
+    node[pos=0.88,below,font=\scriptsize]{0..*} (activity);
+  \draw[umlassoc] (repair) --
+    node[left,font=\scriptsize]{收到}
+    node[pos=0.12,right,font=\scriptsize]{1}
+    node[pos=0.88,right,font=\scriptsize]{0..*} (complaint);
+  \draw[umlassoc] (complaint) --
+    node[pos=0.5,above,font=\scriptsize]{要求}
+    node[pos=0.12,above,font=\scriptsize]{1}
+    node[pos=0.88,below,font=\scriptsize]{0..*} (statement);
+\end{tikzpicture}
+\end{center}
 
-场景 C：投诉闭环
-  同一报修可多次投诉 -> 相关人员提交说明
-  验证：全部应说明者提交后，投诉才能处理关闭
-\end{uml}
 
 \subsection*{审图缺陷 -> 修复}
 \begin{itemize}

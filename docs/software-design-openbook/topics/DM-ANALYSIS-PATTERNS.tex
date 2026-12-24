@@ -20,17 +20,34 @@
 \end{itemize}
 
 \subsection*{结构与适用信号}
-\begin{uml}
-Person       Company
-    \         /
-     Party
 
-Accountability -- commissioner --> Party
-Accountability -- responsible --> Party
+\begin{center}
+\begin{tikzpicture}
+  \node[umlclass,font=\ttfamily\scriptsize] (party) at (0,0) {Party};
+  \node[umlclass,font=\ttfamily\scriptsize] (person) at (-1.7,1.25) {Person};
+  \node[umlclass,font=\ttfamily\scriptsize] (company) at (1.7,1.25) {Company};
+  \node[umlclass,font=\ttfamily\scriptsize] (acc) at (0,-1.8) {
+    Accountability};
+  \draw[umlherit] (person) -- (party);
+  \draw[umlherit] (company) -- (party);
+  \draw[umlassoc] (acc.north west) to[bend right=18]
+    node[left,font=\scriptsize]{commissioner} (party.south west);
+  \draw[umlassoc] (acc.north east) to[bend left=18]
+    node[right,font=\scriptsize]{responsible} (party.south east);
 
-Account "1" -- "0..*" Entry
-Transaction "1" -- "2" Entry
-\end{uml}
+  \node[umlclass,font=\ttfamily\scriptsize] (account) at (5.6,1) {Account};
+  \node[umlclass,font=\ttfamily\scriptsize] (entry) at (8.2,0) {Entry};
+  \node[umlclass,font=\ttfamily\scriptsize] (transaction) at (5.6,-1.2) {
+    Transaction};
+  \draw[umlassoc] (account) --
+    node[pos=0.12,above,font=\scriptsize]{1}
+    node[pos=0.88,below,font=\scriptsize]{0..*} (entry);
+  \draw[umlassoc] (transaction) --
+    node[pos=0.12,below,font=\scriptsize]{1}
+    node[pos=0.88,above,font=\scriptsize]{2} (entry);
+\end{tikzpicture}
+\end{center}
+
 
 \subsection*{Account / Transaction 例子}
 顾客付款 500 元：个人账户分录 $-500$，商场账户分录 $+500$；

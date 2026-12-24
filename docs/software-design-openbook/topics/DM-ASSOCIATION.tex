@@ -19,13 +19,28 @@
 \end{enumerate}
 
 \subsection*{常见关联类型}
-\begin{uml}
-A 是 B 的交易或项目      报修单 -- 包含 --> 维修活动
-A 是 B 的组成部分        调度记录 -- 分解为 --> 维修活动
-A 描述 B                故障类别 -- 分类 --> 报修单
-A 参与 B 的角色          调度员 -- 执行 --> 调度记录
-A 与 B 有重要业务联系    维修工 -- 能处理 --> 故障类别
-\end{uml}
+
+\begin{center}
+\begin{tikzpicture}
+  \node[umlclass,font=\ttfamily\scriptsize] (repair) at (0,0) {报修单};
+  \node[umlclass,font=\ttfamily\scriptsize] (activity) at (3.2,0) {维修活动};
+  \node[umlclass,font=\ttfamily\scriptsize] (dispatch) at (0,-2) {调度记录};
+  \node[umlclass,font=\ttfamily\scriptsize] (category) at (6.4,0) {故障类别};
+  \node[umlclass,font=\ttfamily\scriptsize] (dispatcher) at (3.2,-2) {调度员};
+  \node[umlclass,font=\ttfamily\scriptsize] (worker) at (6.4,-2) {维修工};
+  \draw[umlassoc] (repair) --
+    node[pos=0.5,above,font=\scriptsize]{包含} (activity);
+  \draw[umlassoc] (dispatch.north) --
+    node[right,font=\scriptsize]{分解为} (activity.south);
+  \draw[umlassoc] (category) --
+    node[pos=0.5,above,font=\scriptsize]{分类} (repair);
+  \draw[umlassoc] (dispatcher) --
+    node[pos=0.5,above,font=\scriptsize]{执行} (dispatch);
+  \draw[umlassoc] (worker.north) --
+    node[right,font=\scriptsize]{能处理} (category.south);
+\end{tikzpicture}
+\end{center}
+
 
 \subsection*{关联还是关系记录类}
 \begin{itemize}
@@ -35,14 +50,39 @@ A 与 B 有重要业务联系    维修工 -- 能处理 --> 故障类别
 \end{itemize}
 
 \subsection*{最小示例}
-\begin{uml}
-报修单 "1" -- "0..*" 调度记录 : 经历
-调度员 "1" -- "0..*" 调度记录 : 执行
-维修工 "1" -- "0..*" 调度记录 : 承接
 
-航班 "*" -- "1" 机场 : 抵达
-航班 "*" -- "1" 机场 : 出发
-\end{uml}
+\begin{center}
+\begin{tikzpicture}
+  \node[umlclass,font=\ttfamily\scriptsize] (repair) at (0,0) {报修单};
+  \node[umlclass,font=\ttfamily\scriptsize] (dispatch) at (3.2,0) {调度记录};
+  \node[umlclass,font=\ttfamily\scriptsize] (dispatcher) at (0,-1.8) {调度员};
+  \node[umlclass,font=\ttfamily\scriptsize] (worker) at (3.2,-1.8) {维修工};
+  \draw[umlassoc] (repair) --
+    node[pos=0.5,above,font=\scriptsize]{经历}
+    node[pos=0.12,above,font=\scriptsize]{1}
+    node[pos=0.88,below,font=\scriptsize]{0..*} (dispatch);
+  \draw[umlassoc] (dispatcher) --
+    node[pos=0.5,above,font=\scriptsize]{执行}
+    node[pos=0.12,above,font=\scriptsize]{1}
+    node[pos=0.88,below,font=\scriptsize]{0..*} (dispatch);
+  \draw[umlassoc] (worker) --
+    node[pos=0.5,above,font=\scriptsize]{承接}
+    node[pos=0.12,above,font=\scriptsize]{1}
+    node[pos=0.88,below,font=\scriptsize]{0..*} (dispatch);
+
+  \node[umlclass,font=\ttfamily\scriptsize] (flight) at (7,0) {航班};
+  \node[umlclass,font=\ttfamily\scriptsize] (airport) at (10.2,0) {机场};
+  \draw[umlassoc] (flight.north) to[bend left=22]
+    node[pos=0.5,above,font=\scriptsize]{出发}
+    node[pos=0.12,above,font=\scriptsize]{1}
+    node[pos=0.88,below,font=\scriptsize]{*} (airport.north);
+  \draw[umlassoc] (flight.south) to[bend right=22]
+    node[pos=0.5,below,font=\scriptsize]{抵达}
+    node[pos=0.12,below,font=\scriptsize]{1}
+    node[pos=0.88,above,font=\scriptsize]{*} (airport.south);
+\end{tikzpicture}
+\end{center}
+
 
 \subsection*{关系本身的属性}
 \begin{answerbox}{何时提升为类}

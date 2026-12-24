@@ -24,22 +24,31 @@
   \item 需要被查询、统计、审计或作为流程参与者。
 \end{itemize}
 
+
 \subsection*{候选分类速查}
-\begin{uml}
-报修单 / 调度记录 / 维修活动 / 投诉 / 评价
-  -> 有身份、有历史、支持流程，保留为概念类
+\begin{center}
+\begin{tikzpicture}
+  \node[font=\scriptsize\bfseries] at (0,0.95) {概念类};
+  \node[umlclass,font=\ttfamily\scriptsize] (repair) at (0,0) {
+    报修单\nodepart{two}故障内容\\报修来源\\状态};
+  \node[umlclass,font=\ttfamily\scriptsize] (activity) at (3.3,0) {
+    维修活动\nodepart{two}开始\\结束\\处理内容};
+  \node[umlclass,font=\ttfamily\scriptsize] (worker) at (6.6,0) {
+    维修工\nodepart{two}工号\\姓名};
+  \node[font=\scriptsize\bfseries] at (1.65,-1.25) {值对象};
+  \node[umlclass,font=\ttfamily\scriptsize] (period) at (1.65,-2.05) {
+    时间段\nodepart{two}开始\\结束};
+  \node[umlclass,font=\ttfamily\scriptsize] (money) at (4.95,-2.05) {
+    金额\nodepart{two}数值\\币种};
+  \node[font=\scriptsize\bfseries] at (8.25,-1.25) {外部系统};
+  \node[umlbox,font=\ttfamily\scriptsize] (external) at (8.25,-2.05)
+    {支付系统};
+  \draw[umlassoc] (activity.south) --
+    node[right,font=\scriptsize]{使用} (period.north);
+\end{tikzpicture}
+\end{center}
 
-故障类别 / 维修工 / 调度员 / 业主
-  -> 业务角色或被管理的概念，保留为概念类
 
-金额 / 地址 / 电话 / 评分
-  -> 可作值对象；简单且无独立行为时也可作属性
-
-报修来源“微信/电话”
-  -> 若只是枚举值，作属性；若来源有独立规则再考虑建类
-\end{uml}
-
-\subsection*{类、值对象、属性、外部系统的取舍}
 \begin{itemize}
   \item \textbf{概念类}：报修单、调度记录、维修活动、投诉。
   \item \textbf{值对象}：金额、时间段、地址；按值相等，重点是可拆分或带校验。
@@ -47,15 +56,37 @@
   \item \textbf{外部系统}：只画系统边界和依赖，不展开对方内部对象。
 \end{itemize}
 
-\subsection*{物业报修最小结构}
-\begin{uml}
-报修单 "1" -- "0..*" 调度记录 : 经历
-调度记录 "1" -- "0..*" 维修活动 : 分解为
-报修单 "1" -- "0..*" 投诉 : 收到
-维修工 "0..*" -- "0..*" 故障类别 : 能处理
-\end{uml}
 
-\subsection*{常见错误}
+\subsection*{物业报修最小结构}
+\begin{center}
+\begin{tikzpicture}
+  \node[umlclass,font=\ttfamily\scriptsize] (repair) at (0,0) {报修单};
+  \node[umlclass,font=\ttfamily\scriptsize] (dispatch) at (3.2,0) {调度记录};
+  \node[umlclass,font=\ttfamily\scriptsize] (activity) at (6.4,0) {维修活动};
+  \node[umlclass,font=\ttfamily\scriptsize] (complaint) at (0,-1.55) {投诉};
+  \node[umlclass,font=\ttfamily\scriptsize] (worker) at (3.2,-1.55) {维修工};
+  \node[umlclass,font=\ttfamily\scriptsize] (category) at (6.4,-1.55) {
+    故障类别};
+  \draw[umlassoc] (repair) --
+    node[pos=0.5,above,font=\scriptsize]{经历}
+    node[pos=0.12,above,font=\scriptsize]{1}
+    node[pos=0.88,below,font=\scriptsize]{0..*} (dispatch);
+  \draw[umlassoc] (dispatch) --
+    node[pos=0.5,above,font=\scriptsize]{分解为}
+    node[pos=0.12,above,font=\scriptsize]{1}
+    node[pos=0.88,below,font=\scriptsize]{0..*} (activity);
+  \draw[umlassoc] (repair) --
+    node[pos=0.5,above,font=\scriptsize]{收到}
+    node[pos=0.12,above,font=\scriptsize]{1}
+    node[pos=0.88,below,font=\scriptsize]{0..*} (complaint);
+  \draw[umlassoc] (worker) --
+    node[pos=0.5,above,font=\scriptsize]{能处理}
+    node[pos=0.12,above,font=\scriptsize]{0..*}
+    node[pos=0.88,below,font=\scriptsize]{0..*} (category);
+\end{tikzpicture}
+\end{center}
+
+
 \begin{warnbox}{不要把名词扫描当建模}
 \begin{itemize}
   \item 见到“单”“记录”就建类，却不说明身份、历史或查询理由。

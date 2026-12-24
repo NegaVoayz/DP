@@ -17,19 +17,35 @@
 \end{enumerate}
 
 \subsection*{典型例子}
-\begin{uml}
-数量、故障内容、评分、简单状态
-  -> 属性
 
-金额（数值 + 币种）、时间段、地址、电话
-  -> 值对象；有解析、校验或组合语义时尤其适合
+\begin{center}
+\begin{tikzpicture}
+  \node[umlclass,font=\ttfamily\scriptsize] (repair) at (0,0) {
+    报修单\nodepart{two}数量\\故障内容\\评分\\状态};
+  \node[umlclass,font=\ttfamily\scriptsize] (worker) at (0,-2.1) {
+    维修工\nodepart{two}工号\\姓名};
+  \node[umlclass,font=\ttfamily\scriptsize] (dispatch) at (3.3,0) {
+    调度记录\nodepart{two}调度时间\\状态};
+  \node[umlclass,font=\ttfamily\scriptsize] (money) at (3.3,-2.1) {
+    金额\nodepart{two}数值\\币种};
+  \node[umlclass,font=\ttfamily\scriptsize] (activity) at (6.6,0) {
+    维修活动\nodepart{two}开始\\结束\\处理内容};
+  \node[umlclass,font=\ttfamily\scriptsize] (period) at (6.6,-2.1) {
+    时间段\nodepart{two}开始\\结束};
+  \draw[umlassoc] (repair) --
+    node[right,font=\scriptsize]{涉及} (worker);
+  \draw[umlassoc] (dispatch) --
+    node[pos=0.5,above,font=\scriptsize]{分解为}
+    node[pos=0.12,above,font=\scriptsize]{1}
+    node[pos=0.88,below,font=\scriptsize]{0..*} (activity);
+  \draw[umlassoc] (repair.east) to[bend left=18]
+    node[pos=0.5,above,font=\scriptsize]{费用}
+    node[pos=0.12,above,font=\scriptsize]{0..1} (money.north);
+  \draw[umlassoc] (activity) --
+    node[right,font=\scriptsize]{使用} (period);
+\end{tikzpicture}
+\end{center}
 
-报修单、调度记录、维修活动、投诉
-  -> 概念类；不能降为一个字符串属性
-
-报修单与维修工、调度记录与维修活动
-  -> 关联；不能写成 workerId、dispatchId 之类外键属性
-\end{uml}
 
 \subsection*{何时扩充基本数据类型}
 \begin{itemize}
@@ -47,18 +63,18 @@
 \end{itemize}
 
 \subsection*{最小示例}
-\begin{uml}
-class 维修活动 {
-  开始时间
-  结束时间
-  处理内容
-}
-class 时间段 {
-  开始
-  结束
-}
-维修活动 ..> 时间段 : 使用
-\end{uml}
+
+\begin{center}
+\begin{tikzpicture}
+  \node[umlclass,font=\ttfamily\scriptsize] (activity) at (0,0) {
+    维修活动\nodepart{two}开始时间\\结束时间\\处理内容};
+  \node[umlclass,font=\ttfamily\scriptsize] (period) at (4,0) {
+    时间段\nodepart{two}开始\\结束};
+  \draw[umldep] (activity) --
+    node[pos=0.5,above,font=\scriptsize]{使用} (period);
+\end{tikzpicture}
+\end{center}
+
 
 \subsection*{常见错误}
 \begin{warnbox}{属性与类混淆}

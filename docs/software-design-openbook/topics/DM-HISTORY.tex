@@ -18,19 +18,30 @@
 \end{itemize}
 
 \subsection*{三种历史结构}
-\begin{uml}
-1. 多次发生
-   报修单 1 -- 0..* 调度记录
-   调度记录 1 -- 0..* 维修活动
 
-2. 当前与历史分开
-   报修单 1 -- 0..1 当前活动调度
-   报修单 1 -- 0..* 全部调度记录
+\begin{center}
+\begin{tikzpicture}
+  \node[umlclass,font=\ttfamily\scriptsize] (repair) at (0,0) {
+    报修单\nodepart{two}报修时间\\状态};
+  \node[umlclass,font=\ttfamily\scriptsize] (dispatch) at (4.2,0) {
+    调度记录\nodepart{two}调度时间\\状态\\当时负责人};
+  \node[umlclass,font=\ttfamily\scriptsize] (activity) at (8.4,0) {
+    维修活动\nodepart{two}开始\\结束\\当时费率};
+  \draw[umlassoc] (repair) --
+    node[pos=0.5,above,font=\scriptsize]{经历}
+    node[pos=0.12,above,font=\scriptsize]{1}
+    node[pos=0.88,below,font=\scriptsize]{0..*} (dispatch);
+  \draw[umlassoc] (repair.south east) to[bend right=24]
+    node[pos=0.5,below,font=\scriptsize]{当前活动}
+    node[pos=0.12,below,font=\scriptsize]{1}
+    node[pos=0.88,below,font=\scriptsize]{0..1} (dispatch.south west);
+  \draw[umlassoc] (dispatch) --
+    node[pos=0.5,above,font=\scriptsize]{分解为}
+    node[pos=0.12,above,font=\scriptsize]{1}
+    node[pos=0.88,below,font=\scriptsize]{0..*} (activity);
+\end{tikzpicture}
+\end{center}
 
-3. 历史快照
-   明细保存成交单价、当时费率或当时负责人
-   当前主数据变化不改写历史事实
-\end{uml}
 
 \subsection*{物业报修必须保留的事实}
 \begin{itemize}

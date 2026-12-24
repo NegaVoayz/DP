@@ -23,52 +23,129 @@
 \end{itemize}
 
 \subsection*{概念类清单}
-\begin{uml}
-报修单 RepairOrder
-  报修时间、故障内容、报修来源、状态
 
-故障类别 FaultCategory
-  类别名称、说明
+\begin{center}
+\begin{tikzpicture}
+  \node[umlclass,font=\ttfamily\scriptsize,inner sep=3pt]
+    (repair) at (0,0) {
+    报修单\nodepart{two}报修时间\\故障内容\\来源\\状态};
+  \node[umlclass,font=\ttfamily\scriptsize,inner sep=3pt]
+    (category) at (3.2,0) {
+    故障类别\nodepart{two}类别名称\\说明};
+  \node[umlclass,font=\ttfamily\scriptsize,inner sep=3pt]
+    (owner) at (6.4,0) {
+    业主/报修人\nodepart{two}姓名\\联系方式};
+  \node[umlclass,font=\ttfamily\scriptsize,inner sep=3pt]
+    (worker) at (9.6,0) {
+    维修工\nodepart{two}工号\\姓名};
+  \node[umlclass,font=\ttfamily\scriptsize,inner sep=3pt]
+    (dispatcher) at (12.8,0) {
+    调度员/经理\nodepart{two}工号\\姓名};
+  \node[umlclass,font=\ttfamily\scriptsize,inner sep=3pt]
+    (dispatch) at (0,-2.5) {
+    调度记录\nodepart{two}调度时间\\状态};
+  \node[umlclass,font=\ttfamily\scriptsize,inner sep=3pt]
+    (activity) at (3.2,-2.5) {
+    维修活动\nodepart{two}开始时间\\结束时间\\处理内容};
+  \node[umlclass,font=\ttfamily\scriptsize,inner sep=3pt]
+    (complaint) at (6.4,-2.5) {
+    投诉\nodepart{two}投诉文字\\状态};
+  \node[umlclass,font=\ttfamily\scriptsize,inner sep=3pt]
+    (statement) at (9.6,-2.5) {
+    情况说明\nodepart{two}说明内容\\提交时间};
+  \node[umlclass,font=\ttfamily\scriptsize,inner sep=3pt]
+    (review) at (12.8,-2.5) {
+    评价\nodepart{two}响应评分\\态度评分\\结果评分};
+\end{tikzpicture}
+\end{center}
 
-业主 Owner / 报修人 Reporter
-  联系方式等必要信息
-
-维修工 Worker
-  工人身份、可处理类别
-
-调度员 Dispatcher / 物业经理 Manager
-  人员身份与角色
-
-调度记录 Dispatch
-  调度时间、状态、调度员、维修工
-
-维修活动 MaintenanceActivity
-  开始时间、结束时间、处理内容
-
-投诉 Complaint
-  投诉文字、状态、处理情况
-
-情况说明 Statement
-  提交人、说明内容、提交时间
-
-评价 Review
-  响应、态度、结果评分
-\end{uml}
 
 \subsection*{核心 UML 骨架}
-\begin{uml}
-报修单 "1" -- "0..*" 调度记录 : 经历
-报修单 "1" -- "0..1" 当前活动调度
-调度员 "1" -- "0..*" 调度记录 : 执行
-维修工 "1" -- "0..*" 调度记录 : 承接
-故障类别 "1" -- "0..*" 报修单 : 分类
-维修工 "0..*" -- "0..*" 故障类别 : 能处理
-调度记录 "1" -- "0..*" 维修活动 : 分解为
-维修工 "1" -- "0..*" 维修活动 : 执行
-报修单 "1" -- "0..*" 投诉 : 收到
-投诉 "1" -- "0..*" 情况说明 : 要求
-报修单 "1" -- "0..1" 评价 : 获得
-\end{uml}
+
+\begin{center}
+\begin{tikzpicture}
+  \node[font=\scriptsize\bfseries] at (3.2,2.9) {调度与维修};
+  \node[umlclass,font=\ttfamily\scriptsize,inner sep=3pt]
+    (repair) at (0,0) {
+    报修单\nodepart{two}~};
+  \node[umlclass,font=\ttfamily\scriptsize,inner sep=3pt]
+    (dispatch) at (3.2,0) {
+    调度记录\nodepart{two}~};
+  \node[umlclass,font=\ttfamily\scriptsize,inner sep=3pt]
+    (dispatcher) at (3.2,1.8) {
+    调度员\nodepart{two}~};
+  \node[umlclass,font=\ttfamily\scriptsize,inner sep=3pt]
+    (worker) at (6.4,0) {
+    维修工\nodepart{two}~};
+  \node[umlclass,font=\ttfamily\scriptsize,inner sep=3pt]
+    (category) at (6.4,1.8) {
+    故障类别\nodepart{two}~};
+  \node[umlclass,font=\ttfamily\scriptsize,inner sep=3pt]
+    (activity) at (6.4,-1.8) {
+    维修活动\nodepart{two}~};
+  \draw[umlassoc] (repair) --
+    node[pos=0.5,above,font=\scriptsize]{经历}
+    node[pos=0.12,above,font=\scriptsize]{1}
+    node[pos=0.88,below,font=\scriptsize]{0..*} (dispatch);
+  \draw[umlassoc] (repair.south east) to[bend right=22]
+    node[pos=0.5,below,font=\scriptsize]{当前活动}
+    node[pos=0.12,below,font=\scriptsize]{1}
+    node[pos=0.88,below,font=\scriptsize]{0..1} (dispatch.south west);
+  \draw[umlassoc] (dispatcher) --
+    node[right,font=\scriptsize]{执行}
+    node[pos=0.12,left,font=\scriptsize]{1}
+    node[pos=0.88,left,font=\scriptsize]{0..*} (dispatch);
+  \draw[umlassoc] (dispatch) --
+    node[pos=0.5,above,font=\scriptsize]{承接}
+    node[pos=0.12,above,font=\scriptsize]{1}
+    node[pos=0.88,below,font=\scriptsize]{0..*} (worker);
+  \draw[umlassoc] (worker) --
+    node[right,font=\scriptsize]{能处理}
+    node[pos=0.12,left,font=\scriptsize]{0..*}
+    node[pos=0.88,left,font=\scriptsize]{0..*} (category);
+  \draw[umlassoc] (category.west) to[bend left=18]
+    node[pos=0.5,above,font=\scriptsize]{分类}
+    node[pos=0.12,above,font=\scriptsize]{1}
+    node[pos=0.88,below,font=\scriptsize]{0..*} (repair.north);
+  \draw[umlassoc] (dispatch.south east) --
+    node[pos=0.5,above,font=\scriptsize]{分解为}
+    node[pos=0.12,above,font=\scriptsize]{1}
+    node[pos=0.88,below,font=\scriptsize]{0..*} (activity.north west);
+  \draw[umlassoc] (worker) --
+    node[right,font=\scriptsize]{执行}
+    node[pos=0.12,left,font=\scriptsize]{1}
+    node[pos=0.88,left,font=\scriptsize]{0..*} (activity);
+
+  \begin{scope}[xshift=9.2cm]
+    \node[font=\scriptsize\bfseries] at (1.6,2.9) {投诉与评价};
+    \node[umlclass,font=\ttfamily\scriptsize,inner sep=3pt]
+    (repair2) at (0,0) {
+      报修单\nodepart{two}~};
+    \node[umlclass,font=\ttfamily\scriptsize,inner sep=3pt]
+    (complaint) at (0,-1.8) {
+      投诉\nodepart{two}~};
+    \node[umlclass,font=\ttfamily\scriptsize,inner sep=3pt]
+    (statement) at (3.2,-1.8) {
+      情况说明\nodepart{two}~};
+    \node[umlclass,font=\ttfamily\scriptsize,inner sep=3pt]
+    (review) at (3.2,0.8) {
+      评价\nodepart{two}~};
+    \draw[umlassoc] (repair2) --
+      node[left,font=\scriptsize]{收到}
+      node[pos=0.12,right,font=\scriptsize]{1}
+      node[pos=0.88,right,font=\scriptsize]{0..*} (complaint);
+    \draw[umlassoc] (complaint) --
+      node[pos=0.5,above,font=\scriptsize]{要求}
+      node[pos=0.12,above,font=\scriptsize]{1}
+      node[pos=0.88,below,font=\scriptsize]{0..*} (statement);
+    \draw[umlassoc] (repair2) --
+      node[pos=0.5,above,font=\scriptsize]{获得}
+      node[pos=0.12,above,font=\scriptsize]{1}
+      node[pos=0.88,below,font=\scriptsize]{0..1} (review);
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
 
 \clearpage
 \section*{物业报修：流程、不变量与操作契约}

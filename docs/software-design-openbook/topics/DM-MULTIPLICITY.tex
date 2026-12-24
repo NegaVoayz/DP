@@ -9,18 +9,50 @@
 多重性回答：“一端的一个实例，在指定语境下可以与另一端几个实例关联？”把数字写在\textbf{被数的对象所在端}，并结合正常、扩展和历史场景验证。
 \end{answerbox}
 
-\subsection*{符号速查}
-\begin{uml}
-1       恰好一个
-0..1    零个或一个
-*       零个或多个
-1..*    一个或多个
-0..n    零个到 n 个
-1..40   一到四十个
-3,5,8  恰好三个、五个或八个
-\end{uml}
 
-\subsection*{读数方法}
+\subsection*{符号速查}
+\begin{center}
+\begin{tikzpicture}
+  \node[umlbox,font=\ttfamily\scriptsize] (a1) at (0,0) {A};
+  \node[umlbox,font=\ttfamily\scriptsize] (b1) at (1.25,0) {B};
+  \draw[umlassoc] (a1) --
+    node[pos=0.86,above,font=\scriptsize]{1}
+    node[pos=0.5,below,font=\scriptsize]{恰好一个} (b1);
+  \node[umlbox,font=\ttfamily\scriptsize] (a2) at (4.1,0) {A};
+  \node[umlbox,font=\ttfamily\scriptsize] (b2) at (5.35,0) {B};
+  \draw[umlassoc] (a2) --
+    node[pos=0.86,above,font=\scriptsize]{0..1}
+    node[pos=0.5,below,font=\scriptsize]{零个或一个} (b2);
+  \node[umlbox,font=\ttfamily\scriptsize] (a3) at (8.2,0) {A};
+  \node[umlbox,font=\ttfamily\scriptsize] (b3) at (9.45,0) {B};
+  \draw[umlassoc] (a3) --
+    node[pos=0.86,above,font=\scriptsize]{*}
+    node[pos=0.5,below,font=\scriptsize]{零个或多个} (b3);
+  \node[umlbox,font=\ttfamily\scriptsize] (a4) at (12.3,0) {A};
+  \node[umlbox,font=\ttfamily\scriptsize] (b4) at (13.55,0) {B};
+  \draw[umlassoc] (a4) --
+    node[pos=0.86,above,font=\scriptsize]{1..*}
+    node[pos=0.5,below,font=\scriptsize]{一个或多个} (b4);
+
+  \node[umlbox,font=\ttfamily\scriptsize] (a5) at (0,-0.8) {A};
+  \node[umlbox,font=\ttfamily\scriptsize] (b5) at (1.25,-0.8) {B};
+  \draw[umlassoc] (a5) --
+    node[pos=0.86,above,font=\scriptsize]{0..n}
+    node[pos=0.5,below,font=\scriptsize]{零个到 n 个} (b5);
+  \node[umlbox,font=\ttfamily\scriptsize] (a6) at (4.1,-0.8) {A};
+  \node[umlbox,font=\ttfamily\scriptsize] (b6) at (5.35,-0.8) {B};
+  \draw[umlassoc] (a6) --
+    node[pos=0.86,above,font=\scriptsize]{1..40}
+    node[pos=0.5,below,font=\scriptsize]{一到四十个} (b6);
+  \node[umlbox,font=\ttfamily\scriptsize] (a7) at (8.2,-0.8) {A};
+  \node[umlbox,font=\ttfamily\scriptsize] (b7) at (9.45,-0.8) {B};
+  \draw[umlassoc] (a7) --
+    node[pos=0.86,above,font=\scriptsize]{3,5,8}
+    node[pos=0.5,below,font=\scriptsize]{三个、五个或八个} (b7);
+\end{tikzpicture}
+\end{center}
+
+
 \begin{answerbox}{固定一端，数另一端}
 看到“报修单 1 -- 0..* 调度记录”：固定一张报修单，问它可能有多少条调度记录，答案是零到多条。不要从中文语感猜数字。
 \end{answerbox}
@@ -33,16 +65,42 @@
   \item \textbf{生命周期}：已取消、已完成记录仍可能保留，不能从历史关联中消失。
 \end{itemize}
 
-\subsection*{物业报修示例}
-\begin{uml}
-报修单 "1" -- "0..*" 调度记录 : 调度历史
-报修单 "1" -- "0..1" 当前活动调度 : 当前拥有
-调度记录 "1" -- "0..*" 维修活动 : 执行历史
-维修工 "0..*" -- "0..*" 故障类别 : 能处理
-报修单 "1" -- "0..*" 投诉 : 收到
-\end{uml}
 
-\subsection*{五步检查}
+\subsection*{物业报修示例}
+\begin{center}
+\begin{tikzpicture}
+  \node[umlclass,font=\ttfamily\scriptsize] (repair) at (0,0) {报修单};
+  \node[umlclass,font=\ttfamily\scriptsize] (dispatch) at (3.2,0) {调度记录};
+  \node[umlclass,font=\ttfamily\scriptsize] (activity) at (3.2,-1.45) {
+    维修活动};
+  \node[umlclass,font=\ttfamily\scriptsize] (worker) at (0,-1.45) {维修工};
+  \node[umlclass,font=\ttfamily\scriptsize] (category) at (3.2,-2.7) {
+    故障类别};
+  \node[umlclass,font=\ttfamily\scriptsize] (complaint) at (6.4,-1.45) {投诉};
+  \draw[umlassoc] (repair) --
+    node[pos=0.5,above,font=\scriptsize]{调度历史}
+    node[pos=0.12,above,font=\scriptsize]{1}
+    node[pos=0.88,below,font=\scriptsize]{0..*} (dispatch);
+  \draw[umlassoc] (repair.south east) to[bend right=22]
+    node[pos=0.5,below,font=\scriptsize]{当前活动}
+    node[pos=0.12,below,font=\scriptsize]{1}
+    node[pos=0.88,below,font=\scriptsize]{0..1} (dispatch.south west);
+  \draw[umlassoc] (dispatch) --
+    node[right,font=\scriptsize]{执行历史}
+    node[pos=0.12,left,font=\scriptsize]{1}
+    node[pos=0.88,left,font=\scriptsize]{0..*} (activity);
+  \draw[umlassoc] (worker) --
+    node[pos=0.5,above,font=\scriptsize]{能处理}
+    node[pos=0.12,above,font=\scriptsize]{0..*}
+    node[pos=0.88,below,font=\scriptsize]{0..*} (category);
+  \draw[umlassoc] (repair.east) to[bend left=25]
+    node[pos=0.5,above,font=\scriptsize]{收到}
+    node[pos=0.12,above,font=\scriptsize]{1}
+    node[pos=0.88,below,font=\scriptsize]{0..*} (complaint.north);
+\end{tikzpicture}
+\end{center}
+
+
 \begin{enumerate}
   \item 明确这条关联讨论当前状态还是全部历史。
   \item 固定一端实例，列出另一端所有合法数量。
