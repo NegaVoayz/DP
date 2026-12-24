@@ -56,13 +56,22 @@ final class DiceGame {
 \end{lstlisting}
 测试注入固定发生器；界面负责打印。构造器注入适合必需且生命周期稳定的依赖，setter 适合可选/可变依赖。
 
-\begin{uml}
-DiceGame --> RandomSource
-RandomSource <|-- DefaultRandom
-RandomSource <|-- FixedRandom
-Test --> DiceGame : 创建
-Test --> FixedRandom : 创建并注入
-\end{uml}
+\begin{center}
+\begin{tikzpicture}[node distance=5mm,font=\scriptsize]
+  \node[umlbox] (test) at (0,2.05) {Test};
+  \node[umlclass] (source) at (0,0.95) {RandomSource\nodepart{two}
+    +nextInt(bound)};
+  \node[umlclass] (default) at (-2.9,0) {DefaultRandom};
+  \node[umlclass] (fixed) at (2.9,0) {FixedRandom};
+  \node[umlclass] (game) at (0,-1.05) {DiceGame\nodepart{two}
+    -random : RandomSource\\+play()};
+  \draw[umlrealize] (default) -- (source);
+  \draw[umlrealize] (fixed) -- (source);
+  \draw[umlassoc] (game) -- node[right,font=\tiny]{random} (source);
+  \draw[umldep] (test) -- node[left,font=\tiny]{创建} (game);
+  \draw[umldep] (test) -- node[above,font=\tiny]{创建并注入} (fixed);
+\end{tikzpicture}
+\end{center}
 
 \subsection*{DI 与 DIP 的得分句}
 DI 是把依赖从外部传入的装配手段；DIP 要求高层策略与底层细节都依赖抽象。只把具体类作为参数传入，虽然形式上是注入，业务仍可能耦合该类。IoC

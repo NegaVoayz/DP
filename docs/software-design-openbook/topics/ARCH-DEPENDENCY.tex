@@ -20,18 +20,35 @@
 \end{itemize}
 
 \subsection*{最小反例与正例}
-\begin{uml}
-反例：UI --> JdbcOrderRepository
-Report --> OrderRow
-OrderRow --> UI
-Reader --> FileFormat
-Writer --> FileFormat
+\begin{center}
+\begin{tikzpicture}[node distance=5mm,font=\scriptsize]
+  \node[font=\small\bfseries] at (-3.6,1.35) {反例};
+  \node[umlbox] (ui) at (-5,0.65) {UI};
+  \node[umlbox] (jdbc) at (-2.2,0.65) {JdbcOrderRepository};
+  \node[umlbox] (report) at (-5,-0.3) {Report};
+  \node[umlbox] (row) at (-2.2,-0.3) {OrderRow};
+  \node[umlbox] (reader) at (-5,-1.25) {Reader};
+  \node[umlbox] (writer) at (-2.2,-1.25) {Writer};
+  \node[umlbox] (format) at (0.6,-1.25) {FileFormat};
+  \draw[umldep] (ui) -- (jdbc);
+  \draw[umldep] (report) -- (row);
+  \draw[umldep] (row) -- (ui);
+  \draw[umldep] (reader) -- (format);
+  \draw[umldep] (writer) -- (format);
 
-正例：OrderService --> OrderRepository
-OrderRepository <|.. JdbcOrderRepository
-OrderService --> Clock
-FileGateway --> 内部格式知识
-\end{uml}
+  \node[font=\small\bfseries] at (4.3,1.35) {正例};
+  \node[umlbox] (service) at (3,0.65) {OrderService};
+  \node[umlbox] (repo) at (6.1,0.65) {OrderRepository};
+  \node[umlbox] (impl) at (6.1,-0.3) {JdbcOrderRepository};
+  \node[umlbox] (clock) at (3,-0.3) {Clock};
+  \node[umlbox] (gateway) at (3,-1.25) {FileGateway};
+  \node[umlbox] (knowledge) at (6.1,-1.25) {内部格式知识};
+  \draw[umldep] (service) -- (repo);
+  \draw[umlrealize] (impl) -- (repo);
+  \draw[umldep] (service) -- (clock);
+  \draw[umldep] (gateway) -- (knowledge);
+\end{tikzpicture}
+\end{center}
 业务只依赖数据能力，文件读写共享同一格式知识；变化被限制在实现内部。
 
 \subsection*{诊断步骤}

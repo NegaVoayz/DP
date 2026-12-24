@@ -18,17 +18,31 @@ MVC 解决交互职责划分，分层解决系统职责与技术依赖；MVC 可
 \end{itemize}
 
 \subsection*{最小反例与正例}
-\begin{uml}
-反例：SalePanel --> 业务计算
-SalePanel --> 数据库
-SalePanel --> 所有其他界面控件
+\begin{center}
+\begin{tikzpicture}[node distance=7mm,font=\scriptsize]
+  \node[font=\small\bfseries] at (-3,1.35) {反例};
+  \node[umlbox] (panel) at (-4.2,0.65) {SalePanel};
+  \node[umlbox] (calc) at (-1.3,0.65) {业务计算};
+  \node[umlbox] (db) at (-4.2,-0.35) {数据库};
+  \node[umlbox] (views) at (-1.3,-0.35) {所有其他界面控件};
+  \draw[umldep] (panel) -- (calc);
+  \draw[umldep] (panel) -- (db);
+  \draw[umldep] (panel) -- (views);
 
-正例：SaleController --> SaleService
-SaleController --> SaleView
-SaleModel <-- SaleView : 读取
-SaleModel --> Observer : 状态变化通知
-SaleService --> Domain
-\end{uml}
+  \node[font=\small\bfseries] at (3.4,2.05) {正例};
+  \node[umlbox] (controller) at (2.4,1.35) {SaleController};
+  \node[umlbox] (view) at (-0.2,0.35) {SaleView};
+  \node[umlbox] (service) at (5,0.35) {SaleService};
+  \node[umlbox] (model) at (-0.2,-0.75) {SaleModel};
+  \node[umlbox] (observer) at (2.4,-0.75) {Observer};
+  \node[umlbox] (domain) at (5,-0.75) {Domain};
+  \draw[umldep] (controller) -- (view);
+  \draw[umldep] (controller) -- (service);
+  \draw[umldep] (view) -- node[left,font=\tiny]{读取} (model);
+  \draw[umldep] (model) -- node[above,font=\tiny]{通知} (observer);
+  \draw[umldep] (service) -- (domain);
+\end{tikzpicture}
+\end{center}
 Controller 接收输入并调用服务；Model 更新后由 View 呈现，领域规则不依赖具体控件。
 
 \subsection*{诊断步骤}

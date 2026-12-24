@@ -18,17 +18,31 @@
 \end{itemize}
 
 \subsection*{最小反例与正例}
-\begin{uml}
-反例：UI --> JDBC / SQL
-UI --> 业务规则
-DAO --> UI : 反向依赖
+\begin{center}
+\begin{tikzpicture}[node distance=5mm,font=\scriptsize]
+  \node[font=\small\bfseries] at (-3,1.35) {反例};
+  \node[umlbox] (bui) at (-4.4,0.65) {UI};
+  \node[umlbox] (bsql) at (-4.4,-0.35) {JDBC / SQL};
+  \node[umlbox] (bbiz) at (-1.5,0.65) {业务规则};
+  \node[umlbox] (bdao) at (-1.5,-0.35) {DAO};
+  \draw[umldep] (bui) -- (bsql);
+  \draw[umldep] (bui) -- (bbiz);
+  \draw[umldep] (bdao) -- node[below,font=\tiny]{反向依赖} (bui);
 
-正例：UI --> Application
-Application --> Domain
-Domain --> Repository
-Domain --> TechService
-JdbcRepository ..|> Repository
-\end{uml}
+  \node[font=\small\bfseries] at (3.7,2.75) {正例};
+  \node[umlbox] (ui) at (1,2) {UI};
+  \node[umlbox] (app) at (1,1.15) {Application};
+  \node[umlbox] (dom) at (1,0.3) {Domain};
+  \node[umlbox] (repo) at (3.7,0.3) {Repository};
+  \node[umlbox] (tech) at (3.7,-0.6) {TechService};
+  \node[umlbox] (jdbc) at (6.2,0.3) {JdbcRepository};
+  \draw[umldep] (ui) -- (app);
+  \draw[umldep] (app) -- (dom);
+  \draw[umldep] (dom) -- (repo);
+  \draw[umldep] (dom) -- (tech);
+  \draw[umlrealize] (jdbc) -- (repo);
+\end{tikzpicture}
+\end{center}
 Repository 表达领域所需的数据能力，JDBC 只是可替换实现；物理数据库留在部署视图。
 
 \subsection*{诊断步骤}

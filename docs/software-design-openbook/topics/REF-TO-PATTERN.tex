@@ -56,11 +56,19 @@ final class Cart {
 }
 \end{lstlisting}
 
-\begin{uml}
-Cart --> PricingStrategy
-PricingStrategy <|-- PerTaskStrategy
-PricingStrategy <|-- PerHourStrategy
-\end{uml}
+\begin{center}
+\begin{tikzpicture}[node distance=6mm,font=\scriptsize]
+  \node[umlclass] (strategy) at (0,0.75) {PricingStrategy\nodepart{two}
+    +charge(order)};
+  \node[umlclass] (task) at (2.8,-0.35) {PerTaskStrategy};
+  \node[umlclass] (hour) at (2.8,-1.65) {PerHourStrategy};
+  \node[umlclass] (cart) at (-2.2,-0.35) {Cart\nodepart{two}
+    -strategy : PricingStrategy\\+checkout(order)};
+  \draw[umlherit] (task) -- (strategy);
+  \draw[umlherit] (hour) -- (strategy);
+  \draw[umlassoc] (cart) -- node[above,font=\tiny]{strategy} (strategy);
+\end{tikzpicture}
+\end{center}
 
 \subsection*{答题句式}
 “这里的坏味道是 $\times\times$，证据是 $\times\times$，导致 $\times\times$ 变化扩散。引入
