@@ -1,0 +1,70 @@
+\Topic{OOD-GRASP}{GRASP 职责分配}{ood-grasp}{P0}
+{2026 课件 Chapter 17 pp.4--49；开卷手册 p.28；2026 模拟卷职责题}
+
+\begin{compact}
+\setlist{itemsep=0pt,topsep=2pt,parsep=0pt}
+\setlength{\parskip}{2pt}
+\titlespacing*{\subsection}{0pt}{5pt}{2pt}
+\begin{answerbox}{30 秒答案}
+GRASP 用信息专家、创建者、控制器等原则回答“谁来做”。先让掌握信息的对象承担职责，再检查低耦合和高内聚；控制器接收和协调系统事件，不包办业务。
+\end{answerbox}
+
+\subsection*{五个核心原则}
+\begin{itemize}
+  \item \textbf{信息专家 Information Expert}：谁拥有完成任务所需的信息，谁负责。
+  \item \textbf{创建者 Creator}：谁包含或聚集该对象，或掌握初始化数据，谁创建。
+  \item \textbf{控制器 Controller}：代表整个系统或用例场景接收系统事件，并委托领域对象完成工作。
+  \item \textbf{低耦合 Low Coupling}：减少对其他元素细节的感知，降低变化影响。
+  \item \textbf{高内聚 High Cohesion}：让类的职责相关、集中、可理解，避免万能类。
+\end{itemize}
+
+\subsection*{职责类型}
+\begin{uml}
+Doing 行为职责：
+  执行计算、创建对象、控制协调其他对象
+
+Knowing 认知职责：
+  知道私有数据、相关对象、可导出或可计算的信息
+\end{uml}
+
+\subsection*{物业报修职责分配}
+\begin{itemize}
+  \item 报修累计工时：维修活动掌握起止时间，报修单汇总其活动。
+  \item 创建维修活动：所属调度记录或应用服务掌握创建所需上下文。
+  \item 推荐工人：故障类别与工人的“能处理”关联是信息专家。
+  \item 判断工人空闲：结合当前活动调度和维修活动推导，不让 UI 自己遍历全部对象。
+  \item 接收派工事件：报修控制器协调，领域对象检查约束并改变状态。
+\end{itemize}
+
+\subsection*{控制器两种形式}
+\begin{uml}
+Facade Controller
+  代表整个系统；系统事件较少时使用
+
+Use Case Controller
+  一个用例的事件集中处理；事件多或跨子系统时使用
+\end{uml}
+
+\subsection*{低耦合与高内聚检查}
+\begin{enumerate}
+  \item 该职责是否会让对象知道更多无关细节？
+  \item 是否已有对象天然掌握所需信息？
+  \item 拆分后是否产生大量直通调用和重复协调？
+  \item 控制器是否只做输入转换、协调和结果返回？
+\end{enumerate}
+
+\subsection*{常见错误}
+\begin{warnbox}{不要为了“面向对象”硬拆}
+\begin{itemize}
+  \item 让 UI 或控制器完成所有业务计算和状态修改。
+  \item 让没有信息的对象通过全局查询完成职责。
+  \item 把低耦合理解为零耦合，或把高内聚理解为一个类做所有事。
+  \item 只写“信息专家”，不指出它掌握的具体信息。
+\end{itemize}
+\end{warnbox}
+
+\subsection*{相关考点}
+\IndexLink{ood-responsibility}{OOD-RESPONSIBILITY}；
+\IndexLink{solid-srp}{SOLID-SRP}；
+\IndexLink{arch-layered}{ARCH-LAYERED}。
+\end{compact}

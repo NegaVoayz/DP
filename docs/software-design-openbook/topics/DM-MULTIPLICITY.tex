@@ -1,0 +1,68 @@
+\Topic{DM-MULTIPLICITY}{关联多重性}{dm-multiplicity}{P0}
+{2026 课件 Chapter 9 pp.25--29；开卷手册 p.24；2026 模拟卷 A/B/C 卷领域题}
+
+\begin{compact}
+\setlist{itemsep=0pt,topsep=2pt,parsep=0pt}
+\setlength{\parskip}{2pt}
+\titlespacing*{\subsection}{0pt}{5pt}{2pt}
+\begin{answerbox}{30 秒答案}
+多重性回答：“一端的一个实例，在指定语境下可以与另一端几个实例关联？”把数字写在\textbf{被数的对象所在端}，并结合正常、扩展和历史场景验证。
+\end{answerbox}
+
+\subsection*{符号速查}
+\begin{uml}
+1       恰好一个
+0..1    零个或一个
+*       零个或多个
+1..*    一个或多个
+0..n    零个到 n 个
+1..40   一到四十个
+3,5,8  恰好三个、五个或八个
+\end{uml}
+
+\subsection*{读数方法}
+\begin{answerbox}{固定一端，数另一端}
+看到“报修单 1 -- 0..* 调度记录”：固定一张报修单，问它可能有多少条调度记录，答案是零到多条。不要从中文语感猜数字。
+\end{answerbox}
+
+\subsection*{语境决定数字}
+\begin{itemize}
+  \item \textbf{当前状态}：同一时刻至多一个活动调度，可表达为活动关系 $0..1$。
+  \item \textbf{全部历史}：一张报修单可以经历多次调度，表达为 $0..*$。
+  \item \textbf{流程下限}：空报修单是否合法，决定调度或明细是 $0..*$ 还是 $1..*$。
+  \item \textbf{生命周期}：已取消、已完成记录仍可能保留，不能从历史关联中消失。
+\end{itemize}
+
+\subsection*{物业报修示例}
+\begin{uml}
+报修单 "1" -- "0..*" 调度记录 : 调度历史
+报修单 "1" -- "0..1" 当前活动调度 : 当前拥有
+调度记录 "1" -- "0..*" 维修活动 : 执行历史
+维修工 "0..*" -- "0..*" 故障类别 : 能处理
+报修单 "1" -- "0..*" 投诉 : 收到
+\end{uml}
+
+\subsection*{五步检查}
+\begin{enumerate}
+  \item 明确这条关联讨论当前状态还是全部历史。
+  \item 固定一端实例，列出另一端所有合法数量。
+  \item 检查空对象、刚创建对象和极端多次发生的情况。
+  \item 把无法用数字表达的约束写成不变量，如“至多一个活动调度”。
+  \item 用具体场景验证，而不是机械地把所有“多”写成 $1..*$。
+\end{enumerate}
+
+\subsection*{常见错误}
+\begin{warnbox}{最常见的扣分点}
+\begin{itemize}
+  \item 把数字写反，或只给一端标数字。
+  \item 把 $0..1$ 与 $1$ 混用，忽略“尚未调度”的合法状态。
+  \item 用当前关系代替历史关系，导致多次调度无法保存。
+  \item 把“至多一个活动中”只写在文字里，却不给活动关系位置。
+\end{itemize}
+\end{warnbox}
+
+\subsection*{相关考点}
+\IndexLink{dm-association}{DM-ASSOCIATION}；
+\IndexLink{dm-history}{DM-HISTORY}；
+\IndexLink{case-property-repair}{CASE-PROPERTY-REPAIR}。
+\end{compact}

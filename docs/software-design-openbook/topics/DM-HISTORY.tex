@@ -1,0 +1,67 @@
+\Topic{DM-HISTORY}{历史记录、快照与不变量}{dm-history}{P0}
+{2026 Lab §4.2--4.3；2026 课件 Chapter 9；开卷手册 p.25；2025 Lab3 补充}
+
+\begin{compact}
+\setlist{itemsep=0pt,topsep=2pt,parsep=0pt}
+\setlength{\parskip}{2pt}
+\titlespacing*{\subsection}{0pt}{5pt}{2pt}
+\begin{answerbox}{30 秒答案}
+当同一业务过程会多次发生，且每次的时间、参与者、状态或结果都需要查询时，应为每次发生建立记录类。当前状态可以由历史推导，不能用当前字段覆盖历史。
+\end{answerbox}
+
+\subsection*{必须建记录类的信号}
+\begin{itemize}
+  \item 同一对象会多次调度、多次执行或多次投诉。
+  \item 每次发生有独立开始、结束、参与者、内容或结果。
+  \item 需要按对象、人员、类别或时间段统计。
+  \item 需要审计、追踪、撤销或解释状态为何变化。
+\end{itemize}
+
+\subsection*{三种历史结构}
+\begin{uml}
+1. 多次发生
+   报修单 1 -- 0..* 调度记录
+   调度记录 1 -- 0..* 维修活动
+
+2. 当前与历史分开
+   报修单 1 -- 0..1 当前活动调度
+   报修单 1 -- 0..* 全部调度记录
+
+3. 历史快照
+   明细保存成交单价、当时费率或当时负责人
+   当前主数据变化不改写历史事实
+\end{uml}
+
+\subsection*{物业报修必须保留的事实}
+\begin{itemize}
+  \item 每次调度：调度时间、调度员、维修工、状态、对应报修单。
+  \item 每次维修活动：开始、结束、处理内容、参与工人、所属调度。
+  \item 每次投诉：投诉文字、状态、涉及人员、情况说明、处理结果。
+  \item 工人空闲、报修累计工时尽量由活动记录推导。
+\end{itemize}
+
+\subsection*{不变量写法}
+\begin{answerbox}{图旁必须补文字}
+一个报修单在同一时刻至多有一个“活动中”的调度记录。一次维修活动有且只有一次开始和结束记录。投诉关闭前，所有应提交情况说明的人员均已提交。
+\end{answerbox}
+
+\subsection*{2025 补充：物流记录类}
+上一年 Lab3 的可复用方法是：包裹经历多个运输阶段，
+因此用“运输任务”记录每段起止网点、车辆、时间和状态；
+当前位置由最近任务推导。该案例仅补充方法，不作为今年物业报修的答案模板。
+
+\subsection*{常见错误}
+\begin{warnbox}{当前状态不能代替历史}
+\begin{itemize}
+  \item 报修单只保存“当前工人”，重新调度后旧工人和旧记录消失。
+  \item 维修活动只保存完成时间，无法计算工时或支持多次处理。
+  \item 工人只保存“空闲”布尔值，无法解释为何空闲或统计工作时间。
+  \item 历史记录可被覆盖，导致投诉和评价无法追溯。
+\end{itemize}
+\end{warnbox}
+
+\subsection*{相关考点}
+\IndexLink{dm-multiplicity}{DM-MULTIPLICITY}；
+\IndexLink{dm-review}{DM-REVIEW}；
+\IndexLink{case-property-repair}{CASE-PROPERTY-REPAIR}。
+\end{compact}

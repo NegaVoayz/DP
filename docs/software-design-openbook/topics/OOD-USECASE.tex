@@ -1,0 +1,66 @@
+\Topic{OOD-USECASE}{用例与用户故事}{ood-usecase}{P0}
+{2026 课件 Chapter 6 pp.8--33；开卷手册 p.22；2026 模拟卷 A/B/C 卷}
+
+\begin{compact}
+\setlist{itemsep=0pt,topsep=2pt,parsep=0pt}
+\setlength{\parskip}{2pt}
+\titlespacing*{\subsection}{0pt}{5pt}{2pt}
+\begin{answerbox}{30 秒答案}
+用例描述外部参与者如何通过系统获得可观察的业务价值，是一组相关成功与失败场景的集合。用例名以动词开始，写参与者意图，不写按钮、窗口和内部算法。
+\end{answerbox}
+
+\subsection*{详述用例的必备部分}
+\begin{itemize}
+  \item 名称、系统范围、级别、主要参与者。
+  \item 涉众及其关注点、前置条件、成功保证。
+  \item 主要成功场景（MSS）、扩展或替代流程。
+  \item 特殊需求、技术与数据变体、频率、未决问题。
+\end{itemize}
+
+\subsection*{四条书写准则}
+\begin{enumerate}
+  \item \textbf{无 UI 约束}：写“标识自己的身份”，不写“在对话框中输入 ID”。
+  \item \textbf{简洁}：只保留实现业务价值所需的活动和响应。
+  \item \textbf{参与者视角}：说明谁获得什么可观察结果。
+  \item \textbf{黑盒}：不展开系统内部对象、数据库或服务调用。
+\end{enumerate}
+
+\subsection*{物业报修用例模板}
+\begin{answerbox}{处理报修}
+范围：物业报修系统。级别：用户目标。主参与者：业主或代录入的调度员。前置：报修人可被识别。成功保证：报修已登记并可被调度。
+\end{answerbox}
+\begin{enumerate}
+  \item 报修人描述故障，系统登记报修时间、内容、来源和报修人。
+  \item 调度员确定故障类别，系统推荐能处理该类的维修工。
+  \item 调度员选择工人并提交调度，系统建立活动调度并通知工人。
+  \item 工人开始并完成维修，系统记录每次活动的起止和处理内容。
+  \item 系统通知报修人评价，记录响应、态度和结果评分。
+\end{enumerate}
+扩展：2a 无匹配工人，保持待调度并提示；4a 一次无法完成，结束本次活动并允许继续安排；任意阶段不满意，进入投诉流程。
+
+\subsection*{用户故事速记}
+\begin{uml}
+As a ... / I want ... / so that ...
+3C：Card 卡片、Conversation 对话、Confirmation 确认
+INVEST：独立、可协商、有价值、可估计、小、可测试
+\end{uml}
+用户故事是较小的价值片段，细节通过对话澄清，用验收标准确认完成；不能代替完整用例流程。
+
+\noindent include 从基础用例指向复用行为；extend 从条件扩展指向基础用例。
+文本中有异常分支，不代表一定要另画扩展用例。
+
+\subsection*{常见错误}
+\begin{warnbox}{用例不是操作说明书}
+\begin{itemize}
+  \item 写“点击蓝色按钮”“打开新窗口”等 UI 细节。
+  \item 把数据库写入、类方法调用或算法步骤放进 MSS。
+  \item 把系统本身写成用户故事角色，忽略获得价值的人。
+  \item 前置条件把系统本应处理的错误全部排除。
+\end{itemize}
+\end{warnbox}
+
+\subsection*{相关考点}
+\IndexLink{ood-ssd}{OOD-SSD}；
+\IndexLink{ood-contract}{OOD-CONTRACT}；
+\IndexLink{dm-scope}{DM-SCOPE}。
+\end{compact}

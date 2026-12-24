@@ -1,0 +1,72 @@
+\Topic{DM-CONCEPT-CLASS}{概念类识别}{dm-concept-class}{P0}
+{2026 课件 Chapter 9 pp.7--18；2026 Lab §4；开卷手册 p.23}
+
+\begin{compact}
+\setlist{itemsep=0pt,topsep=2pt,parsep=0pt}
+\setlength{\parskip}{2pt}
+\titlespacing*{\subsection}{0pt}{5pt}{2pt}
+\begin{answerbox}{30 秒答案}
+概念类是业务中值得独立讨论的概念，不是“每个名词一个类”。优先保留具有独立身份、生命周期、历史、业务规则或重要关系的概念；纯数据值作属性或值对象，技术实现排除。
+\end{answerbox}
+
+\subsection*{三条寻找策略}
+\begin{enumerate}
+  \item \textbf{重用已有模型}：借用成熟分析模型，再按本题需求裁剪。
+  \item \textbf{使用分类列表}：交易、交易明细、产品/服务、角色、地点、事件、物理对象、描述、容器、记录、外部系统。
+  \item \textbf{名词短语分析}：从用例和需求描述中列候选，再逐项分类和筛选。
+\end{enumerate}
+
+\subsection*{保留为概念类的信号}
+\begin{itemize}
+  \item 实例可被单独识别，身份不随属性变化而改变。
+  \item 有独立生命周期，或需要保留多次发生的历史。
+  \item 参与重要业务关系，承担状态转换或业务规则。
+  \item 需要被查询、统计、审计或作为流程参与者。
+\end{itemize}
+
+\subsection*{候选分类速查}
+\begin{uml}
+报修单 / 调度记录 / 维修活动 / 投诉 / 评价
+  -> 有身份、有历史、支持流程，保留为概念类
+
+故障类别 / 维修工 / 调度员 / 业主
+  -> 业务角色或被管理的概念，保留为概念类
+
+金额 / 地址 / 电话 / 评分
+  -> 可作值对象；简单且无独立行为时也可作属性
+
+报修来源“微信/电话”
+  -> 若只是枚举值，作属性；若来源有独立规则再考虑建类
+\end{uml}
+
+\subsection*{类、值对象、属性、外部系统的取舍}
+\begin{itemize}
+  \item \textbf{概念类}：报修单、调度记录、维修活动、投诉。
+  \item \textbf{值对象}：金额、时间段、地址；按值相等，重点是可拆分或带校验。
+  \item \textbf{属性}：数量、故障内容、评分、简单状态枚举。
+  \item \textbf{外部系统}：只画系统边界和依赖，不展开对方内部对象。
+\end{itemize}
+
+\subsection*{物业报修最小结构}
+\begin{uml}
+报修单 "1" -- "0..*" 调度记录 : 经历
+调度记录 "1" -- "0..*" 维修活动 : 分解为
+报修单 "1" -- "0..*" 投诉 : 收到
+维修工 "0..*" -- "0..*" 故障类别 : 能处理
+\end{uml}
+
+\subsection*{常见错误}
+\begin{warnbox}{不要把名词扫描当建模}
+\begin{itemize}
+  \item 见到“单”“记录”就建类，却不说明身份、历史或查询理由。
+  \item 把报修人、维修工、调度员的重复信息各复制一份，破坏一致性。
+  \item 把 Controller、Repository、JSON、数据库表画进领域模型。
+  \item 忽略描述类：同款商品或故障类型的共用信息不应复制到每个实例。
+\end{itemize}
+\end{warnbox}
+
+\subsection*{相关考点}
+\IndexLink{dm-scope}{DM-SCOPE}；
+\IndexLink{dm-attributes}{DM-ATTRIBUTES}；
+\IndexLink{dm-association}{DM-ASSOCIATION}。
+\end{compact}

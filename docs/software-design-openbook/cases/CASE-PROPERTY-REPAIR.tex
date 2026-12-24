@@ -1,0 +1,198 @@
+\Topic{CASE-PROPERTY-REPAIR}{物业报修领域模型案例}{case-property-repair}{P0}
+{2026 lab-ooad §3--5；2026 课件 Chapter 9/10/11/17；开卷手册与模拟卷}
+
+\begin{compact}
+\setlist{itemsep=0pt,topsep=2pt,parsep=0pt}
+\setlength{\parskip}{2pt}
+\titlespacing*{\subsection}{0pt}{5pt}{2pt}
+\begin{answerbox}{案例主线}
+模型必须支持：报修登记、按故障类别推荐工人、多次调度、
+多次维修活动、投诉闭环、评价，以及当前调度、工人空闲和工时统计。
+核心不是类多，而是每次发生都能被记录、查询和约束。
+\end{answerbox}
+
+\subsection*{业务事实 -> 建模动作}
+\begin{itemize}
+  \item 录入报修 $\rightarrow$ 报修单保存时间、内容、来源、报修人、状态。
+  \item 调度员分派工人 $\rightarrow$ 调度记录关联报修单、调度员、维修工。
+  \item 多次调度 $\rightarrow$ 报修单一对多调度历史；当前活动调度单独表达为 $0..1$。
+  \item 多次维修 $\rightarrow$ 调度记录一对多维修活动，每次记录开始、结束和内容。
+  \item 工人擅长类别 $\rightarrow$ 维修工与故障类别多对多“能处理”。
+  \item 投诉 $\rightarrow$ 报修单一对多投诉；投诉关联参与人员和情况说明。
+  \item 评价 $\rightarrow$ 响应及时度、服务态度、结果满意度，各 $1$--$5$ 分。
+\end{itemize}
+
+\subsection*{概念类清单}
+\begin{uml}
+报修单 RepairOrder
+  报修时间、故障内容、报修来源、状态
+
+故障类别 FaultCategory
+  类别名称、说明
+
+业主 Owner / 报修人 Reporter
+  联系方式等必要信息
+
+维修工 Worker
+  工人身份、可处理类别
+
+调度员 Dispatcher / 物业经理 Manager
+  人员身份与角色
+
+调度记录 Dispatch
+  调度时间、状态、调度员、维修工
+
+维修活动 MaintenanceActivity
+  开始时间、结束时间、处理内容
+
+投诉 Complaint
+  投诉文字、状态、处理情况
+
+情况说明 Statement
+  提交人、说明内容、提交时间
+
+评价 Review
+  响应、态度、结果评分
+\end{uml}
+
+\subsection*{核心 UML 骨架}
+\begin{uml}
+报修单 "1" -- "0..*" 调度记录 : 经历
+报修单 "1" -- "0..1" 当前活动调度
+调度员 "1" -- "0..*" 调度记录 : 执行
+维修工 "1" -- "0..*" 调度记录 : 承接
+故障类别 "1" -- "0..*" 报修单 : 分类
+维修工 "0..*" -- "0..*" 故障类别 : 能处理
+调度记录 "1" -- "0..*" 维修活动 : 分解为
+维修工 "1" -- "0..*" 维修活动 : 执行
+报修单 "1" -- "0..*" 投诉 : 收到
+投诉 "1" -- "0..*" 情况说明 : 要求
+报修单 "1" -- "0..1" 评价 : 获得
+\end{uml}
+
+\clearpage
+\section*{物业报修：流程、不变量与操作契约}
+\markboth{CASE-PROPERTY-REPAIR 物业报修：流程与约束}{CASE-PROPERTY-REPAIR 物业报修：流程与约束}
+
+\subsection*{多次调度}
+\begin{enumerate}
+  \item 报修单保持相同身份，旧调度记录不删除。
+  \item 原活动调度结束，解除其“当前活动”关系。
+  \item 创建新调度记录，关联报修单、调度员和新维修工。
+  \item 新调度成为唯一活动调度，原调度进入历史。
+\end{enumerate}
+不变量：同一报修单在同一时刻至多有一个活动调度。
+
+\subsection*{多次维修活动与工时}
+\begin{itemize}
+  \item 一次调度可包含多次维修活动，活动各自记录开始和结束。
+  \item 报修累计工时由该报修全部有效活动的结束减开始求和。
+  \item 工人时间段工时由该工人在区间内的活动记录汇总。
+  \item 工人是否空闲由当前活动调度和未结束活动推导，必要时保留便捷字段。
+\end{itemize}
+
+\subsection*{投诉闭环}
+\begin{enumerate}
+  \item 报修人可对同一报修发起多次投诉。
+  \item 截至投诉发起时，参与处理的维修工和该报修调度员收到投诉。
+  \item 每位应说明人员提交情况说明，记录提交人和时间。
+  \item 物业经理在全部应说明者提交后处理投诉，记录处理情况并关闭。
+\end{enumerate}
+不变量：投诉关闭前，所有应提交情况说明的人员均已提交；关闭后处理结果和说明仍可查询。
+
+\subsection*{操作契约：assignWorker}
+\begin{answerbox}{assignWorker(repairId, workerId)}
+交叉引用：处理报修，调度员提交派工。
+前置：报修存在且可调度；工人存在且能处理该故障类别；
+报修当前无活动调度。后置：创建了调度记录 d；
+d 已关联该报修、当前调度员和该工人；
+d 的调度时间和初始状态已记录；报修当前活动调度已指向 d。
+失败：未创建 d，原调度历史、当前活动调度和报修状态均不变。
+\end{answerbox}
+
+\subsection*{操作契约：finishActivity}
+\begin{answerbox}{finishActivity(activityId, result)}
+前置：活动存在且正在进行。后置：活动结束时间已记录；
+处理内容已保存；活动已关联实际完成工作的工人；
+若该调度已无未结束活动，则调度状态已更新。
+失败：不存在或已结束时，原活动数据不变。
+\end{answerbox}
+
+\subsection*{操作契约：closeComplaint}
+\begin{answerbox}{closeComplaint(complaintId, handling)}
+前置：投诉存在且待处理；所有应提交情况说明的人员均已提交。
+后置：投诉处理情况已记录；投诉状态已变为已关闭；
+关闭人和关闭时间已记录。失败：缺少任一情况说明时，
+投诉保持待处理且不记录关闭结果。
+\end{answerbox}
+
+\subsection*{易错点}
+\begin{warnbox}{这张图最容易漏的地方}
+\begin{itemize}
+  \item 只有报修单与工人，没有调度记录，无法支持多次派工。
+  \item 只有调度没有维修活动，无法支持多次处理和工时统计。
+  \item 投诉没有参与人员和情况说明，无法验证关闭条件。
+  \item 只画当前调度，不保留历史，无法回答调度过程。
+\end{itemize}
+\end{warnbox}
+
+\clearpage
+\section*{物业报修：三场景验证与答题清单}
+\markboth{CASE-PROPERTY-REPAIR 物业报修：验证与清单}{CASE-PROPERTY-REPAIR 物业报修：验证与清单}
+
+\subsection*{场景 A：故障类别判断错误后重新调度}
+\begin{answerbox}{验证链}
+需求：第一次派工发现工种不匹配，需要重新派另一名工人。
+模型路径：报修单 $\rightarrow$ 调度历史 $\rightarrow$ 旧调度
+$\rightarrow$ 当前活动调度 $\rightarrow$ 新调度。
+状态变化：旧调度结束并保留，新调度创建并成为活动。
+关键查询：该报修经历哪些工人、每次调度时间和状态。
+缺少记录类则只能看到当前工人，历史丢失。
+\end{answerbox}
+
+\subsection*{场景 B：复杂故障分多次维修}
+\begin{answerbox}{验证链}
+需求：同一调度下工人多次到现场处理，可能跨越数天。
+模型路径：调度记录 $\rightarrow$ 维修活动集合 $\rightarrow$ 每次开始/结束/内容。
+关键查询：报修累计工时、工人某时间段工时、当前是否有未结束活动。
+不变量：每次活动独立开始和结束；未结束活动不能计入已完成工时。
+缺少活动记录则无法统计工作量。
+\end{answerbox}
+
+\subsection*{场景 C：不满意后多次投诉}
+\begin{answerbox}{验证链}
+需求：报修人可多次投诉，每次涉及当时参与的工人和调度员。
+模型路径：报修单 $\rightarrow$ 投诉集合 $\rightarrow$ 应说明人员
+$\rightarrow$ 情况说明 $\rightarrow$ 处理结果。
+状态变化：待说明 $\rightarrow$ 待处理 $\rightarrow$ 已关闭。
+关键查询：谁尚未提交说明、投诉处理结果。
+缺少情况说明则无法证明关闭条件成立。
+\end{answerbox}
+
+\subsection*{查询能力对照}
+\begin{itemize}
+  \item 报修状态与调度过程：报修单 + 全部调度记录 + 维修活动。
+  \item 工人当前任务与投诉：当前调度 + 未完成活动 + 涉及该工人的投诉。
+  \item 当前活动调度：报修单的 $0..1$ 活动关系，或由状态为活动的记录推导。
+  \item 工人是否空闲：是否存在当前活动调度或未结束维修活动。
+  \item 报修工时：该报修全部维修活动的有效时长之和。
+  \item 工人时间段工时：该工人在区间内维修活动的有效时长之和。
+\end{itemize}
+
+\subsection*{考场答题清单}
+\begin{enumerate}
+  \item 先写系统边界：只做报修处理，不混入日常巡检。
+  \item 列业务事实，再确定概念类；不要从类名反推需求。
+  \item 画类、属性、关联和两端多重性，关联使用业务术语。
+  \item 多次发生的过程用记录类，当前状态与历史分开表达。
+  \item 在图旁写不变量：至多一个活动调度、关闭前说明齐全等。
+  \item 选三个场景验证查询、状态变化和约束，不只说“模型合理”。
+\end{enumerate}
+
+\subsection*{相关考点}
+\IndexLink{dm-scope}{DM-SCOPE}；
+\IndexLink{dm-history}{DM-HISTORY}；
+\IndexLink{dm-review}{DM-REVIEW}；
+\IndexLink{ood-contract}{OOD-CONTRACT}；
+\IndexLink{ood-grasp}{OOD-GRASP}。
+\end{compact}

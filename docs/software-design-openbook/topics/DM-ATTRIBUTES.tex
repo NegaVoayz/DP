@@ -1,0 +1,77 @@
+\Topic{DM-ATTRIBUTES}{属性、值对象与类}{dm-attributes}{P0}
+{2026 课件 Chapter 9 pp.31--38；开卷手册 p.23；2025 设计方法仅作补充}
+
+\begin{compact}
+\setlist{itemsep=0pt,topsep=2pt,parsep=0pt}
+\setlength{\parskip}{2pt}
+\titlespacing*{\subsection}{0pt}{5pt}{2pt}
+\begin{answerbox}{30 秒答案}
+属性是概念类的逻辑数据。不要把概念关系塞进属性，也不要给每个基本值都建类；能独立表达业务含义、可拆分或带校验的值可建模为值对象。
+\end{answerbox}
+
+\subsection*{三个判断}
+\begin{enumerate}
+  \item 它是否只是描述某个对象的简单数据？是则作属性。
+  \item 它是否有结构、校验、运算或业务含义，值得统一复用？是则作值对象。
+  \item 它是否有独立身份、生命周期、历史或关系？是则作概念类，并用关联连接。
+\end{enumerate}
+
+\subsection*{典型例子}
+\begin{uml}
+数量、故障内容、评分、简单状态
+  -> 属性
+
+金额（数值 + 币种）、时间段、地址、电话
+  -> 值对象；有解析、校验或组合语义时尤其适合
+
+报修单、调度记录、维修活动、投诉
+  -> 概念类；不能降为一个字符串属性
+
+报修单与维修工、调度记录与维修活动
+  -> 关联；不能写成 workerId、dispatchId 之类外键属性
+\end{uml}
+
+\subsection*{何时扩充基本数据类型}
+\begin{itemize}
+  \item 可以拆成有意义的部分，如地址、人名、电话号码。
+  \item 有相关操作，如解析、格式化、校验或单位换算。
+  \item 多个类重复使用，需要统一含义，如金额、时间段。
+\end{itemize}
+
+\subsection*{领域模型属性规范}
+\begin{itemize}
+  \item 使用业务术语和逻辑数据名称，不暴露存储方式。
+  \item 不用属性表示概念类之间的关系，不画数据库外键。
+  \item 可推导数据可标为导出属性；是否保留便捷字段要说明理由。
+  \item 只保留支持当前场景的属性和值对象，避免提前设计全部字段。
+\end{itemize}
+
+\subsection*{最小示例}
+\begin{uml}
+class 维修活动 {
+  开始时间
+  结束时间
+  处理内容
+}
+class 时间段 {
+  开始
+  结束
+}
+维修活动 ..> 时间段 : 使用
+\end{uml}
+
+\subsection*{常见错误}
+\begin{warnbox}{属性与类混淆}
+\begin{itemize}
+  \item 把“当前调度”写成报修单的属性，导致无法保留调度历史。
+  \item 把地址永远当字符串，忽略其结构和校验规则。
+  \item 把金额永远当 double，忽略币种、精度和运算规则。
+  \item 把属性名当成数据库字段设计，而不是业务概念表达。
+\end{itemize}
+\end{warnbox}
+
+\subsection*{相关考点}
+\IndexLink{dm-concept-class}{DM-CONCEPT-CLASS}；
+\IndexLink{dm-association}{DM-ASSOCIATION}；
+\IndexLink{dm-history}{DM-HISTORY}。
+\end{compact}

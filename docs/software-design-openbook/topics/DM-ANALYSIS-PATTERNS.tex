@@ -1,0 +1,69 @@
+\Topic{DM-ANALYSIS-PATTERNS}{可复用分析模式}{dm-analysis-patterns}{P1}
+{2026 课件 Chapter 9 pp.45--50；开卷手册 p.25}
+
+\begin{compact}
+\setlist{itemsep=0pt,topsep=2pt,parsep=0pt}
+\setlength{\parskip}{2pt}
+\titlespacing*{\subsection}{0pt}{5pt}{2pt}
+\begin{answerbox}{30 秒答案}
+分析模式是领域建模中可复用的概念结构，解决“谁对谁负责”“价值如何转移”等领域问题；设计模式解决技术实现问题。借用时要按当前需求裁剪，不能整图硬套。
+\end{answerbox}
+
+\subsection*{常用分析模式}
+\begin{itemize}
+  \item \textbf{Party 当事人}：把个人与组织的共同概念抽出来，供合同、投诉、评价等引用。
+  \item \textbf{Accountability 责任关系}：当“谁对谁负责”需要有效期、条款或状态时，把关系提升为类。
+  \item \textbf{Account / Entry / Transaction}：账户汇总余额，分录记录一侧增减，交易把同一次业务的分录联系起来。
+  \item \textbf{描述类}：把一类事物的共用说明与具体实例分开，避免重复和实例消失后信息丢失。
+  \item \textbf{观测与测量}：把时间点上的测量值作为记录，支持趋势和统计。
+  \item \textbf{计划}：把计划本身与执行结果分开，支持变更和实际值比较。
+\end{itemize}
+
+\subsection*{结构与适用信号}
+\begin{uml}
+Person       Company
+    \         /
+     Party
+
+Accountability -- commissioner --> Party
+Accountability -- responsible --> Party
+
+Account "1" -- "0..*" Entry
+Transaction "1" -- "2" Entry
+\end{uml}
+
+\subsection*{Account / Transaction 例子}
+顾客付款 500 元：个人账户分录 $-500$，商场账户分录 $+500$；
+同一次 Transaction 联系两笔 Entry。车间领 5 桶漆：
+公共仓库 $-5$，现场仓库 $+5$。
+
+\subsection*{迁移到物业报修}
+\begin{itemize}
+  \item 人、组织、角色需要统一时可用 Party；本题也可直接使用业主、维修工、调度员、物业经理。
+  \item 投诉涉及“参与工人”和“调度员”时，用人员关联或情况说明记录表达，不把姓名复制到投诉文字中。
+  \item 多次调度、多次维修更适合记录类方法，不要为了套分析模式增加无用类。
+\end{itemize}
+
+\subsection*{借用模式的检查}
+\begin{enumerate}
+  \item 题目是否真的需要该模式表达的概念？
+  \item 是否有身份、历史、角色或业务规则需要独立保存？
+  \item 类名是否使用当前领域的统一语言？
+  \item 是否能用更简单的类、关联或属性表达？
+\end{enumerate}
+
+\subsection*{常见错误}
+\begin{warnbox}{分析模式不是答题装饰}
+\begin{itemize}
+  \item 只写模式名，不说明本题为什么需要它。
+  \item 把 Party、Account 等英文类名原样搬入不相干领域。
+  \item 为了“复用”保留大量本题不需要的角色和关联。
+  \item 把分析模式与 GoF 设计模式混为一谈。
+\end{itemize}
+\end{warnbox}
+
+\subsection*{相关考点}
+\IndexLink{dm-concept-class}{DM-CONCEPT-CLASS}；
+\IndexLink{dm-association}{DM-ASSOCIATION}；
+\IndexLink{dm-history}{DM-HISTORY}。
+\end{compact}

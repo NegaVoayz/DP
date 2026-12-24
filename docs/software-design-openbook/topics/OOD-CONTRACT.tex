@@ -1,0 +1,63 @@
+\Topic{OOD-CONTRACT}{操作契约}{ood-contract}{P0}
+{2026 课件 Chapter 11 pp.9--19；开卷手册 p.27；2026 模拟卷 A/B/C 卷}
+
+\begin{compact}
+\setlist{itemsep=0pt,topsep=2pt,parsep=0pt}
+\setlength{\parskip}{2pt}
+\titlespacing*{\subsection}{0pt}{5pt}{2pt}
+\begin{answerbox}{30 秒答案}
+操作契约用前置条件和后置条件说明一个系统操作执行前后领域模型的状态。只对复杂、结果不明显或容易遗漏的操作编写，不是每条 SSD 消息都必须写。
+\end{answerbox}
+
+\subsection*{四部分模板}
+\begin{enumerate}
+  \item \textbf{操作}：名称、参数和必要类型。
+  \item \textbf{交叉引用}：对应用例及场景步骤。
+  \item \textbf{前置条件}：执行前必须成立的重要假设。
+  \item \textbf{后置条件}：执行成功后已经发生的可观察结果。
+\end{enumerate}
+
+\subsection*{后置条件三类}
+\begin{uml}
+实例：创建或删除了哪些领域对象
+属性：哪些属性被初始化、修改或保持
+关联：形成了或解除了哪些对象关联
+\end{uml}
+后置条件使用过去时，如“创建了调度记录”“解除了原活动关系”。它描述结果事实，不描述调用顺序、SQL 或算法。
+
+\subsection*{物业报修：assignWorker 示例}
+\begin{answerbox}{assignWorker(repairId, workerId)}
+交叉引用：处理报修，调度员提交派工。
+前置：报修存在且待调度；工人存在且能处理该报修故障类别；
+该报修当前没有活动调度。成功：创建了调度记录 d；
+d 关联该报修、调度员和工人；d 的调度时间与初始状态已记录；
+该报修当前活动调度已指向 d。失败：未创建调度记录，
+原活动调度和报修状态不变。
+\end{answerbox}
+
+\subsection*{多次调度的契约要点}
+\begin{itemize}
+  \item 若允许重新调度，前置不能排除“存在旧调度”，只排除“存在活动调度”。
+  \item 后置要说明旧活动关系已解除、旧记录仍保留。
+  \item 新调度成为活动调度，历史调度数量增加。
+\end{itemize}
+
+\subsection*{何时需要失败保证}
+当操作可能因无效输入、状态冲突或资源不足而失败时，明确“未创建、未修改、未解除关联”。失败保证能暴露部分完成和脏状态风险。
+
+\subsection*{常见错误}
+\begin{warnbox}{契约不是实现伪代码}
+\begin{itemize}
+  \item 写“先查数据库，再 insert，最后 commit”。
+  \item 只写“创建对象”，漏掉它与哪些对象关联。
+  \item 把需要处理的错误全部写成前置条件。
+  \item 后置条件用将来时或命令式，没有表达已发生事实。
+  \item 契约中的类名、属性名在领域模型中不存在。
+\end{itemize}
+\end{warnbox}
+
+\subsection*{相关考点}
+\IndexLink{ood-ssd}{OOD-SSD}；
+\IndexLink{dm-history}{DM-HISTORY}；
+\IndexLink{ood-responsibility}{OOD-RESPONSIBILITY}。
+\end{compact}

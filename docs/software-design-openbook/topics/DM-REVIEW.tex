@@ -1,0 +1,67 @@
+\Topic{DM-REVIEW}{领域模型审图与场景验证}{dm-review}{P0}
+{2026 Lab §4.4、§5；2026 课件 Chapter 9；开卷手册 pp.23--27；2026 模拟卷}
+
+\begin{compact}
+\setlist{itemsep=0pt,topsep=2pt,parsep=0pt}
+\setlength{\parskip}{2pt}
+\titlespacing*{\subsection}{0pt}{5pt}{2pt}
+\begin{answerbox}{30 秒答案}
+审图不是看“类画得够不够多”，而是逐项证明模型能支持需求中的流程、查询、统计和约束。每个问题要定位到类、关联、多重性、历史记录或文字不变量。
+\end{answerbox}
+
+\subsection*{八项审图清单}
+\begin{enumerate}
+  \item \textbf{范围}：类名和关系是否都来自当前系统边界。
+  \item \textbf{概念}：关键业务概念是否遗漏，技术对象是否误入。
+  \item \textbf{属性}：是否把关系、历史或独立概念压成属性。
+  \item \textbf{关联}：是否只画重要且需要记忆的业务联系。
+  \item \textbf{多重性}：两端数字是否符合当前、历史和空对象语境。
+  \item \textbf{记录}：多次发生的过程是否有独立记录类。
+  \item \textbf{不变量}：图中无法表达的“至多、至少、唯一、关闭前”是否写明。
+  \item \textbf{可验证性}：能否用具体场景找到关键信息并走完状态变化。
+\end{enumerate}
+
+\subsection*{场景验证模板}
+\begin{answerbox}{每个场景写六句}
+需求是什么；涉及哪些类和关联；如何从模型查到关键信息；状态如何变化；体现什么不变量；缺少哪个类或关联会导致什么失败。
+\end{answerbox}
+
+\subsection*{物业报修三个必验场景}
+\begin{uml}
+场景 A：多次调度
+  旧调度保留历史 -> 旧调度结束 -> 新调度成为活动
+  验证：同一报修单 0..* 调度历史 + 0..1 当前活动调度
+
+场景 B：多次维修与工时
+  一次调度含多次维修活动 -> 各自开始/结束
+  验证：报修工时与工人时间段工时均可汇总
+
+场景 C：投诉闭环
+  同一报修可多次投诉 -> 相关人员提交说明
+  验证：全部应说明者提交后，投诉才能处理关闭
+\end{uml}
+
+\subsection*{审图缺陷 -> 修复}
+\begin{itemize}
+  \item 只有“当前工人” $\rightarrow$ 增加调度记录，保留每次工人和状态。
+  \item 维修活动没有开始时间 $\rightarrow$ 无法计算工时，补起止时间。
+  \item 投诉只关联报修单 $\rightarrow$ 补参与人员、情况说明和处理结果。
+  \item 多对多没有记录类 $\rightarrow$ 补 Enrollment、Dispatch 等业务记录。
+  \item 数字写 $1..*$ 但允许空单 $\rightarrow$ 按流程改为 $0..*$。
+\end{itemize}
+
+\subsection*{常见错误}
+\begin{warnbox}{验证要落到模型元素}
+\begin{itemize}
+  \item 只说“模型合理”，不指出类、关联或多重性证据。
+  \item 只验证正常流程，不验证多次发生、失败和扩展流程。
+  \item 把查询能力写成算法，却没有说明所需历史存在哪里。
+  \item 忽略不变量，导致图能画出两个活动调度。
+\end{itemize}
+\end{warnbox}
+
+\subsection*{相关考点}
+\IndexLink{dm-history}{DM-HISTORY}；
+\IndexLink{ood-contract}{OOD-CONTRACT}；
+\IndexLink{case-property-repair}{CASE-PROPERTY-REPAIR}。
+\end{compact}

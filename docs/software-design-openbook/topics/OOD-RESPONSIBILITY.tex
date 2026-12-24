@@ -1,0 +1,73 @@
+\Topic{OOD-RESPONSIBILITY}{从系统操作到对象协作}{ood-responsibility}{P0}
+{2026 课件 Chapter 17；开卷手册 p.28；2026 模拟卷职责题}
+
+\begin{compact}
+\setlist{itemsep=0pt,topsep=2pt,parsep=0pt}
+\setlength{\parskip}{2pt}
+\titlespacing*{\subsection}{0pt}{5pt}{2pt}
+\begin{answerbox}{30 秒答案}
+职责驱动设计先确定系统事件由谁接收，再沿交互逐次分配给掌握信息的对象。消息接收者需要相应方法，长期访问关系进入设计类图，临时参数只形成使用依赖。
+\end{answerbox}
+
+\subsection*{四步推导}
+\begin{enumerate}
+  \item 从 SSD 取一个系统操作，明确输入、输出和契约结果。
+  \item 选择控制器或根对象接收事件，避免 UI 承担业务规则。
+  \item 画对象交互：每次消息发给能完成下一步职责的对象。
+  \item 从消息反推设计类的方法、引用和必要可见性。
+\end{enumerate}
+
+\subsection*{物业报修：assignWorker 协作}
+\begin{uml}
+RepairController.assignWorker(repairId, workerId)
+  -> RepairRepository.find(repairId)
+  -> WorkerRepository.find(workerId)
+  -> repair.assign(dispatcher, worker)
+       -> checkNoActiveDispatch()
+       -> create Dispatch(dispatcher, worker)
+       -> addDispatch(d)
+
+结果：契约中的新调度、人员关联和活动关系均被落实
+\end{uml}
+
+\subsection*{谁负责什么}
+\begin{itemize}
+  \item \textbf{Controller}：接收请求、转换输入、协调用例、返回结果。
+  \item \textbf{Repair}：维护报修身份与调度历史，检查活动调度不变量。
+  \item \textbf{Worker}：维护能处理的故障类别和个人信息。
+  \item \textbf{Dispatch}：记录一次调度的时间、参与人、状态和活动。
+  \item \textbf{MaintenanceActivity}：记录一次维修的起止、内容和参与人。
+\end{itemize}
+
+\subsection*{领域模型与设计类图的区别}
+\begin{uml}
+领域模型：概念类、属性、关联、多重性；没有方法
+设计类图：软件类、方法签名、类型、可见性、引用和接口
+\end{uml}
+领域名词不会机械地一一变成程序类；同一概念可能由领域对象、应用服务和技术适配器共同实现。
+
+\subsection*{交互图检查}
+\begin{itemize}
+  \item 每个消息接收者是否有相应职责和方法？
+  \item 是否把业务计算交给没有信息的对象？
+  \item 是否出现跨层直通方法或控制器过载？
+  \item 长期持有引用是否对应设计类图中的关联或依赖？
+  \item 状态变化后是否满足操作契约和不变量？
+\end{itemize}
+
+\subsection*{常见错误}
+\begin{warnbox}{有交互图不等于有好设计}
+\begin{itemize}
+  \item 把领域模型直接抄成设计类图，不补方法和类型。
+  \item 所有对象都访问 Repository，业务规则散落在控制器。
+  \item 用临时参数代替长期关系，导致后续协作者无法获得。
+  \item 忽略失败路径，只画成功调用。
+\end{itemize}
+\end{warnbox}
+
+\subsection*{相关考点}
+\IndexLink{ood-grasp}{OOD-GRASP}；
+\IndexLink{ood-contract}{OOD-CONTRACT}；
+\IndexLink{solid-srp}{SOLID-SRP}；
+\IndexLink{arch-layered}{ARCH-LAYERED}。
+\end{compact}

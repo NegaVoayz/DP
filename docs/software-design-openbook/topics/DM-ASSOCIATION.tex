@@ -1,0 +1,66 @@
+\Topic{DM-ASSOCIATION}{关联、角色与关系记录}{dm-association}{P0}
+{2026 课件 Chapter 9 pp.19--29、38；开卷手册 pp.24--25}
+
+\begin{compact}
+\setlist{itemsep=0pt,topsep=2pt,parsep=0pt}
+\setlength{\parskip}{2pt}
+\titlespacing*{\subsection}{0pt}{5pt}{2pt}
+\begin{answerbox}{30 秒答案}
+关联是类之间有业务意义、值得持续记忆的连接。关联箭头只说明名称阅读方向，不表示依赖、调用或字段导航；角色说明两端在关系中承担的职责。
+\end{answerbox}
+
+\subsection*{画关联的顺序}
+\begin{enumerate}
+  \item 从场景中找出两个概念之间必须记住的业务联系。
+  \item 用“类名--动词短语--类名”命名，如“报修单--经历--调度记录”。
+  \item 需要时在两端写角色，如“报修人”“当前工人”。
+  \item 补两端多重性；数字的读法见 \IndexLink{dm-multiplicity}{DM-MULTIPLICITY}。
+  \item 若关系本身有时间、状态、结果或多次发生历史，提升为记录类。
+\end{enumerate}
+
+\subsection*{常见关联类型}
+\begin{uml}
+A 是 B 的交易或项目      报修单 -- 包含 --> 维修活动
+A 是 B 的组成部分        调度记录 -- 分解为 --> 维修活动
+A 描述 B                故障类别 -- 分类 --> 报修单
+A 参与 B 的角色          调度员 -- 执行 --> 调度记录
+A 与 B 有重要业务联系    维修工 -- 能处理 --> 故障类别
+\end{uml}
+
+\subsection*{关联还是关系记录类}
+\begin{itemize}
+  \item 只需表达持续联系：用普通关联。
+  \item 需要记录时间、状态、内容、结果，或同一对对象可多次发生：用记录类。
+  \item 多对多且需要查询某一侧历史：通常引入中间概念，避免把历史塞进属性。
+\end{itemize}
+
+\subsection*{最小示例}
+\begin{uml}
+报修单 "1" -- "0..*" 调度记录 : 经历
+调度员 "1" -- "0..*" 调度记录 : 执行
+维修工 "1" -- "0..*" 调度记录 : 承接
+
+航班 "*" -- "1" 机场 : 抵达
+航班 "*" -- "1" 机场 : 出发
+\end{uml}
+
+\subsection*{关系本身的属性}
+\begin{answerbox}{何时提升为类}
+若“借阅”“调度”“投诉说明”等关系需要独立记录发生时间、状态、处理内容或历史，就应把它建模为类。类名体现业务概念，图旁写明它为什么不能只作为一条线。
+\end{answerbox}
+
+\subsection*{常见错误}
+\begin{warnbox}{关联图不是依赖图}
+\begin{itemize}
+  \item 把关联箭头解释为 A 持有 B 的成员变量或 A 调用 B。
+  \item 为所有可能路径画线，造成视觉噪声和错误导航假设。
+  \item 同一对类只有一种关系，丢失“出发/到达”“调度员/维修工”等角色差异。
+  \item 用外键属性代替关联，或在关系需要历史时仍只画一条线。
+\end{itemize}
+\end{warnbox}
+
+\subsection*{相关考点}
+\IndexLink{dm-multiplicity}{DM-MULTIPLICITY}；
+\IndexLink{dm-history}{DM-HISTORY}；
+\IndexLink{dm-analysis-patterns}{DM-ANALYSIS-PATTERNS}。
+\end{compact}

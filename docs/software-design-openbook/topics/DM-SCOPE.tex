@@ -1,0 +1,62 @@
+\Topic{DM-SCOPE}{领域模型的范围与边界}{dm-scope}{P0}
+{2026 课件 Chapter 9 pp.3--6；2026 Lab §3--4；开卷手册 p.23}
+
+\begin{compact}
+\setlist{itemsep=0pt,topsep=2pt,parsep=0pt}
+\setlength{\parskip}{2pt}
+\titlespacing*{\subsection}{0pt}{5pt}{2pt}
+\begin{answerbox}{30 秒答案}
+领域模型是当前业务范围内的\textbf{概念类、概念类之间的关联、概念类属性}的可视化表示；
+它没有操作方法，也不是数据库表结构。建模前先写清系统边界和本次迭代要支持的场景，
+再用这些场景检查模型是否漏项。
+\end{answerbox}
+
+\subsection*{先划四条边界}
+\begin{itemize}
+  \item \textbf{系统边界}：本系统负责什么，外部人和系统只作为参与者或外部角色出现。
+  \item \textbf{业务边界}：当前迭代覆盖哪些业务流程。物业 Lab 本阶段只做报修处理，不把日常巡检画进来。
+  \item \textbf{概念边界}：保留业务人员使用、需要记住其状态和关系的概念；按钮、窗口、数据库连接属于实现。
+  \item \textbf{验证边界}：模型必须能回答正常流程、扩展流程和查询统计提出的问题。
+\end{itemize}
+
+\subsection*{范围声明模板}
+\begin{answerbox}{可直接改写}
+本系统负责【参与者的目标、核心业务过程、必要查询与统计】；
+不负责【明确排除的业务、外部硬件或第三方系统内部行为】。
+本次模型覆盖【具体场景】，暂不覆盖【后续迭代场景】。
+\end{answerbox}
+
+\subsection*{物业报修的范围示例}
+\begin{uml}
+范围内：
+  录入报修 -> 多次调度 -> 多次维修活动 -> 投诉处理 -> 评价
+  查询当前活动调度、工人空闲、报修工时、工人时间段工时
+
+范围外：
+  日常巡检、物资采购、真实支付、物业收费系统内部实现
+\end{uml}
+
+\subsection*{五个建模动作}
+\begin{enumerate}
+  \item 从用例和 Lab 扩展流程列出必须支持的业务事实。
+  \item 用领域术语写出系统目标、参与者和未决问题。
+  \item 找概念类，再补关联、多重性和必要属性。
+  \item 把查询与统计要求逐条映射到类、关联或可推导事实。
+  \item 选关键场景走查；模型答不出问题时再补类或关系。
+\end{enumerate}
+
+\subsection*{常见错误}
+\begin{warnbox}{范围不清比少画一个类更严重}
+\begin{itemize}
+  \item 把课程进度中的所有主题都塞进本次模型。
+  \item 把数据库表、API 参数或 UI 控件当作领域概念。
+  \item 只画类名，不说明模型要支持哪些查询和流程。
+  \item 用“当前状态”一个字段代替多次调度、多次维修的历史。
+\end{itemize}
+\end{warnbox}
+
+\subsection*{相关考点}
+\IndexLink{dm-concept-class}{DM-CONCEPT-CLASS}；
+\IndexLink{dm-review}{DM-REVIEW}；
+\IndexLink{case-property-repair}{CASE-PROPERTY-REPAIR}。
+\end{compact}

@@ -1,0 +1,70 @@
+\Topic{OOD-SSD}{系统顺序图 SSD}{ood-ssd}{P0}
+{2026 课件 Chapter 10 pp.5--10；开卷手册 p.26；2026 模拟卷 A/B/C 卷}
+
+\begin{compact}
+\setlist{itemsep=0pt,topsep=2pt,parsep=0pt}
+\setlength{\parskip}{2pt}
+\titlespacing*{\subsection}{0pt}{5pt}{2pt}
+\begin{answerbox}{30 秒答案}
+SSD 针对用例的一个场景，把系统作为黑盒，只画外部 Actor 与 System 之间的系统事件、输入、返回和顺序。它不展开领域对象协作。
+\end{answerbox}
+
+\subsection*{从用例到 SSD}
+\begin{enumerate}
+  \item 选一个具体场景，确定主要外部参与者。
+  \item 找触发系统响应的外部事件，不把系统内部步骤当作输入。
+  \item 用业务动词和参数命名系统操作。
+  \item 标出必要返回；重复事件用 loop，条件分支用 alt。
+  \item 为关键参数补类型、单位和业务含义。
+\end{enumerate}
+
+\subsection*{事件与操作}
+\begin{itemize}
+  \item \textbf{系统事件}：外部输入，例如调度员提交派工。
+  \item \textbf{系统操作}：系统为处理事件提供的服务，例如 assignWorker(...)。
+  \item 一次外部事件可能引起多个内部动作，但 SSD 仍只画一条跨边界消息。
+\end{itemize}
+
+\subsection*{物业报修 SSD 示例}
+\begin{uml}
+Actor 调度员 -> System: registerRepair(content, source, reporter)
+System --> Actor: repairId
+Actor -> System: recommendWorkers(repairId, categoryId)
+System --> Actor: workerList
+Actor -> System: assignWorker(repairId, workerId)
+System --> Actor: dispatchResult
+Actor -> System: startActivity(dispatchId)
+System --> Actor: activityId
+Actor -> System: finishActivity(activityId, result)
+System --> Actor: recorded
+\end{uml}
+
+\subsection*{绘图规范}
+\begin{itemize}
+  \item 时间向下；实线表示输入消息，虚线表示返回数据。
+  \item 参与者生命线在系统边界外，System 只有一条生命线。
+  \item loop 只框住反复发生的输入及其响应。
+  \item 操作名避免物理交互，如“扫码”可提升为 enterItem(...)。
+  \item 返回结果不是 Actor 发来的请求，不再画反向输入箭头。
+\end{itemize}
+
+\subsection*{SSD 与后续产物}
+用例场景 $\rightarrow$ SSD 系统操作 $\rightarrow$ 操作契约
+$\rightarrow$ 对象交互 $\rightarrow$ 设计类图。SSD 定边界和输入，
+契约定状态结果，交互图分配职责。
+
+\subsection*{常见错误}
+\begin{warnbox}{看到自消息就回到用例检查}
+\begin{itemize}
+  \item 画 System $\rightarrow$ System 的“计算”“写数据库”自消息，暴露内部实现。
+  \item 出现 Sale、DAO、Controller 等内部对象，已经画成设计顺序图。
+  \item 只写“提交”而没有参数，后续无法写契约。
+  \item 把一次业务效果拆成多个外部事件，允许出现半完成状态。
+\end{itemize}
+\end{warnbox}
+
+\subsection*{相关考点}
+\IndexLink{ood-usecase}{OOD-USECASE}；
+\IndexLink{ood-contract}{OOD-CONTRACT}；
+\IndexLink{ood-responsibility}{OOD-RESPONSIBILITY}。
+\end{compact}
