@@ -27,7 +27,7 @@
   \node[umlbox] (bs) at (5.8,0) {Square};
   \node[umlbox] (bt) at (5.8,-1.0) {Triangle};
   \draw[umldep] (bad) --
-    node[above,fill=white,inner sep=1pt]{switch(type)} (badshape);
+    node[below,pos=0.45,fill=white,inner sep=1pt]{switch(type)} (badshape);
   \draw[umlherit] (bc.west) -- (badshape.35);
   \draw[umlherit] (bs.west) -- (badshape.0);
   \draw[umlherit] (bt.west) -- (badshape.-35);
