@@ -13,14 +13,41 @@
 \end{enumerate}
 
 \subsection*{箭头与菱形}
-\begin{uml}
-泛化：Child |——> Base         实心三角，指向父类
-实现：Impl |– – –> Interface   虚线，空心三角
-依赖：A – – –> B               虚线，指向被依赖者
-关联：A —— B                   实线，可标角色和多重性
-聚合：A o—— B                 空心菱形在整体端
-组合：A *—— B                 实心菱形在整体端
-\end{uml}
+\begin{center}
+\begin{tikzpicture}[scale=0.9,transform shape]
+  \tikzset{relbox/.style={draw,rectangle,font=\ttfamily\scriptsize,
+    inner sep=3pt}}
+  \node[relbox] (c) at (0,2) {Child};
+  \node[relbox] (b) at (2.8,2) {Base};
+  \draw[umlherit] (c) -- (b);
+  \node[anchor=west,font=\scriptsize] at (0,2.45) {泛化};
+
+  \node[relbox] (i) at (6,2) {Impl};
+  \node[relbox] (it) at (8.8,2) {Interface};
+  \draw[umlrealize] (i) -- (it);
+  \node[anchor=west,font=\scriptsize] at (6,2.45) {实现};
+
+  \node[relbox] (a) at (0,0) {A};
+  \node[relbox] (d) at (2.8,0) {B};
+  \draw[umldep] (a) -- (d);
+  \node[anchor=west,font=\scriptsize] at (0,0.45) {依赖};
+
+  \node[relbox] (e) at (6,0) {A};
+  \node[relbox] (f) at (8.8,0) {B};
+  \draw[umlassoc] (e) -- (f);
+  \node[anchor=west,font=\scriptsize] at (6,0.45) {关联};
+
+  \node[relbox] (g) at (0,-2) {A};
+  \node[relbox] (h) at (2.8,-2) {B};
+  \draw[umlaggregate] (g) -- (h);
+  \node[anchor=west,font=\scriptsize] at (0,-1.55) {聚合};
+
+  \node[relbox] (j) at (6,-2) {A};
+  \node[relbox] (k) at (8.8,-2) {B};
+  \draw[umlcomposite] (j) -- (k);
+  \node[anchor=west,font=\scriptsize] at (6,-1.55) {组合};
+\end{tikzpicture}
+\end{center}
 
 \subsection*{多重性}
 \begin{center}

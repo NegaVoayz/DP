@@ -26,18 +26,30 @@ SSD 针对用例的一个场景，把系统作为黑盒，只画外部 Actor 与
 \end{itemize}
 
 \subsection*{物业报修 SSD 示例}
-\begin{uml}
-Actor 调度员 -> System: registerRepair(content, source, reporter)
-System --> Actor: repairId
-Actor -> System: recommendWorkers(repairId, categoryId)
-System --> Actor: workerList
-Actor -> System: assignWorker(repairId, workerId)
-System --> Actor: dispatchResult
-Actor -> System: startActivity(dispatchId)
-System --> Actor: activityId
-Actor -> System: finishActivity(activityId, result)
-System --> Actor: recorded
-\end{uml}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize]
+  \node[font=\small] (actor) at (0,0) {调度员};
+  \node[font=\small] (system) at (10,0) {System};
+  \draw[life] (actor) -- (0,-5.2);
+  \draw[life] (system) -- (10,-5.2);
+  \draw (10.12,-0.7) rectangle (10.32,-5.0);
+  \draw[msg] (0,-0.8) -- node[above,font=\tiny]{
+    registerRepair(content, source, reporter)} (10,-0.8);
+  \draw[ret] (10,-1.15) -- node[below,font=\tiny]{repairId} (0,-1.15);
+  \draw[msg] (0,-1.5) -- node[above,font=\tiny]{
+    recommendWorkers(repairId, categoryId)} (10,-1.5);
+  \draw[ret] (10,-1.85) -- node[below,font=\tiny]{workerList} (0,-1.85);
+  \draw[msg] (0,-2.2) -- node[above,font=\tiny]{
+    assignWorker(repairId, workerId)} (10,-2.2);
+  \draw[ret] (10,-2.55) -- node[below,font=\tiny]{dispatchResult} (0,-2.55);
+  \draw[msg] (0,-2.9) -- node[above,font=\tiny]{
+    startActivity(dispatchId)} (10,-2.9);
+  \draw[ret] (10,-3.25) -- node[below,font=\tiny]{activityId} (0,-3.25);
+  \draw[msg] (0,-3.6) -- node[above,font=\tiny]{
+    finishActivity(activityId, result)} (10,-3.6);
+  \draw[ret] (10,-3.95) -- node[below,font=\tiny]{recorded} (0,-3.95);
+\end{tikzpicture}
+\end{center}
 
 \subsection*{绘图规范}
 \begin{itemize}

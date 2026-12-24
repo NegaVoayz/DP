@@ -18,17 +18,21 @@
 \end{enumerate}
 
 \subsection*{物业报修：assignWorker 协作}
-\begin{uml}
-RepairController.assignWorker(repairId, workerId)
-  -> RepairRepository.find(repairId)
-  -> WorkerRepository.find(workerId)
-  -> repair.assign(dispatcher, worker)
-       -> checkNoActiveDispatch()
-       -> create Dispatch(dispatcher, worker)
-       -> addDispatch(d)
-
-结果：契约中的新调度、人员关联和活动关系均被落实
-\end{uml}
+\begin{center}
+\begin{tikzpicture}[font=\scriptsize,node distance=6mm]
+  \node[umlbox] (controller) at (0,0) {1 : RepairController};
+  \node[umlbox] (rr) at (4.2,0.45) {r : RepairRepository};
+  \node[umlbox] (wr) at (4.2,-0.45) {w : WorkerRepository};
+  \node[umlbox] (repair) at (8.4,0) {2 : Repair};
+  \node[umlbox] (dispatch) at (8.4,-1.10) {3 : Dispatch};
+  \draw[msg] (controller) -- node[above,font=\tiny]{find repair} (rr);
+  \draw[msg] (controller) -- node[below,font=\tiny]{find worker} (wr);
+  \draw[msg] (controller) --
+    node[above,font=\tiny]{assign(dispatcher, worker)} (repair);
+  \draw[msg] (repair) --
+    node[right,font=\tiny]{create; addDispatch} (dispatch);
+\end{tikzpicture}
+\end{center}
 
 \subsection*{谁负责什么}
 \begin{itemize}
@@ -40,10 +44,16 @@ RepairController.assignWorker(repairId, workerId)
 \end{itemize}
 
 \subsection*{领域模型与设计类图的区别}
-\begin{uml}
-领域模型：概念类、属性、关联、多重性；没有方法
-设计类图：软件类、方法签名、类型、可见性、引用和接口
-\end{uml}
+\begin{center}
+\begin{tikzpicture}[font=\scriptsize,node distance=6mm]
+  \node[umlclass,label={[anchor=north]领域模型}] (concept) at (0,0) {
+    Repair\nodepart{two}报修时间\\状态};
+  \node[umlclass3,label={[anchor=north]设计类图}] (design) at (6.4,0) {
+    Repair\nodepart{two}-id : RepairId\\-status : Status
+    \nodepart{three}+assign(d, w)\\+activeDispatch()};
+  \node[font=\tiny,anchor=north] at (0,-0.9) {关联与多重性};
+\end{tikzpicture}
+\end{center}
 领域名词不会机械地一一变成程序类；同一概念可能由领域对象、应用服务和技术适配器共同实现。
 
 \subsection*{交互图检查}

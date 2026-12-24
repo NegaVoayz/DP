@@ -19,13 +19,18 @@ GRASP 用信息专家、创建者、控制器等原则回答“谁来做”。�
 \end{itemize}
 
 \subsection*{职责类型}
-\begin{uml}
-Doing 行为职责：
-  执行计算、创建对象、控制协调其他对象
-
-Knowing 认知职责：
-  知道私有数据、相关对象、可导出或可计算的信息
-\end{uml}
+\begin{center}
+\begin{tikzpicture}[font=\scriptsize,node distance=5mm]
+  \node[umlclass3] (controller) {Controller\nodepart{two}
+    Doing：接收、协调\nodepart{three}Knowing：上下文};
+  \node[umlclass3,right=of controller] (repair) {Repair\nodepart{two}
+    Doing：检查、汇总\nodepart{three}Knowing：调度历史};
+  \node[umlclass3,right=of repair] (dispatch) {Dispatch\nodepart{two}
+    Doing：创建、记录\nodepart{three}Knowing：时间、人员};
+  \draw[msg] (controller) -- node[above,font=\tiny]{assign} (repair);
+  \draw[msg] (repair) -- node[above,font=\tiny]{create} (dispatch);
+\end{tikzpicture}
+\end{center}
 
 \subsection*{物业报修职责分配}
 \begin{itemize}
@@ -37,13 +42,19 @@ Knowing 认知职责：
 \end{itemize}
 
 \subsection*{控制器两种形式}
-\begin{uml}
-Facade Controller
-  代表整个系统；系统事件较少时使用
-
-Use Case Controller
-  一个用例的事件集中处理；事件多或跨子系统时使用
-\end{uml}
+\begin{center}
+\begin{tikzpicture}[font=\scriptsize,node distance=5mm]
+  \node[umlbox] (system) {System};
+  \node[umlbox,below left=of system] (facade) {Facade Controller};
+  \node[umlbox,below right=of system] (usecase) {Use Case Controller};
+  \node[umlbox,below=7mm of facade] (few) {事件较少：统一入口};
+  \node[umlbox,below=7mm of usecase] (many) {事件多：按用例划分};
+  \draw[umlassoc] (system) -- (facade);
+  \draw[umlassoc] (system) -- (usecase);
+  \draw[umlassoc] (facade) -- (few);
+  \draw[umlassoc] (usecase) -- (many);
+\end{tikzpicture}
+\end{center}
 
 \subsection*{低耦合与高内聚检查}
 \begin{enumerate}

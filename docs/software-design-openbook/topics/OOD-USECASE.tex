@@ -39,11 +39,34 @@
 扩展：2a 无匹配工人，保持待调度并提示；4a 一次无法完成，结束本次活动并允许继续安排；任意阶段不满意，进入投诉流程。
 
 \subsection*{用户故事速记}
-\begin{uml}
-As a ... / I want ... / so that ...
-3C：Card 卡片、Conversation 对话、Confirmation 确认
-INVEST：独立、可协商、有价值、可估计、小、可测试
-\end{uml}
+\begin{center}
+\begin{tikzpicture}[font=\scriptsize,node distance=2mm]
+  \node[umlbox] (owner) at (0,0.6) {业主};
+  \node[umlbox] (dispatcher) at (0,-0.6) {调度员};
+  \node[umlbox] (worker) at (0,-1.8) {维修工};
+  \node[draw,rectangle,minimum width=8.2cm,minimum height=3.5cm,
+    label={[anchor=north west]north west:物业报修系统}]
+    (boundary) at (5.2,-0.6) {};
+  \node[draw,rounded corners=9pt,minimum width=2.1cm,
+    minimum height=0.52cm] (register)
+    at (3.8,0.55) {登记报修};
+  \node[draw,rounded corners=9pt,minimum width=2.1cm,
+    minimum height=0.52cm] (process)
+    at (6.7,0) {处理报修};
+  \node[draw,rounded corners=9pt,minimum width=2.1cm,
+    minimum height=0.52cm] (assign)
+    at (3.8,-0.65) {安排维修};
+  \node[draw,rounded corners=9pt,minimum width=2.1cm,
+    minimum height=0.52cm] (rate)
+    at (6.7,-1.05) {提交评价};
+  \draw[umlassoc] (owner) -- (register);
+  \draw[umlassoc] (owner) -- (rate);
+  \draw[umlassoc] (dispatcher) -- (assign);
+  \draw[umlassoc] (worker) -- (process);
+  \draw[umldep] (process) --
+    node[above,font=\tiny]{<<include>>} (assign);
+\end{tikzpicture}
+\end{center}
 用户故事是较小的价值片段，细节通过对话澄清，用验收标准确认完成；不能代替完整用例流程。
 
 \noindent include 从基础用例指向复用行为；extend 从条件扩展指向基础用例。
