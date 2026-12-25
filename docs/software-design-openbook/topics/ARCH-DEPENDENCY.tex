@@ -30,16 +30,15 @@
   \node[umlbox] (reader) at (-4.8,-1.25) {Reader};
   \node[umlbox] (writer) at (0.4,-1.25) {Writer};
   \node[umlbox] (format) at (-2.2,-1.25) {FileFormat};
-  \coordinate (readerturn) at (-2.2,-1.95);
   \draw[umldep] (ui) -- (jdbc);
   \draw[umldep] (report) -- (row);
   \draw[umldep] (row) -- (ui);
-  \draw[umldep] (reader.south) -- (reader.south |- readerturn) --
-    (readerturn) -- (format.south)
-    node[midway,below,inner sep=1pt,font=\tiny]{读取};
-  \draw[umldep] (writer) --
+  \draw[umldep] (reader.east) --
+    node[midway,above,inner sep=1pt,font=\tiny]{读取}
+    (format.west);
+  \draw[umldep] (writer.west) --
     node[midway,above,inner sep=1pt,font=\tiny]{写入}
-    (format);
+    (format.east);
 
   \node[font=\small\bfseries] at (5.7,1.5) {正例};
   \node[umlbox] (service) at (4,0.8) {OrderService};
@@ -54,7 +53,7 @@
   \draw[umldep] (gateway) -- (knowledge);
   \begin{scope}[on background layer]
     \node[draw=black!35,dashed,rounded corners=2pt,inner sep=6pt,
-      fit=(ui)(jdbc)(report)(row)(reader)(writer)(format)(readerturn)] {};
+      fit=(ui)(jdbc)(report)(row)(reader)(writer)(format)] {};
     \node[draw=black!35,dashed,rounded corners=2pt,inner sep=6pt,
       fit=(service)(repo)(impl)(clock)(gateway)(knowledge)] {};
   \end{scope}
