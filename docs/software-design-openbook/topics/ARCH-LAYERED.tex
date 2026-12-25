@@ -85,16 +85,16 @@ Repository 表达领域所需的数据能力，JDBC 只是可替换实现；物�
 \begin{center}
 \begin{tikzpicture}[node distance=3mm,font=\scriptsize]
   \node[umlbox] (lui) at (0,0) {UI / Presentation：交互与展示};
-  \node[umlbox] (lapp) at (0,-.72) {Application：用例编排与事务边界};
-  \node[umlbox] (ldom) at (0,-1.44) {Domain：概念、规则与一致性};
-  \node[umlbox] (lbiz) at (0,-2.16) {Business Infrastructure：低层业务服务};
-  \node[umlbox] (ltech) at (0,-2.88) {Technical Services：高层技术服务};
-  \node[umlbox] (lbase) at (0,-3.60) {Foundation：低层技术服务与工具};
-  \draw[umldep] (lui) -- (lapp);
-  \draw[umldep] (lapp) -- (ldom);
-  \draw[umldep] (ldom) -- (lbiz);
-  \draw[umldep] (ldom) -- (ltech);
-  \draw[umldep] (ltech) -- (lbase);
+  \node[umlbox] (lapp) at (0,-1.00) {Application：用例编排与事务边界};
+  \node[umlbox] (ldom) at (0,-2.00) {Domain：概念、规则与一致性};
+  \node[umlbox] (lbiz) at (0,-3.00) {Business Infrastructure：低层业务服务};
+  \node[umlbox] (ltech) at (0,-4.00) {Technical Services：高层技术服务};
+  \node[umlbox] (lbase) at (0,-5.00) {Foundation：低层技术服务与工具};
+  \draw[umldep,shorten <=1pt,shorten >=1pt] (lui) -- (lapp);
+  \draw[umldep,shorten <=1pt,shorten >=1pt] (lapp) -- (ldom);
+  \draw[umldep,shorten <=1pt,shorten >=1pt] (ldom) -- (lbiz);
+  \draw[umldep,shorten <=1pt,shorten >=1pt] (ldom) -- (ltech);
+  \draw[umldep,shorten <=1pt,shorten >=1pt] (ltech) -- (lbase);
 \end{tikzpicture}
 \end{center}
 箭头表示主要依赖方向，不表示每层只能访问相邻一层；实现可通过契约跨层协作。
