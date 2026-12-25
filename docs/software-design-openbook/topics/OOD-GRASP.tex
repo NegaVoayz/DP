@@ -19,7 +19,8 @@ GRASP 用信息专家、创建者、控制器等原则回答“谁来做”。�
 \end{itemize}
 
 \subsection*{低耦合：类型、边界与稳定库例外}
-来源：Chapter 17 pp.10--18。耦合是元素之间连接、感知和依赖程度的度量，不是简单的“调用次数”。
+% 来源：Chapter 17 pp.10--18。
+耦合是元素之间连接、感知和依赖程度的度量，不是简单的“调用次数”。
 \begin{itemize}
   \item \textbf{属性型}：TypeX 具有 TypeY 类型的属性，长期持有对方。
   \item \textbf{引用型}：TypeX 通过局部变量、参数或消息直接、间接使用 TypeY。
@@ -29,7 +30,8 @@ GRASP 用信息专家、创建者、控制器等原则回答“谁来做”。�
 高耦合使局部变化扩散、对象难以单独理解和复用。低耦合支持变化隔离、信息隐藏和复用，但“零耦合”同样不可取：对象必须通过消息协作，过度压低耦合会把工作挤进缺乏内聚、膨胀复杂的对象。判断标准是\textbf{依赖是否稳定、是否必要、是否指向抽象}。对稳定且普遍使用的元素，如标准库 java.util，较高耦合可以接受；对频繁变化的业务实现，应优先依赖接口并缩小可见范围。
 
 \subsection*{高内聚：四档、后果与例外}
-来源：Chapter 17 pp.19--25。内聚度量一个元素职责的相关性和集中度。
+% 来源：Chapter 17 pp.19--25。
+内聚度量一个元素职责的相关性和集中度。
 \begin{enumerate}
   \item \textbf{非常低内聚}：一个类负责完全不同功能领域中的大量事务，难以理解、维护、复用，且容易受变化影响。
   \item \textbf{低内聚}：一个类单独负责一个功能领域内的复杂事务；范围虽同，仍可能成为臃肿中心。
@@ -39,11 +41,13 @@ GRASP 用信息专家、创建者、控制器等原则回答“谁来做”。�
 低内聚通常导致高耦合。可接受低内聚的例外包括：把一组相关职责或代码放在一起以便维护人员集中维护；或为了提高分布式对象的效率，减少跨网络调用。例外要有维护或性能理由，不能成为“全部塞进 God Class”的借口。
 
 \subsection*{Creator：复杂创建委派工厂}
-来源：Chapter 17 pp.26--28。B 包含或聚集 A，或掌握 A 的初始化数据时，B 有理由创建 A。例如 Sale 聚集
+% 来源：Chapter 17 pp.26--28。
+B 包含或聚集 A，或掌握 A 的初始化数据时，B 有理由创建 A。例如 Sale 聚集
 SalesLineItem 并持有数量、产品规格等初始化信息，因此由 Sale 调用 makeLineItem。创建过程复杂时，把实际构造委派给具体工厂或抽象工厂；Sale 仍可承担“本次销售需要该明细”的业务职责，工厂负责装配细节，从而支持低耦合。
 
 \subsection*{信息专家：POS 计算案例与技术职责例外}
-来源：Chapter 17 pp.29--36。计算销售合计时，不要把所有计算塞给 Register。
+% 来源：Chapter 17 pp.29--36。
+计算销售合计时，不要把所有计算塞给 Register。
 \begin{itemize}
   \item \textbf{ProductSpecification} 掌握产品单价，负责 getPrice。
   \item \textbf{SalesLineItem} 掌握 quantity 并关联 ProductSpecification，负责
@@ -89,7 +93,8 @@ SalesLineItem 并持有数量、产品规格等初始化信息，因此由 Sale 
   \item \textbf{Use Case Controller}：一个用例的事件集中处理；事件多或跨子系统时使用。
 \end{itemize}
 \subsection*{UI 事件与系统事件}
-来源：Chapter 17 pp.37--49。UI 事件是按钮点击、窗口动作等表示层事件，例如 actionPerformed；系统事件是外部actor发给整个系统的高层业务输入，例如 enterItem(itemID, quantity)、endSale、makePayment。UI 可以把多次点击、输入组合为一个系统事件，再委派给控制器；系统事件本身不是 UI 事件，也不要求存在名为 System 的领域类。
+% 来源：Chapter 17 pp.37--49。
+UI 事件是按钮点击、窗口动作等表示层事件，例如 actionPerformed；系统事件是外部actor发给整个系统的高层业务输入，例如 enterItem(itemID, quantity)、endSale、makePayment。UI 可以把多次点击、输入组合为一个系统事件，再委派给控制器；系统事件本身不是 UI 事件，也不要求存在名为 System 的领域类。
 控制器是\textbf{表示层到领域层的外观（facade）}：接收系统操作、转换输入、协调用例并返回结果，通常不亲自完成领域工作。同一用例的所有系统事件应使用同一个 Use Case Controller；Facade Controller 代表整个系统，适合系统事件较少的情况。控制器还可把握用例状态，保证操作顺序合法，并促进表示层与业务层分离。
 
 \begin{center}
