@@ -52,9 +52,9 @@
   \draw[umlherit] (cs.north) -- (subject.south);
   \draw[umlherit] (co.north) -- (observer.south);
   \draw[umlassoc] (subject.east) --
-    node[above,fill=white,inner sep=1pt]{observers} (observer.west);
+    node[above,inner sep=1pt]{observers} (observer.west);
   \draw[umldep] (co.west) --
-    node[above,fill=white,inner sep=1pt]{state} (cs.east);
+    node[above,inner sep=1pt]{state} (cs.east);
 \end{tikzpicture}
 \end{center}
 
@@ -83,20 +83,20 @@ Subject 应依赖 Observer 抽象。通知方法写在 Subject 中，
   \node[umlbox] (receiver) at (0,-4.0) {Receiver};
   \draw[umldep]
     (client.south) --
-    node[pos=0.35,right,fill=white,inner sep=1pt]{创建}
-    node[pos=0.65,right,fill=white,inner sep=1pt]{装配}
+    node[pos=0.35,right,inner sep=1pt]{创建}
+    node[pos=0.65,right,inner sep=1pt]{装配}
     (concrete.north);
   \draw[umlassoc]
     (invoker.south) --
-    node[midway,right,fill=white,inner sep=1pt]{command}
+    node[midway,right,inner sep=1pt]{command}
     (command.north);
   \draw[umlrealize]
     (concrete.north east) --
-    node[midway,above,fill=white,inner sep=1pt]{实现}
+    node[midway,above,inner sep=1pt]{实现}
     (command.south west);
   \draw[umlassoc]
     (concrete.south) --
-    node[midway,right,fill=white,inner sep=1pt]{receiver}
+    node[midway,right,inner sep=1pt]{receiver}
     (receiver.north);
 \end{tikzpicture}
 \end{center}
@@ -112,12 +112,12 @@ Subject 应依赖 Observer 抽象。通知方法写在 Subject 中，
   \draw[life] (cc.south) -- (3,-5.0);
   \draw[life] (r.south) -- (6,-5.0);
   \draw[life] (i.south) -- (9,-5.0);
-  \draw[msg] (0,-1.0) -- node[midway,above,fill=white,
+  \draw[msg] (0,-1.0) -- node[midway,above,
     inner sep=1pt,font=\scriptsize]{1: 创建并设置 Receiver} (3,-1.0);
   \draw[msg] (9,-2.0) --
-    node[midway,above,fill=white,inner sep=1pt]{2: execute()} (3,-2.0);
+    node[midway,above,inner sep=1pt]{2: execute()} (3,-2.0);
   \draw[msg] (3,-3.0) --
-    node[midway,above,fill=white,inner sep=1pt]{3: action()} (6,-3.0);
+    node[midway,above,inner sep=1pt]{3: action()} (6,-3.0);
 \end{tikzpicture}
 \end{center}
 
@@ -136,21 +136,21 @@ Subject 应依赖 Observer 抽象。通知方法写在 Subject 中，
   \node[font=\small] (system) at (7,0) {System};
   \draw[life] (actor.south) -- (0,-6.0);
   \draw[life] (system.south) -- (7,-6.0);
-  \draw[msg] (0,-1.0) -- node[midway,above,fill=white,
+  \draw[msg] (0,-1.0) -- node[midway,above,
     inner sep=1pt,font=\scriptsize]{assignWorker(repairId, workerId)}
     (7,-1.0);
-  \draw[ret] (7,-1.8) -- node[midway,below,fill=white,
+  \draw[ret] (7,-1.8) -- node[midway,below,
     inner sep=1pt,font=\scriptsize]{dispatchResult} (0,-1.8);
   \draw[dashed] (-0.35,-2.45) rectangle (7.35,-5.65);
-  \node[anchor=south west,fill=white,inner sep=1pt,font=\scriptsize]
+  \node[anchor=south west,inner sep=1pt,font=\scriptsize]
     at (0.35,-2.35) {loop [每个维修活动]};
-  \draw[msg] (0,-3.0) -- node[midway,above,fill=white,
+  \draw[msg] (0,-3.0) -- node[midway,above,
     inner sep=1pt,font=\scriptsize]{startActivity(dispatchId)} (7,-3.0);
-  \draw[ret] (7,-3.65) -- node[midway,below,fill=white,
+  \draw[ret] (7,-3.65) -- node[midway,below,
     inner sep=1pt,font=\scriptsize]{activityId} (0,-3.65);
-  \draw[msg] (0,-4.35) -- node[midway,above,fill=white,
+  \draw[msg] (0,-4.35) -- node[midway,above,
     inner sep=1pt,font=\scriptsize]{finishActivity(activityId)} (7,-4.35);
-  \draw[ret] (7,-5.0) -- node[midway,below,fill=white,
+  \draw[ret] (7,-5.0) -- node[midway,below,
     inner sep=1pt,font=\scriptsize]{finishResult} (0,-5.0);
 \end{tikzpicture}
 \end{center}
@@ -180,17 +180,17 @@ SSD 是黑盒系统视图。``检查库存''``创建明细''等内部动作
   \node[umlclass, below=of repair] (worker) {维修工\nodepart{two}
     工号\\姓名};
   \draw[umlassoc] (repair.east) --
-    node[pos=0.12,above,fill=white,inner sep=1pt]{1}
-    node[midway,below,fill=white,inner sep=1pt]{经历}
-    node[pos=0.88,above,fill=white,inner sep=1pt]{0..*} (dispatch.west);
+    node[pos=0.12,above,inner sep=1pt]{1}
+    node[midway,below,inner sep=1pt]{经历}
+    node[pos=0.88,above,inner sep=1pt]{0..*} (dispatch.west);
   \draw[umlassoc] (dispatch.south) --
-    node[pos=0.12,right,fill=white,inner sep=1pt]{1}
-    node[midway,left,fill=white,inner sep=1pt]{分解为}
-    node[pos=0.88,right,fill=white,inner sep=1pt]{0..*} (activity.north);
+    node[pos=0.12,right,inner sep=1pt]{1}
+    node[midway,left,inner sep=1pt]{分解为}
+    node[pos=0.88,right,inner sep=1pt]{0..*} (activity.north);
   \draw[umlassoc] (worker.east) --
-    node[pos=0.12,above,fill=white,inner sep=1pt]{1}
-    node[midway,below,fill=white,inner sep=1pt]{执行}
-    node[pos=0.88,above,fill=white,inner sep=1pt]{0..*}
+    node[pos=0.12,above,inner sep=1pt]{1}
+    node[midway,below,inner sep=1pt]{执行}
+    node[pos=0.88,above,inner sep=1pt]{0..*}
     (activity.west);
 \end{tikzpicture}
 \end{center}

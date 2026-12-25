@@ -38,21 +38,21 @@ MVC 解决交互职责划分，分层解决系统职责与技术依赖；MVC 可
   \node[umlbox] (domain) at (6,-0.45) {Domain};
   \draw[umldep] (controller.west) -- (0.4,1.85) -- (view.north);
   \draw[umldep] (controller.east) --
-    node[pos=0.5,above,fill=white,inner sep=1pt,font=\tiny]{调用服务}
+    node[pos=0.5,above,inner sep=1pt,font=\tiny]{调用服务}
     (6,1.85) -- (service.north);
   \draw[umldep] (controller.south) --
-    node[midway,right,fill=white,inner sep=1pt,font=\tiny]{调用模型}
+    node[midway,right,inner sep=1pt,font=\tiny]{调用模型}
     (model.north);
   \draw[umldep] (view.east) --
-    node[midway,above,fill=white,inner sep=1pt,font=\tiny]{读取/订阅}
+    node[midway,above,inner sep=1pt,font=\tiny]{读取/订阅}
     (model.west);
   \draw[umldep] (model.south) --
-    node[midway,right,fill=white,inner sep=1pt,font=\tiny]{通知}
+    node[midway,right,inner sep=1pt,font=\tiny]{通知}
     (observer.north);
   \draw[umldep] (observer.west) -- (0.4,-0.45) -- (view.south)
-    node[pos=0.35,below,fill=white,inner sep=1pt,font=\tiny]{更新};
+    node[pos=0.35,below,inner sep=1pt,font=\tiny]{更新};
   \draw[umldep] (service.west) --
-    node[midway,above,fill=white,inner sep=1pt,font=\tiny]{更新状态}
+    node[midway,above,inner sep=1pt,font=\tiny]{更新状态}
     (model.east);
   \draw[umldep] (service.south) -- (domain.north);
   \begin{scope}[on background layer]

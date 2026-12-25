@@ -35,16 +35,16 @@
 \begin{tikzpicture}[
   class/.style={umlclass,font=\ttfamily\scriptsize,inner sep=3pt,
     minimum width=1.8cm},
-  tag/.style={fill=white,inner sep=2pt,outer sep=1pt,
+  tag/.style={inner sep=2pt,outer sep=1pt,
     font=\scriptsize}]
   \node[class] (company) at (0,0) {Company};
   \node[class] (person) at (6,0) {Person};
   \draw[umlassoc] (company) --
-    node[pos=0.16,above,tag]{1}
-    node[pos=0.32,above,tag]{Employer}
-    node[pos=0.5,above,tag]{雇用}
-    node[pos=0.68,above,tag]{Employee}
-    node[pos=0.84,above,tag]{0..*}
+    node[pos=0.08,above,tag]{1}
+    node[pos=0.25,below,tag]{Employer}
+    node[pos=0.5,below,tag]{雇用}
+    node[pos=0.75,below,tag]{Employee}
+    node[pos=0.92,above,tag]{0..*}
     (person);
 \end{tikzpicture}
 \end{center}
@@ -55,7 +55,7 @@
 \begin{tikzpicture}[
   class/.style={umlclass,font=\ttfamily\scriptsize,inner sep=3pt,
     minimum width=1.6cm,minimum height=0.7cm},
-  tag/.style={fill=white,inner sep=2pt,outer sep=1pt,
+  tag/.style={inner sep=2pt,outer sep=1pt,
     font=\scriptsize}]
   \node[class] (repair) at (0,1.4) {报修单};
   \node[class] (category) at (8.8,1.4) {故障类别};
@@ -90,7 +90,7 @@
 \begin{tikzpicture}[
   class/.style={umlclass,font=\ttfamily\scriptsize,inner sep=3pt,
     minimum width=1.6cm,minimum height=0.7cm},
-  tag/.style={fill=white,inner sep=2pt,outer sep=1pt,
+  tag/.style={inner sep=2pt,outer sep=1pt,
     font=\scriptsize}]
   \node[class] (repair) at (0,1) {报修单};
   \node[class] (dispatch) at (4.4,1) {调度记录};
@@ -106,11 +106,11 @@
     node[pos=0.5,above,tag]{执行}
     node[pos=0.82,above,tag]{0..*}
     (dispatch.south west);
-  \draw[umlassoc] (worker.north west) --
-    node[pos=0.18,above,tag]{1}
-    node[pos=0.5,above,tag]{承接}
-    node[pos=0.82,above,tag]{0..*}
-    (dispatch.south east);
+  \draw[umlassoc] (worker.north) --
+    node[pos=0.18,right,tag]{1}
+    node[pos=0.5,right,tag]{承接}
+    node[pos=0.82,right,tag]{0..*}
+    (dispatch.south);
 
   \node[class,minimum height=1.2cm] (flight) at (9.2,1) {航班};
   \node[class,minimum height=1.2cm] (airport) at (13.2,1) {机场};

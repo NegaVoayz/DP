@@ -37,9 +37,9 @@ pp.8--17、19--24、26--42、44--50、52--65。
   \draw[umldep] (caller) -- node[above]{getX()} (a);
   \draw[umldep] (a) -- node[above]{转发} (b);
   \draw[umldep] (reader.east) -- (6.1,0.65) -- (format.145)
-    node[midway,above,fill=white,inner sep=1pt]{解析};
+    node[midway,above,inner sep=1pt]{解析};
   \draw[umldep] (parser.east) -- (6.1,-0.65) -- (format.215)
-    node[midway,below,fill=white,inner sep=1pt]{解析};
+    node[midway,below,inner sep=1pt]{解析};
 
   \node[font=\scriptsize\bfseries,anchor=west] at (-0.7,-1.25)
     {正例：深模块隐藏内部实现};
@@ -49,11 +49,11 @@ pp.8--17、19--24、26--42、44--50、52--65。
   \node[umlbox] (innerparser) at (5.5,-1.8) {Parser};
   \node[umlbox] (connection) at (5.5,-2.8) {Connection};
   \draw[umldep] (client) --
-    node[midway,above,fill=white,inner sep=1pt]{请求} (http);
+    node[midway,above,inner sep=1pt]{请求} (http);
   \draw[umlcomposite] (innerparser) --
-    node[midway,above=2pt,fill=white,inner sep=2pt]{内部} (http);
+    node[midway,above=2pt,inner sep=2pt]{内部} (http);
   \draw[umlcomposite] (connection) --
-    node[midway,below=2pt,fill=white,inner sep=2pt]{内部} (http);
+    node[midway,below=2pt,inner sep=2pt]{内部} (http);
 \end{tikzpicture}
 \end{center}
 深模块隐藏文件格式、边界条件和内部算法；调用者只需理解少量业务操作。

@@ -36,9 +36,9 @@
   \draw[umldep] (row) -- (ui);
   \draw[umldep] (reader.south) -- (reader.south |- readerturn) --
     (readerturn) -- (format.south)
-    node[midway,below,fill=white,inner sep=1pt,font=\tiny]{读取};
+    node[midway,below,inner sep=1pt,font=\tiny]{读取};
   \draw[umldep] (writer) --
-    node[midway,above,fill=white,inner sep=1pt,font=\tiny]{写入}
+    node[midway,above,inner sep=1pt,font=\tiny]{写入}
     (format);
 
   \node[font=\small\bfseries] at (5.7,1.5) {正例};

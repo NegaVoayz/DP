@@ -33,26 +33,26 @@
   \node[umlclass,font=\ttfamily\scriptsize] (period) at (7.4,-2.9) {
     时间段\nodepart{two}开始\\结束};
   \draw[umlassoc] (repair.east) --
-    node[pos=0.2,above,fill=white,inner sep=1pt,font=\scriptsize]{1}
-    node[pos=0.5,above,fill=white,inner sep=1pt,font=\scriptsize]{经历}
-    node[pos=0.8,above,fill=white,inner sep=1pt,font=\scriptsize]{0..*}
+    node[pos=0.2,above,inner sep=1pt,font=\scriptsize]{1}
+    node[pos=0.5,above,inner sep=1pt,font=\scriptsize]{经历}
+    node[pos=0.8,above,inner sep=1pt,font=\scriptsize]{0..*}
     (dispatch.west);
   \draw[umlassoc] (dispatch.south) --
-    node[pos=0.2,above,fill=white,inner sep=1pt,font=\scriptsize]{1}
-    node[pos=0.5,above,fill=white,inner sep=1pt,font=\scriptsize]{派工}
-    node[pos=0.8,above,fill=white,inner sep=1pt,font=\scriptsize]{0..*}
+    node[pos=0.2,above,inner sep=1pt,font=\scriptsize]{1}
+    node[pos=0.5,above,inner sep=1pt,font=\scriptsize]{派工}
+    node[pos=0.8,above,inner sep=1pt,font=\scriptsize]{0..*}
     (worker.north);
   \draw[umlassoc] (dispatch) --
-    node[pos=0.5,above,fill=white,inner sep=1pt,font=\scriptsize]{分解为}
-    node[pos=0.22,below,fill=white,inner sep=1pt,font=\scriptsize]{1}
-    node[pos=0.78,below,fill=white,inner sep=1pt,font=\scriptsize]{0..*}
+    node[pos=0.5,above,inner sep=1pt,font=\scriptsize]{分解为}
+    node[pos=0.22,below,inner sep=1pt,font=\scriptsize]{1}
+    node[pos=0.78,below,inner sep=1pt,font=\scriptsize]{0..*}
     (activity);
   \draw[umlassoc] (repair.south) --
-    node[pos=0.25,right,fill=white,inner sep=1pt,font=\scriptsize]{0..1}
-    node[pos=0.5,right,fill=white,inner sep=1pt,font=\scriptsize]{费用}
+    node[pos=0.25,right,inner sep=1pt,font=\scriptsize]{0..1}
+    node[pos=0.5,right,inner sep=1pt,font=\scriptsize]{费用}
     (money.north);
   \draw[umlassoc] (activity) --
-    node[pos=0.5,right,fill=white,inner sep=1pt,font=\scriptsize]{使用}
+    node[pos=0.5,right,inner sep=1pt,font=\scriptsize]{使用}
     (period);
 \end{tikzpicture}
 \end{center}
@@ -67,9 +67,9 @@ UML 中属性名前加 \texttt{/} 表示导出属性，即由其他数据计算�
   \node[umlclass,font=\ttfamily\scriptsize] (line) at (5,0) {
     SaleLineItem\nodepart{two}quantity\\unitPrice : Money};
   \draw[umlassoc] (sale) --
-    node[pos=0.25,above,fill=white,inner sep=1pt,font=\scriptsize]{1}
-    node[pos=0.5,above,fill=white,inner sep=1pt,font=\scriptsize]{包含}
-    node[pos=0.75,above,fill=white,inner sep=1pt,font=\scriptsize]{0..*}
+    node[pos=0.25,above,inner sep=1pt,font=\scriptsize]{1}
+    node[pos=0.5,above,inner sep=1pt,font=\scriptsize]{包含}
+    node[pos=0.75,above,inner sep=1pt,font=\scriptsize]{0..*}
     (line);
 \end{tikzpicture}
 \end{center}
@@ -101,7 +101,7 @@ Person 与 Company 都需要名称、地址、电话、邮箱时，可把这些�
   \node[umlclass,font=\ttfamily\scriptsize] (period) at (4,0) {
     时间段\nodepart{two}开始\\结束};
   \draw[umlassoc] (activity) --
-    node[pos=0.5,above,fill=white,inner sep=1pt,font=\scriptsize]{使用}
+    node[pos=0.5,above,inner sep=1pt,font=\scriptsize]{使用}
     (period);
 \end{tikzpicture}
 \end{center}

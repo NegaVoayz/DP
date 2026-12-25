@@ -40,24 +40,24 @@
   \node[font=\scriptsize\bfseries] at (6,0.9) {B 多次维修};
   \node[font=\scriptsize\bfseries] at (2,-3.4) {C 投诉闭环};
   \draw[umlassoc] (repair) --
-    node[pos=0.2,above,fill=white,inner sep=1pt,font=\scriptsize]{1}
-    node[pos=0.5,above,fill=white,inner sep=1pt,font=\scriptsize]{经历}
-    node[pos=0.8,above,fill=white,inner sep=1pt,font=\scriptsize]{0..*}
+    node[pos=0.2,above,inner sep=1pt,font=\scriptsize]{1}
+    node[pos=0.5,above,inner sep=1pt,font=\scriptsize]{经历}
+    node[pos=0.8,above,inner sep=1pt,font=\scriptsize]{0..*}
     (dispatch);
   \draw[umlassoc] (dispatch) --
-    node[pos=0.2,above,fill=white,inner sep=1pt,font=\scriptsize]{1}
-    node[pos=0.5,above,fill=white,inner sep=1pt,font=\scriptsize]{分解为}
-    node[pos=0.8,above,fill=white,inner sep=1pt,font=\scriptsize]{0..*}
+    node[pos=0.2,above,inner sep=1pt,font=\scriptsize]{1}
+    node[pos=0.5,above,inner sep=1pt,font=\scriptsize]{分解为}
+    node[pos=0.8,above,inner sep=1pt,font=\scriptsize]{0..*}
     (activity);
   \draw[umlassoc] (repair) --
-    node[pos=0.5,left,fill=white,inner sep=1pt,font=\scriptsize]{收到}
-    node[pos=0.25,right,fill=white,inner sep=1pt,font=\scriptsize]{1}
-    node[pos=0.75,right,fill=white,inner sep=1pt,font=\scriptsize]{0..*}
+    node[pos=0.5,left,inner sep=1pt,font=\scriptsize]{收到}
+    node[pos=0.25,right,inner sep=1pt,font=\scriptsize]{1}
+    node[pos=0.75,right,inner sep=1pt,font=\scriptsize]{0..*}
     (complaint);
   \draw[umlassoc] (complaint) --
-    node[pos=0.2,above,fill=white,inner sep=1pt,font=\scriptsize]{1}
-    node[pos=0.5,above,fill=white,inner sep=1pt,font=\scriptsize]{要求}
-    node[pos=0.8,above,fill=white,inner sep=1pt,font=\scriptsize]{0..*}
+    node[pos=0.2,above,inner sep=1pt,font=\scriptsize]{1}
+    node[pos=0.5,above,inner sep=1pt,font=\scriptsize]{要求}
+    node[pos=0.8,above,inner sep=1pt,font=\scriptsize]{0..*}
     (statement);
 \end{tikzpicture}
 \end{center}

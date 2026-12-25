@@ -37,24 +37,24 @@ Command 把请求封装成对象，使请求可以\Term{存储、传递、排队
   \node[umlclass] (receiver) at (4.3,-0.9)
     {Receiver\nodepart{two}+action()};
   \draw[umldep] (client.south) |-
-    node[pos=0.65,above,fill=white,inner sep=2pt,
+    node[pos=0.65,above,inner sep=2pt,
       font=\scriptsize]{创建、装配} (concrete.west);
   \draw[umlassoc] (invoker.east) --
-    node[above,pos=0.15,fill=white,inner sep=2pt,
+    node[above,pos=0.15,inner sep=2pt,
       font=\scriptsize]{0..1}
-    node[below,pos=0.5,fill=white,inner sep=2pt,
+    node[below,pos=0.5,inner sep=2pt,
       font=\scriptsize]{command}
-    node[above,pos=0.85,fill=white,inner sep=2pt,
+    node[above,pos=0.85,inner sep=2pt,
       font=\scriptsize]{1} (command.west);
   \draw[umlrealize] (concrete.north east) --
-    node[right,fill=white,inner sep=2pt,
+    node[right,inner sep=2pt,
       font=\scriptsize]{实现} (command.south west);
   \draw[umlassoc] (concrete.east) --
-    node[above,pos=0.5,fill=white,inner sep=2pt,
+    node[above,pos=0.5,inner sep=2pt,
       font=\scriptsize]{receiver}
-    node[below,pos=0.15,fill=white,inner sep=2pt,
+    node[below,pos=0.15,inner sep=2pt,
       font=\scriptsize]{1}
-    node[below,pos=0.85,fill=white,inner sep=2pt,
+    node[below,pos=0.85,inner sep=2pt,
       font=\scriptsize]{1} (receiver.west);
 \end{tikzpicture}
 \end{center}

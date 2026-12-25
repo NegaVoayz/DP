@@ -39,7 +39,7 @@
   \draw[umlherit] (rectangle2.north) -- (shape.south west);
   \draw[umlherit] (square2.north) -- (shape.south east);
   \draw[umldep] (customer.west) --
-    node[above,pos=0.5,fill=white,inner sep=2pt]{area()} (shape.east);
+    node[above,pos=0.5,inner sep=2pt]{area()} (shape.east);
 \end{tikzpicture}
 \end{center}
 正例只承诺只读面积；可变矩形与正方形的构造约束由各自实现负责。

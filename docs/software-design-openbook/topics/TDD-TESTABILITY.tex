@@ -69,16 +69,16 @@ final class DiceGame {
   \draw[umlrealize] (default.east) -- (source.west);
   \draw[umlrealize] (fixed.west) -- (source.east);
   \draw[umlassoc] (game.north) --
-    node[right,font=\tiny,fill=white,inner sep=2pt]{random} (source.south);
+    node[right,font=\tiny,inner sep=2pt]{random} (source.south);
   \draw[umldep,dash pattern=on 3pt off 2pt]
     (test.south west) -- node[above=3pt,pos=0.5,font=\tiny,
-      fill=white,inner sep=1.5pt]{创建} (default.north);
+      inner sep=1.5pt]{创建} (default.north);
   \draw[umldep,dash pattern=on 3pt off 2pt]
     (test.south east) -- node[above=3pt,pos=0.5,font=\tiny,
-      fill=white,inner sep=1.5pt]{创建并注入} (fixed.north);
+      inner sep=1.5pt]{创建并注入} (fixed.north);
   \draw[umldep,dash pattern=on 3pt off 2pt]
     (test.west) -- (-5.8,2.2) -- (-5.8,-1.2) --
-    node[below=3pt,font=\tiny,fill=white,inner sep=1.5pt]{创建}
+    node[below=3pt,font=\tiny,inner sep=1.5pt]{创建}
     (game.west);
 \end{tikzpicture}
 \end{center}

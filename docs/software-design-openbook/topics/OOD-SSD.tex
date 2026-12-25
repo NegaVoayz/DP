@@ -34,22 +34,22 @@ SSD 针对用例的一个场景，把系统作为黑盒，只画外部 Actor 与
   \node[font=\small] (system) at (9,0) {:System};
   \draw[life] (actor.south) -- (0,-8.35);
   \draw[life] (system.south) -- (9,-8.35);
-  \draw[msg] (0,-1.0) -- node[midway,above,fill=white,
+  \draw[msg] (0,-1.0) -- node[midway,above,
     inner sep=1pt]{makeNewSale()} (9,-1.0);
   \draw[draw,rounded corners=2pt] (0.6,-1.75) rectangle (8.4,-4.6);
-  \node[anchor=north west,font=\scriptsize,fill=white,inner sep=1pt]
+  \node[anchor=north west,font=\scriptsize,inner sep=1pt]
     at (0.7,-1.9) {loop [还有商品]};
-  \draw[msg] (0,-3.1) -- node[midway,above,fill=white,
+  \draw[msg] (0,-3.1) -- node[midway,above,
     inner sep=1pt]{enterItem(itemID, quantity)} (9,-3.1);
-  \draw[ret] (9,-3.9) -- node[midway,above,fill=white,
+  \draw[ret] (9,-3.9) -- node[midway,above,
     inner sep=1pt]{description, total} (0,-3.9);
-  \draw[msg] (0,-5.3) -- node[midway,above,fill=white,
+  \draw[msg] (0,-5.3) -- node[midway,above,
     inner sep=1pt]{endSale()} (9,-5.3);
-  \draw[ret] (9,-6.1) -- node[midway,above,fill=white,
+  \draw[ret] (9,-6.1) -- node[midway,above,
     inner sep=1pt]{totalWithTaxes} (0,-6.1);
-  \draw[msg] (0,-6.9) -- node[midway,above,fill=white,
+  \draw[msg] (0,-6.9) -- node[midway,above,
     inner sep=1pt]{makePayment(amount)} (9,-6.9);
-  \draw[ret] (9,-7.7) -- node[midway,above,fill=white,
+  \draw[ret] (9,-7.7) -- node[midway,above,
     inner sep=1pt]{changeDue, receipt} (0,-7.7);
 \end{tikzpicture}
 \end{center}
@@ -101,17 +101,17 @@ authorize(paymentInfo)，返回 approved 或 declined。
   \node[font=\small] (system) at (10,0) {System};
   \draw[life] (actor.south) -- (0,-5.0);
   \draw[life] (system.south) -- (10,-5.0);
-  \draw[msg] (0,-1.0) -- node[midway,above,fill=white,
+  \draw[msg] (0,-1.0) -- node[midway,above,
     inner sep=1pt]{registerRepair(content, source, reporter)} (10,-1.0);
-  \draw[ret] (10,-1.75) -- node[midway,above,fill=white,
+  \draw[ret] (10,-1.75) -- node[midway,above,
     inner sep=1pt]{repairId} (0,-1.75);
-  \draw[msg] (0,-2.5) -- node[midway,above,fill=white,
+  \draw[msg] (0,-2.5) -- node[midway,above,
     inner sep=1pt]{recommendWorkers(repairId, categoryId)} (10,-2.5);
-  \draw[ret] (10,-3.25) -- node[midway,above,fill=white,
+  \draw[ret] (10,-3.25) -- node[midway,above,
     inner sep=1pt]{workerList} (0,-3.25);
-  \draw[msg] (0,-4.0) -- node[midway,above,fill=white,
+  \draw[msg] (0,-4.0) -- node[midway,above,
     inner sep=1pt]{assignWorker(repairId, workerId)} (10,-4.0);
-  \draw[ret] (10,-4.75) -- node[midway,above,fill=white,
+  \draw[ret] (10,-4.75) -- node[midway,above,
     inner sep=1pt]{dispatchResult} (0,-4.75);
 \end{tikzpicture}
 \end{center}
@@ -123,13 +123,13 @@ authorize(paymentInfo)，返回 approved 或 declined。
   \node[font=\small] (system) at (10,0) {System};
   \draw[life] (actor.south) -- (0,-3.6);
   \draw[life] (system.south) -- (10,-3.6);
-  \draw[msg] (0,-1.0) -- node[midway,above,fill=white,
+  \draw[msg] (0,-1.0) -- node[midway,above,
     inner sep=1pt]{startActivity(dispatchId)} (10,-1.0);
-  \draw[ret] (10,-1.75) -- node[midway,above,fill=white,
+  \draw[ret] (10,-1.75) -- node[midway,above,
     inner sep=1pt]{activityId} (0,-1.75);
-  \draw[msg] (0,-2.5) -- node[midway,above,fill=white,
+  \draw[msg] (0,-2.5) -- node[midway,above,
     inner sep=1pt]{finishActivity(activityId, result)} (10,-2.5);
-  \draw[ret] (10,-3.25) -- node[midway,above,fill=white,
+  \draw[ret] (10,-3.25) -- node[midway,above,
     inner sep=1pt]{recorded} (0,-3.25);
 \end{tikzpicture}
 \end{center}

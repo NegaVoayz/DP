@@ -40,7 +40,7 @@ POS 销售中，ProductSpecification 表示“某型号商品的共用说明”�
 \begin{tikzpicture}[
   class/.style={umlclass,font=\ttfamily\scriptsize,inner sep=3pt,
     minimum width=2.2cm},
-  tag/.style={fill=white,inner sep=2pt,outer sep=1pt,
+  tag/.style={inner sep=2pt,outer sep=1pt,
     font=\scriptsize}]
   \node[class] (item) at (0,0) {
     Item\nodepart{two}serialNumber};
@@ -49,14 +49,14 @@ POS 销售中，ProductSpecification 表示“某型号商品的共用说明”�
   \node[class] (line) at (9,0) {
     SaleLineItem\nodepart{two}quantity\\unitPrice};
   \draw[umlassoc] (item.east) --
-    node[pos=0.15,above,fill=white,inner sep=1pt,font=\scriptsize]{0..*}
-    node[pos=0.5,below,fill=white,inner sep=1pt,font=\scriptsize]{被描述}
-    node[pos=0.85,above,fill=white,inner sep=1pt,font=\scriptsize]{1}
+    node[pos=0.15,above,inner sep=1pt,font=\scriptsize]{0..*}
+    node[pos=0.5,below,inner sep=1pt,font=\scriptsize]{被描述}
+    node[pos=0.85,above,inner sep=1pt,font=\scriptsize]{1}
     (spec.west);
   \draw[umlassoc] (spec.east) --
-    node[pos=0.15,above,fill=white,inner sep=1pt,font=\scriptsize]{1}
-    node[pos=0.5,below,fill=white,inner sep=1pt,font=\scriptsize]{报价依据}
-    node[pos=0.85,above,fill=white,inner sep=1pt,font=\scriptsize]{0..*}
+    node[pos=0.15,above,inner sep=1pt,font=\scriptsize]{1}
+    node[pos=0.5,below,inner sep=1pt,font=\scriptsize]{报价依据}
+    node[pos=0.85,above,inner sep=1pt,font=\scriptsize]{0..*}
     (line.west);
 \end{tikzpicture}
 \end{center}
@@ -82,7 +82,7 @@ POS 销售中，ProductSpecification 表示“某型号商品的共用说明”�
 \begin{tikzpicture}[
   class/.style={umlclass,font=\ttfamily\scriptsize,inner sep=3pt,
     minimum width=1.5cm},
-  tag/.style={fill=white,inner sep=2pt,outer sep=1pt,
+  tag/.style={inner sep=2pt,outer sep=1pt,
     font=\scriptsize}]
   \node[font=\scriptsize\bfseries] at (0,2.5) {概念类};
   \node[class] (repair) at (-4,1) {
@@ -127,7 +127,7 @@ POS 销售中，ProductSpecification 表示“某型号商品的共用说明”�
 \begin{tikzpicture}[
   class/.style={umlclass,font=\ttfamily\scriptsize,inner sep=3pt,
     minimum width=1.6cm,minimum height=0.7cm},
-  tag/.style={fill=white,inner sep=2pt,outer sep=1pt,
+  tag/.style={inner sep=2pt,outer sep=1pt,
     font=\scriptsize}]
   \node[class] (repair) at (0,0) {报修单};
   \node[class] (dispatch) at (4.4,0) {调度记录};

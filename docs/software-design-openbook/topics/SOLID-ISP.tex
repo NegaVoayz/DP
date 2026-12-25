@@ -40,12 +40,12 @@
   \node[umlbox,align=center] (door) at (5.8,-3.6) {«interface»\\Door};
   \node[umlbox] (doorclient) at (5.8,-4.8) {DoorClient};
   \draw[umldep] (timer.east) --
-    node[above,pos=0.5,fill=white,inner sep=2pt]{timeout()}
+    node[above,pos=0.5,inner sep=2pt]{timeout()}
     (timerclient.west);
   \draw[umlrealize] (timeddoor.west) -- (timerclient.east);
   \draw[umlrealize] (timeddoor.east) -- (door.west);
   \draw[umldep] (doorclient.north) --
-    node[right,pos=0.5,fill=white,inner sep=2pt]{open()/close()}
+    node[right,pos=0.5,inner sep=2pt]{open()/close()}
     (door.south);
 \end{tikzpicture}
 \end{center}

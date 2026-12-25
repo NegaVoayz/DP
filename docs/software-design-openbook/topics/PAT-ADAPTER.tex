@@ -32,14 +32,14 @@ Adapter 把一个已有类的接口转换成客户端期望的接口，同时\Te
     -adaptee : Adaptee\nodepart{three}+request()};
   \node[umlclass] (adaptee) at (4.3,-2.3) {Adaptee\nodepart{two}
     +specificRequest()};
-  \draw[umldep] (client) -- node[above,fill=white,inner sep=1.5pt,
+  \draw[umldep] (client) -- node[above,inner sep=1.5pt,
     font=\scriptsize]{使用} (target);
-  \draw[umlrealize] (adapter) -- node[above,fill=white,inner sep=1.5pt,
+  \draw[umlrealize] (adapter) -- node[above,inner sep=1.5pt,
     font=\scriptsize]{实现} (target);
-  \draw[umlassoc] (adapter.south) -- node[right,pos=0.45,fill=white,
+  \draw[umlassoc] (adapter.south) -- node[right,pos=0.45,
     inner sep=1.5pt,font=\scriptsize]{adaptee}
-    node[left,pos=0.1,fill=white,inner sep=1.5pt,font=\scriptsize]{1}
-    node[left,pos=0.9,fill=white,inner sep=1.5pt,font=\scriptsize]{1}
+    node[left,pos=0.1,inner sep=1.5pt,font=\scriptsize]{1}
+    node[left,pos=0.9,inner sep=1.5pt,font=\scriptsize]{1}
     (adaptee.north);
 \end{tikzpicture}
 \end{center}

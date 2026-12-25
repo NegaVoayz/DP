@@ -26,16 +26,16 @@
   \node[umlbox] (bc) at (-3,2.1) {Circle};
   \node[umlbox] (bs) at (-3,0.7) {Square};
   \draw[umldep] (bad) --
-    node[above,fill=white,inner sep=2pt]{type} (bc);
+    node[above,inner sep=2pt]{type} (bc);
   \draw[umldep] (bad) --
-    node[above,fill=white,inner sep=2pt]{type} (bs);
+    node[above,inner sep=2pt]{type} (bs);
 
   \node[umlbox] (canvas) at (0,1.4) {Canvas};
   \node[umlbox] (shape) at (2.6,1.4) {Shape};
   \node[umlbox] (circle) at (5.2,2.1) {Circle};
   \node[umlbox] (square) at (5.2,0.7) {Square};
   \draw[umldep] (canvas) --
-    node[above,fill=white,inner sep=2pt]{draw()} (shape);
+    node[above,inner sep=2pt]{draw()} (shape);
   \draw[umlherit] (circle) -- (shape);
   \draw[umlherit] (square) -- (shape);
 
@@ -48,12 +48,12 @@
   \node[umlbox] (dog) at (0.8,-2.6) {Dog};
   \node[umlbox] (person) at (4,-0.6) {Person};
   \draw[umldep] (shop) --
-    node[above,fill=white,inner sep=2pt]{shop()} (ican);
+    node[above,inner sep=2pt]{shop()} (ican);
   \draw[umlrealize] (girl.west) -- (ican.north east);
   \draw[umlrealize] (boy.west) -- (ican.east);
   \draw[umlrealize] (dog.west) -- (ican.south east);
   \draw[umlassoc] (girl) --
-    node[above,fill=white,inner sep=2pt]{关联} (person);
+    node[above,inner sep=2pt]{关联} (person);
 \end{tikzpicture}
 \end{center}
 Canvas 对 Shape 调用 draw，运行时选择实际实现；购物能力用接口表达，Person 的继承层次不被性别或 Dog 污染。

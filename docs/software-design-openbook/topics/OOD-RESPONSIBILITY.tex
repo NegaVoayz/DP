@@ -48,26 +48,28 @@ $\rightarrow$ Sale.addLineItem(lineItem)。
   \draw[life] (wr.south) -- (7.2,-6.7);
   \draw[life] (repair.south) -- (10.8,-6.7);
   \draw[life] (dispatch.south) -- (14.4,-6.7);
-  \draw[msg] (0,-1.2) -- node[midway,above,fill=white,
+  \draw[msg] (0,-1.2) -- node[midway,above,
     inner sep=2pt,font=\scriptsize]{find repair} (3.6,-1.2);
-  \draw[msg] (0,-2.4) -- node[midway,above,fill=white,
+  \draw[msg] (0,-2.4) -- node[pos=0.25,above,
     inner sep=2pt,font=\scriptsize]{find worker} (7.2,-2.4);
-  \draw[msg] (0,-3.6) -- node[midway,above,fill=white,
-    inner sep=2pt,font=\scriptsize]{assign(dispatcher, worker)}
-    (10.8,-3.6);
+  \draw[msg] (0,-3.6) -- node[pos=0.18,above,
+    inner sep=2pt,font=\scriptsize,text width=2.8cm,align=center]
+    {assign(dispatcher,\\worker)} (10.8,-3.6);
   \draw[msg] (10.8,-4.05) -- (11.7,-4.05) -- (11.7,-4.35) --
     (10.8,-4.35);
-  \node[font=\scriptsize,fill=white,inner sep=1pt,above=2pt]
-    at (11.25,-4.05) {checkNoActiveDispatch()};
-  \draw[msg] (10.8,-5.1) -- node[midway,above,fill=white,
-    inner sep=2pt,font=\scriptsize]{createDispatch(dispatcher, worker)}
-    (14.4,-5.1);
-  \draw[ret] (14.4,-5.45) -- node[midway,below,fill=white,
+  \node[font=\scriptsize,inner sep=1pt,above=2pt,anchor=west,
+    text width=2.2cm,align=left]
+    at (11.7,-4.05) {checkNoActive\\Dispatch()};
+  \draw[msg] (10.8,-5.1) -- node[midway,above,
+    inner sep=2pt,font=\scriptsize,text width=2.4cm,align=center]
+    {createDispatch\\(dispatcher,\\worker)} (14.4,-5.1);
+  \draw[ret] (14.4,-5.45) -- node[midway,below,
     inner sep=2pt,font=\scriptsize]{d} (10.8,-5.45);
   \draw[msg] (10.8,-6.05) -- (11.7,-6.05) -- (11.7,-6.35) --
     (10.8,-6.35);
-  \node[font=\scriptsize,fill=white,inner sep=1pt,above=2pt]
-    at (11.25,-6.05) {addDispatch(d)};
+  \node[font=\scriptsize,inner sep=1pt,above=2pt,anchor=west,
+    text width=2.2cm,align=left]
+    at (11.7,-6.05) {addDispatch(d)};
 \end{tikzpicture}
 \end{center}
 \noindent\textit{图注：图中省略 find repair、find worker 与 assign 的返回消息（如有）。}

@@ -66,10 +66,10 @@ SalesLineItem 并持有数量、产品规格等初始化信息，因此由 Sale 
   \node[umlclass3] (dispatch) at (9.6,0) {Dispatch\nodepart{two}
     Doing：创建、记录\nodepart{three}Knowing：时间、人员};
   \draw[umldep] (controller.east) --
-    node[midway,above,fill=white,inner sep=2pt,
+    node[midway,above,inner sep=2pt,
     font=\scriptsize]{assign} (repair.west);
   \draw[umlassoc] (repair.east) --
-    node[midway,above,fill=white,inner sep=2pt,
+    node[midway,above,inner sep=2pt,
     font=\scriptsize]{create} (dispatch.west);
 \end{tikzpicture}
 \end{center}

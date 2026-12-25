@@ -34,15 +34,15 @@ Composite 用树形结构表达\Term{部分--整体}，使客户端对单个对�
     {Composite\nodepart{two}-children : List~Component~
       \nodepart{three}+operation()};
   \draw[umldep] (client) --
-    node[above,fill=white,inner sep=1.5pt,
+    node[above,inner sep=1.5pt,
       font=\scriptsize]{统一使用} (component);
   \draw[umlherit] (leaf.north) -- (component.south west);
   \draw[umlherit] (composite.north) -- (component.south east);
   \draw[umlcomposite] (component.east) -- (5.8,1.1) -- (5.8,-0.9)
     -- (composite.east);
-  \node[anchor=west,fill=white,inner sep=1.5pt,font=\scriptsize]
+  \node[anchor=west,inner sep=1.5pt,font=\scriptsize]
     at (5.95,0.25) {children};
-  \node[anchor=west,fill=white,inner sep=1.5pt,font=\scriptsize]
+  \node[anchor=west,inner sep=1.5pt,font=\scriptsize]
     at (5.95,-0.25) {0..*};
 \end{tikzpicture}
 \end{center}

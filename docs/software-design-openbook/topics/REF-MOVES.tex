@@ -64,12 +64,12 @@ Extract Strategy & 算法独立变化并需要切换 & Context 原调用契约�
   \draw[umlherit] (regular) -- (rule);
   \draw[umlherit] (new) -- (rule);
   \draw[umldep] (rental.north) --
-    node[midway,left=3pt,fill=white,inner sep=1.5pt,
+    node[midway,left=3pt,inner sep=1.5pt,
       font=\tiny]{priceRule}
     (rule.south);
   \draw[umldep,rounded corners=2mm]
     (receipt.south) -- ++(0,-0.45) -- ++(3,0) -- (rental.south)
-    node[pos=0.5,below=3pt,fill=white,inner sep=1.5pt,
+    node[pos=0.5,below=3pt,inner sep=1.5pt,
       font=\tiny]{amount()};
 \end{tikzpicture}
 \end{center}

@@ -28,19 +28,19 @@
   \node[umlclass,font=\ttfamily\scriptsize] (activity) at (9.2,0) {
     维修活动\nodepart{two}开始\\结束\\当时费率};
   \draw[umlassoc] (repair) --
-    node[pos=0.2,above,fill=white,inner sep=1pt,font=\scriptsize]{1}
-    node[pos=0.5,above,fill=white,inner sep=1pt,font=\scriptsize]{经历}
-    node[pos=0.8,above,fill=white,inner sep=1pt,font=\scriptsize]{0..*}
+    node[pos=0.2,above,inner sep=1pt,font=\scriptsize]{1}
+    node[pos=0.5,above,inner sep=1pt,font=\scriptsize]{经历}
+    node[pos=0.8,above,inner sep=1pt,font=\scriptsize]{0..*}
     (dispatch);
   \draw[umlassoc] (repair.south east) to[bend right=24]
-    node[pos=0.22,below,fill=white,inner sep=1pt,font=\scriptsize]{1}
-    node[pos=0.5,below,fill=white,inner sep=1pt,font=\scriptsize]{当前调度}
-    node[pos=0.78,below,fill=white,inner sep=1pt,font=\scriptsize]{0..1}
+    node[pos=0.22,below,inner sep=1pt,font=\scriptsize]{1}
+    node[pos=0.5,below,inner sep=1pt,font=\scriptsize]{当前调度}
+    node[pos=0.78,below,inner sep=1pt,font=\scriptsize]{0..1}
     (dispatch.south west);
   \draw[umlassoc] (dispatch) --
-    node[pos=0.2,above,fill=white,inner sep=1pt,font=\scriptsize]{1}
-    node[pos=0.5,above,fill=white,inner sep=1pt,font=\scriptsize]{分解为}
-    node[pos=0.8,above,fill=white,inner sep=1pt,font=\scriptsize]{0..*}
+    node[pos=0.2,above,inner sep=1pt,font=\scriptsize]{1}
+    node[pos=0.5,above,inner sep=1pt,font=\scriptsize]{分解为}
+    node[pos=0.8,above,inner sep=1pt,font=\scriptsize]{0..*}
     (activity);
 \end{tikzpicture}
 \end{center}
@@ -70,7 +70,7 @@
 \begin{tikzpicture}[
   class/.style={umlclass,font=\ttfamily\scriptsize,inner sep=3pt,
     minimum width=2.5cm},
-  tag/.style={fill=white,inner sep=2pt,outer sep=1pt,
+  tag/.style={inner sep=2pt,outer sep=1pt,
     font=\scriptsize}]
   \node[class] (spec) at (0,0) {
     ProductSpecification\nodepart{two}description\\currentPrice : Money};

@@ -25,10 +25,10 @@
   \node[umlclass] (rectangle) at (3.4,0.5) {
     Rectangle\nodepart{two}+area()\\+draw()};
   \draw[umldep] (geometry.east) --
-    node[above,fill=white,inner sep=1pt]{area()}
+    node[above,inner sep=1pt]{area()}
     (rectangle.north west);
   \draw[umldep] (gui.east) --
-    node[below,fill=white,inner sep=1pt]{draw()}
+    node[below,inner sep=1pt]{draw()}
     (rectangle.west);
 
   \node[umlbox] (geometry2) at (-0.8,-2.0) {GeometryApp};
@@ -38,13 +38,13 @@
   \node[umlclass] (renderer) at (7.0,-2.55) {
     RectangleRenderer\nodepart{two}+draw()};
   \draw[umldep] (geometry2.east) --
-    node[above,fill=white,inner sep=1pt]{area()}
+    node[above,inner sep=1pt]{area()}
     (rectangle2.west);
   \draw[umldep] (gui2.south) --
-    node[right,fill=white,inner sep=1pt]{draw()}
+    node[right,inner sep=1pt]{draw()}
     (renderer.north);
   \draw[umldep] (renderer.west) --
-    node[below,fill=white,inner sep=1pt]{读取}
+    node[below,inner sep=1pt]{读取}
     (rectangle2.east);
 \end{tikzpicture}
 \end{center}
