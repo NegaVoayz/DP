@@ -93,7 +93,7 @@ POS 销售中，ProductSpecification 表示“某型号商品的共用说明”�
     维修工\nodepart{two}工号\\姓名\\费率 : Money};
   \node[font=\scriptsize\bfseries,anchor=east] at (-4.9,-2)
     {外部系统};
-  \node[font=\scriptsize\bfseries] at (2,-0.6) {值对象};
+  \node[font=\scriptsize\bfseries,anchor=north] (volabel) at (2,-2.8) {值对象};
   \node[umlbox,font=\ttfamily\scriptsize,inner sep=3pt,
     minimum width=1.5cm,minimum height=0.8cm] (external) at (-4,-2)
     {支付系统};
@@ -101,6 +101,10 @@ POS 销售中，ProductSpecification 表示“某型号商品的共用说明”�
     时间段\nodepart{two}开始\\结束};
   \node[class] (money) at (4,-2) {
     金额\nodepart{two}数值\\币种};
+  \begin{scope}[on background layer]
+    \node[draw=black!35,dashed,rounded corners=2pt,inner sep=5pt,
+      fit=(period)(money)(volabel)] {};
+  \end{scope}
   \draw[umlassoc] (repair.east) --
     node[pos=0.5,above,tag]{发起} (activity.west);
   \draw[umlassoc] (activity.east) --

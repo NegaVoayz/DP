@@ -37,14 +37,14 @@
   \draw[umlassoc] (e.east) -- (f.west);
   \node[anchor=south west,font=\scriptsize] at (6,0.42) {关联};
 
-  \node[relbox] (g) at (0,-2) {Team};
-  \node[relbox] (h) at (3.6,-2) {Player};
-  \draw[umlaggregate] (h.west) -- (g.east);
+  \node[relbox] (g) at (3.6,-2) {Team};
+  \node[relbox] (h) at (0,-2) {Player};
+  \draw[umlaggregate] (h.east) -- (g.west);
   \node[anchor=south west,font=\scriptsize] at (0,-1.58) {聚合};
 
-  \node[relbox] (j) at (6,-2) {House};
-  \node[relbox] (k) at (9.6,-2) {Room};
-  \draw[umlcomposite] (k.west) -- (j.east);
+  \node[relbox] (j) at (9.6,-2) {House};
+  \node[relbox] (k) at (6,-2) {Room};
+  \draw[umlcomposite] (k.east) -- (j.west);
   \node[anchor=south west,font=\scriptsize] at (6,-1.58) {组合};
 \end{tikzpicture}
 \end{center}

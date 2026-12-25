@@ -48,7 +48,8 @@
   \node[umlclass, right=of subject] (observer) {Observer\nodepart{two}
     +update()};
   \node[umlclass, below=of subject] (cs) {ConcreteSubject};
-  \node[umlclass, below=of observer] (co) {ConcreteObserver};
+  \node[umlclass, anchor=north] (co) at (observer.south |- cs.north)
+    {ConcreteObserver};
   \draw[umlherit] (cs.north) -- (subject.south);
   \draw[umlherit] (co.north) -- (observer.south);
   \draw[umlassoc] (subject.east) --
@@ -139,18 +140,18 @@ Subject 应依赖 Observer 抽象。通知方法写在 Subject 中，
   \draw[msg] (0,-1.0) -- node[midway,above,
     inner sep=1pt,font=\scriptsize]{assignWorker(repairId, workerId)}
     (7,-1.0);
-  \draw[ret] (7,-1.8) -- node[midway,below,
+  \draw[ret] (7,-1.8) -- node[midway,above,
     inner sep=1pt,font=\scriptsize]{dispatchResult} (0,-1.8);
   \draw[dashed] (-0.35,-2.45) rectangle (7.35,-5.65);
   \node[anchor=south west,inner sep=1pt,font=\scriptsize]
     at (0.35,-2.35) {loop [每个维修活动]};
   \draw[msg] (0,-3.0) -- node[midway,above,
     inner sep=1pt,font=\scriptsize]{startActivity(dispatchId)} (7,-3.0);
-  \draw[ret] (7,-3.65) -- node[midway,below,
+  \draw[ret] (7,-3.65) -- node[midway,above,
     inner sep=1pt,font=\scriptsize]{activityId} (0,-3.65);
   \draw[msg] (0,-4.35) -- node[midway,above,
     inner sep=1pt,font=\scriptsize]{finishActivity(activityId)} (7,-4.35);
-  \draw[ret] (7,-5.0) -- node[midway,below,
+  \draw[ret] (7,-5.0) -- node[midway,above,
     inner sep=1pt,font=\scriptsize]{finishResult} (0,-5.0);
 \end{tikzpicture}
 \end{center}
@@ -171,22 +172,22 @@ SSD 是黑盒系统视图。``检查库存''``创建明细''等内部动作
 
 \begin{center}
 \begin{tikzpicture}[node distance=2.4cm,scale=1.3,transform shape]
-  \node[umlclass] (repair) {报修单\nodepart{two}
+  \node[umlclass] (repair) at (0,0) {报修单\nodepart{two}
     报修时间\\状态};
-  \node[umlclass, right=of repair] (dispatch) {调度记录\nodepart{two}
+  \node[umlclass] (dispatch) at (4.8,0) {调度记录\nodepart{two}
     调度时间\\状态};
-  \node[umlclass, below=of dispatch] (activity) {维修活动\nodepart{two}
-    开始时间\\结束时间\\处理内容};
-  \node[umlclass, below=of repair] (worker) {维修工\nodepart{two}
+  \node[umlclass] (worker) at (0,-3.8) {维修工\nodepart{two}
     工号\\姓名};
+  \node[umlclass] (activity) at (4.8,-3.8) {维修活动\nodepart{two}
+    开始时间\\结束时间\\处理内容};
   \draw[umlassoc] (repair.east) --
     node[pos=0.12,above,inner sep=1pt]{1}
     node[midway,below,inner sep=1pt]{经历}
     node[pos=0.88,above,inner sep=1pt]{0..*} (dispatch.west);
   \draw[umlassoc] (dispatch.south) --
-    node[pos=0.12,right,inner sep=1pt]{1}
-    node[midway,left,inner sep=1pt]{分解为}
-    node[pos=0.88,right,inner sep=1pt]{0..*} (activity.north);
+    node[pos=0.15,right=4pt,inner sep=1pt]{1}
+    node[pos=0.35,right=6pt,inner sep=1pt]{分解为}
+    node[pos=0.75,right=4pt,inner sep=1pt]{0..*} (activity.north);
   \draw[umlassoc] (worker.east) --
     node[pos=0.12,above,inner sep=1pt]{1}
     node[midway,below,inner sep=1pt]{执行}
