@@ -38,8 +38,8 @@ MVC 解决交互职责划分，分层解决系统职责与技术依赖；MVC 可
   \node[umlbox] (domain) at (6,-0.45) {Domain};
   \draw[umldep] (controller.west) -- (0.4,1.85) -- (view.north);
   \draw[umldep] (controller.east) --
-    node[midway,above,fill=white,inner sep=1pt,font=\tiny]{调用服务}
-    (service.west);
+    node[pos=0.5,above,fill=white,inner sep=1pt,font=\tiny]{调用服务}
+    (6,1.85) -- (service.north);
   \draw[umldep] (controller.south) --
     node[midway,right,fill=white,inner sep=1pt,font=\tiny]{调用模型}
     (model.north);

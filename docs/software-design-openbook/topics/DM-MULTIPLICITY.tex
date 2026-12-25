@@ -90,8 +90,8 @@
   \node[class] (complaint) at (5.0,2.0) {投诉};
   \node[class] (dispatch) at (0,0) {调度记录};
   \node[class] (activity) at (5.0,0) {维修活动};
-  \node[class] (worker) at (-5.0,0) {维修工};
-  \node[class] (category) at (-5.0,-1.8) {故障类别};
+  \node[class] (worker) at (-8.0,0) {维修工};
+  \node[class] (category) at (-4.0,0) {故障类别};
   \draw[umlassoc] (repair.south west) to[bend right=18]
     node[pos=0.18,left,tag]{1}
     node[pos=0.5,left,tag]{调度历史}
@@ -107,11 +107,11 @@
     node[pos=0.5,above,tag]{执行历史}
     node[pos=0.82,above,tag]{0..*}
     (activity.west);
-  \draw[umlassoc] (worker.south) --
-    node[pos=0.16,left,tag]{0..*}
-    node[pos=0.5,left,tag]{能处理}
-    node[pos=0.84,left,tag]{0..*}
-    (category.north);
+  \draw[umlassoc] (worker.east) --
+    node[pos=0.16,above,tag]{0..*}
+    node[pos=0.5,above,tag]{能处理}
+    node[pos=0.84,above,tag]{0..*}
+    (category.west);
   \draw[umlassoc] (repair.east) --
     node[pos=0.18,above,tag]{1}
     node[pos=0.5,above,tag]{收到}

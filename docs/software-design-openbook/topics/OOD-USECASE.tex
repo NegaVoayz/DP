@@ -125,7 +125,8 @@
 
 \subsection*{用户故事速记}
 \begin{center}
-\begin{tikzpicture}[font=\scriptsize]
+\begin{tikzpicture}[font=\scriptsize,
+  include/.style={-{Latex[length=3mm]},dashed,thick,rounded corners=2mm,shorten >=2pt}]
   \node[umlbox] (owner) at (0,1.2) {业主};
   \node[umlbox] (worker) at (0,0) {维修工};
   \node[umlbox] (dispatcher) at (0,-1.2) {调度员};
@@ -148,16 +149,16 @@
   \draw[umlassoc,rounded corners=2mm]
     (owner.north) -- (0,2.7) -- (8.7,2.7)
     -- (8.7,-2.0) -- (rate.east);
-  \draw[umldep,rounded corners=2mm]
-    (process.north west) -- (register.south east)
+  \draw[include]
+    (process.north west) -- (register.south)
     node[pos=0.5,above=3pt,fill=white,inner sep=1.5pt,
       font=\scriptsize]{<<include>>};
-  \draw[umldep,rounded corners=2mm]
+  \draw[include]
     (process.west) -- (execute.east)
     node[pos=0.5,above=3pt,fill=white,inner sep=1.5pt,
       font=\scriptsize]{<<include>>};
-  \draw[umldep,rounded corners=2mm]
-    (process.south west) -- (assign.north east)
+  \draw[include]
+    (process.south west) -- (assign.north)
     node[pos=0.5,below=3pt,fill=white,inner sep=1.5pt,
       font=\scriptsize]{<<include>>};
 \end{tikzpicture}

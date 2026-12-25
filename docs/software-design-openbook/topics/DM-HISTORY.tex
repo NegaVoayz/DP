@@ -72,7 +72,7 @@
     minimum width=2.5cm},
   tag/.style={fill=white,inner sep=2pt,outer sep=1pt,
     font=\scriptsize}]
-  \node[class] (spec) at (0,1.2) {
+  \node[class] (spec) at (0,0) {
     ProductSpecification\nodepart{two}description\\currentPrice : Money};
   \node[class] (line) at (6,0) {
     SaleLineItem\nodepart{two}quantity\\unitPrice : Money\\lineTotal : Money};
@@ -80,7 +80,7 @@
     node[pos=0.25,above,tag]{1}
     node[pos=0.5,above,tag]{当前描述}
     node[pos=0.75,above,tag]{0..*}
-    (line.north west);
+    (line.west);
 \end{tikzpicture}
 \end{center}
 \begin{itemize}
