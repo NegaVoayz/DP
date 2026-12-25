@@ -32,25 +32,25 @@ SSD 针对用例的一个场景，把系统作为黑盒，只画外部 Actor 与
 \begin{tikzpicture}[x=1cm,y=0.8cm,font=\small]
   \node[font=\small] (actor) at (0,0) {:Cashier};
   \node[font=\small] (system) at (9,0) {:System};
-  \draw[life] (actor.south) -- (0,-8.05);
-  \draw[life] (system.south) -- (9,-8.05);
+  \draw[life] (actor.south) -- (0,-8.35);
+  \draw[life] (system.south) -- (9,-8.35);
   \draw[msg] (0,-1.0) -- node[midway,above,fill=white,
     inner sep=1pt]{makeNewSale()} (9,-1.0);
-  \draw[draw,rounded corners=2pt] (0.6,-2.2) rectangle (8.4,-4.25);
-  \node[anchor=north west,font=\scriptsize,fill=white,inner sep=2pt]
-    at (0.7,-2.35) {loop [还有商品]};
-  \draw[msg] (0,-2.85) -- node[midway,above,fill=white,
-    inner sep=1pt]{enterItem(itemID, quantity)} (9,-2.85);
-  \draw[ret] (9,-3.55) -- node[midway,above,fill=white,
-    inner sep=1pt]{description, total} (0,-3.55);
-  \draw[msg] (0,-4.95) -- node[midway,above,fill=white,
-    inner sep=1pt]{endSale()} (9,-4.95);
-  \draw[ret] (9,-5.75) -- node[midway,above,fill=white,
-    inner sep=1pt]{totalWithTaxes} (0,-5.75);
-  \draw[msg] (0,-6.55) -- node[midway,above,fill=white,
-    inner sep=1pt]{makePayment(amount)} (9,-6.55);
-  \draw[ret] (9,-7.35) -- node[midway,above,fill=white,
-    inner sep=1pt]{changeDue, receipt} (0,-7.35);
+  \draw[draw,rounded corners=2pt] (0.6,-1.75) rectangle (8.4,-4.6);
+  \node[anchor=north west,font=\scriptsize,fill=white,inner sep=1pt]
+    at (0.7,-1.9) {loop [还有商品]};
+  \draw[msg] (0,-3.1) -- node[midway,above,fill=white,
+    inner sep=1pt]{enterItem(itemID, quantity)} (9,-3.1);
+  \draw[ret] (9,-3.9) -- node[midway,above,fill=white,
+    inner sep=1pt]{description, total} (0,-3.9);
+  \draw[msg] (0,-5.3) -- node[midway,above,fill=white,
+    inner sep=1pt]{endSale()} (9,-5.3);
+  \draw[ret] (9,-6.1) -- node[midway,above,fill=white,
+    inner sep=1pt]{totalWithTaxes} (0,-6.1);
+  \draw[msg] (0,-6.9) -- node[midway,above,fill=white,
+    inner sep=1pt]{makePayment(amount)} (9,-6.9);
+  \draw[ret] (9,-7.7) -- node[midway,above,fill=white,
+    inner sep=1pt]{changeDue, receipt} (0,-7.7);
 \end{tikzpicture}
 \end{center}
 \begin{itemize}
