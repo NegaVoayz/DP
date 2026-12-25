@@ -43,11 +43,11 @@ $\rightarrow$ Sale.addLineItem(lineItem)。
     (repair) at (10.8,0) {2 : Repair};
   \node[umlbox,font=\ttfamily\scriptsize,text width=2.7cm,align=center]
     (dispatch) at (14.4,0) {3 : Dispatch};
-  \draw[life] (controller.south) -- (0,-6.7);
-  \draw[life] (rr.south) -- (3.6,-6.7);
-  \draw[life] (wr.south) -- (7.2,-6.7);
-  \draw[life] (repair.south) -- (10.8,-6.7);
-  \draw[life] (dispatch.south) -- (14.4,-6.7);
+  \draw[life] (controller.south) -- (0,-6.9);
+  \draw[life] (rr.south) -- (3.6,-6.9);
+  \draw[life] (wr.south) -- (7.2,-6.9);
+  \draw[life] (repair.south) -- (10.8,-6.9);
+  \draw[life] (dispatch.south) -- (14.4,-6.9);
   \draw[msg] (0,-1.2) -- node[midway,above,
     inner sep=2pt,font=\scriptsize]{find repair} (3.6,-1.2);
   \draw[msg] (0,-2.4) -- node[pos=0.25,above,
@@ -55,21 +55,21 @@ $\rightarrow$ Sale.addLineItem(lineItem)。
   \draw[msg] (0,-3.6) -- node[pos=0.18,above,
     inner sep=2pt,font=\scriptsize,text width=2.8cm,align=center]
     {assign(dispatcher,\\worker)} (10.8,-3.6);
-  \draw[msg] (10.8,-4.05) -- (11.7,-4.05) -- (11.7,-4.35) --
-    (10.8,-4.35);
+  \draw[msg] (10.8,-4.0) -- (11.7,-4.0) -- (11.7,-4.25) --
+    (10.8,-4.25);
   \node[font=\scriptsize,inner sep=1pt,above=2pt,anchor=west,
     text width=2.2cm,align=left]
-    at (11.7,-4.05) {checkNoActive\\Dispatch()};
-  \draw[msg] (10.8,-5.1) -- node[midway,above,
+    at (11.7,-3.8) {checkNoActive\\Dispatch()};
+  \draw[msg] (10.8,-5.3) -- node[midway,above,
     inner sep=2pt,font=\scriptsize,text width=2.4cm,align=center]
-    {createDispatch\\(dispatcher,\\worker)} (14.4,-5.1);
-  \draw[ret] (14.4,-5.45) -- node[midway,below,
-    inner sep=2pt,font=\scriptsize]{d} (10.8,-5.45);
-  \draw[msg] (10.8,-6.05) -- (11.7,-6.05) -- (11.7,-6.35) --
-    (10.8,-6.35);
+    {createDispatch\\(dispatcher,\\worker)} (14.4,-5.3);
+  \draw[ret] (14.4,-5.65) -- node[midway,below,
+    inner sep=2pt,font=\scriptsize]{d} (10.8,-5.65);
+  \draw[msg] (10.8,-6.2) -- (11.7,-6.2) -- (11.7,-6.5) --
+    (10.8,-6.5);
   \node[font=\scriptsize,inner sep=1pt,above=2pt,anchor=west,
     text width=2.2cm,align=left]
-    at (11.7,-6.05) {addDispatch(d)};
+    at (11.7,-6.1) {addDispatch(d)};
 \end{tikzpicture}
 \end{center}
 \noindent\textit{图注：图中省略 find repair、find worker 与 assign 的返回消息（如有）。}

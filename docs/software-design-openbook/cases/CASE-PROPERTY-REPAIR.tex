@@ -93,7 +93,7 @@
     node[pos=0.85,left,inner sep=1pt,font=\small]{0..*}
     (activity.north);
 
-  \begin{scope}[xshift=9.2cm] \node[font=\small\bfseries] at (1.8,4.5) {投诉与评价};
+  \begin{scope}[xshift=9.8cm] \node[font=\small\bfseries] at (1.8,4.5) {投诉与评价};
     \node[umlclass,font=\ttfamily\normalsize,inner sep=4pt] (repair2) at (0,0) {
       报修单\nodepart{two}~};
     \node[umlclass,font=\ttfamily\normalsize,inner sep=4pt]
@@ -107,9 +107,9 @@
     \node[umlclass,font=\ttfamily\normalsize,inner sep=4pt]
       (manager) at (3.6,2.6) { 物业经理\nodepart{two}~};
     \node[umlclass,font=\ttfamily\normalsize,inner sep=4pt]
-      (participant) at (1.8,-4.5) { 投诉参与人\nodepart{two}参与角色};
+      (participant) at (3.6,-4.5) { 投诉参与人\nodepart{two}参与角色};
     \node[umlclass,font=\ttfamily\normalsize,inner sep=4pt]
-      (party) at (7.2,-4.5) { 人员\nodepart{two}~}; \draw[umlassoc]
+      (party) at (0,-4.5) { 人员\nodepart{two}~}; \draw[umlassoc]
       (repair2.east) --
       node[pos=0.12,below,inner sep=1pt,font=\small]{1}
       node[midway,above,inner sep=1pt,font=\small]{获得}
@@ -136,15 +136,13 @@
       node[pos=0.08,above,inner sep=1pt,font=\small]{0..*}
       node[pos=0.5,left,inner sep=1pt,font=\small]{处理}
       node[pos=0.96,below,inner sep=1pt,font=\small]{0..1};
-    \draw[umlassoc,rounded corners=2mm]
-      (complaint.south) -- (0,-3.3) -- (7.2,-3.3) -- (party.north)
-      node[pos=0.08,right,inner sep=1pt,font=\small]{1..*}
-      node[pos=0.5,below,inner sep=1pt,font=\small]{涉及}
-      node[pos=0.92,right,inner sep=1pt,font=\small]{0..*};
-    \draw[dashed] (1.8,-3.3) -- (participant.north);
+    \draw[umlassoc] (complaint.south) -- (party.north)
+      node[pos=0.15,right,inner sep=1pt,font=\small]{1..*}
+      node[pos=0.5,left,inner sep=1pt,font=\small]{涉及}
+      node[pos=0.85,right,inner sep=1pt,font=\small]{0..*};
+    \draw[dashed] (complaint.south east) -- (participant.north west);
     \node[anchor=west,font=\small] at (2.0,-3.85) {关联类};
-    \draw[umlassoc]
-      (participant.north east) --
+    \draw[umlassoc] (participant.north) --
       node[pos=0.5,right,inner sep=1pt,font=\small]{提交}
       node[pos=0.15,above,inner sep=1pt,font=\small]{0..1}
       node[pos=0.85,left,inner sep=1pt,font=\small]{1}

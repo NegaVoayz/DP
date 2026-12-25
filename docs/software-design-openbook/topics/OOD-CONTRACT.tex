@@ -101,9 +101,8 @@ Payment 关联及已完成销售记录表达；若业务要求“完成”含付
     node[above,font=\scriptsize]{1} (old.west);
   \draw[umlassoc] (after.east) --
     node[above,font=\scriptsize]{1} (new.west);
-  \draw[dashed] (old.north) -- (3.6,1.25) -- (11,1.25) -- (new.north)
-    node[midway,above,inner sep=2pt,
-    font=\scriptsize]{状态变化：新建活动调度，旧调度保留};
+  \node[font=\scriptsize] at (7.3,1.25)
+    {状态变化：新建活动调度，旧调度保留};
   \node[font=\scriptsize,anchor=north] at (1.8,-1.0) {前置：旧调度保留};
   \node[font=\scriptsize,anchor=north] at (9.2,-1.0) {后置：新调度成为活动};
 \end{tikzpicture}
