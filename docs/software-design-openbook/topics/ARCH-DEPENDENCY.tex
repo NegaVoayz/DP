@@ -27,10 +27,10 @@
   \node[umlbox] (jdbc) at (-1.8,0.65) {JdbcOrderRepository};
   \node[umlbox] (report) at (-5.6,-0.3) {Report};
   \node[umlbox] (row) at (-1.8,-0.3) {OrderRow};
-  \node[umlbox] (reader) at (-5.6,-1.25) {Reader};
-  \node[umlbox] (writer) at (-1.8,-1.25) {Writer};
-  \node[umlbox] (format) at (1,-1.25) {FileFormat};
-  \coordinate (readerturn) at (1,-1.95);
+  \node[umlbox] (reader) at (-4.8,-1.25) {Reader};
+  \node[umlbox] (writer) at (0.4,-1.25) {Writer};
+  \node[umlbox] (format) at (-2.2,-1.25) {FileFormat};
+  \coordinate (readerturn) at (-2.2,-1.95);
   \draw[umldep] (ui) -- (jdbc);
   \draw[umldep] (report) -- (row);
   \draw[umldep] (row) -- (ui);
