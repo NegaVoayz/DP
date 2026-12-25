@@ -42,22 +42,22 @@ POS 销售中，ProductSpecification 表示“某型号商品的共用说明”�
     minimum width=2.2cm},
   tag/.style={fill=white,inner sep=2pt,outer sep=1pt,
     font=\scriptsize}]
-  \node[class] (spec) at (0,1.4) {
-    ProductSpecification\nodepart{two}description\\currentPrice};
-  \node[class] (item) at (0,-1.2) {
+  \node[class] (item) at (0,0) {
     Item\nodepart{two}serialNumber};
-  \node[class] (line) at (6,-1.2) {
+  \node[class] (spec) at (4.5,0) {
+    ProductSpecification\nodepart{two}description\\currentPrice};
+  \node[class] (line) at (9,0) {
     SaleLineItem\nodepart{two}quantity\\unitPrice};
-  \draw[umlassoc] (spec) --
-    node[pos=0.2,left,fill=white,inner sep=1pt,font=\scriptsize]{1}
-    node[pos=0.5,right,fill=white,inner sep=1pt,font=\scriptsize]{被描述}
-    node[pos=0.8,right,fill=white,inner sep=1pt,font=\scriptsize]{0..*}
-    (item);
-  \draw[umlassoc] (line.north west) --
-    node[pos=0.25,above,fill=white,inner sep=1pt,font=\scriptsize]{0..*}
-    node[pos=0.5,above,fill=white,inner sep=1pt,font=\scriptsize]{报价依据}
-    node[pos=0.75,above,fill=white,inner sep=1pt,font=\scriptsize]{1}
-    (spec.south east);
+  \draw[umlassoc] (item.east) --
+    node[pos=0.15,above,fill=white,inner sep=1pt,font=\scriptsize]{0..*}
+    node[pos=0.5,below,fill=white,inner sep=1pt,font=\scriptsize]{被描述}
+    node[pos=0.85,above,fill=white,inner sep=1pt,font=\scriptsize]{1}
+    (spec.west);
+  \draw[umlassoc] (spec.east) --
+    node[pos=0.15,above,fill=white,inner sep=1pt,font=\scriptsize]{1}
+    node[pos=0.5,below,fill=white,inner sep=1pt,font=\scriptsize]{报价依据}
+    node[pos=0.85,above,fill=white,inner sep=1pt,font=\scriptsize]{0..*}
+    (line.west);
 \end{tikzpicture}
 \end{center}
 \begin{itemize}

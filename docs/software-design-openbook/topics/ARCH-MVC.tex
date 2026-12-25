@@ -29,31 +29,32 @@ MVC 解决交互职责划分，分层解决系统职责与技术依赖；MVC 可
   \draw[umldep] (panel) -- (db);
   \draw[umldep] (panel) -- (views);
 
-  \node[font=\small\bfseries] at (3.2,2.25) {正例};
-  \node[umlbox] (controller) at (3.2,1.55) {SaleController};
-  \node[umlbox] (view) at (0.4,0.45) {SaleView};
-  \node[umlbox] (service) at (6,0.45) {SaleService};
-  \node[umlbox] (model) at (0.4,-0.85) {SaleModel};
-  \node[umlbox] (observer) at (3.2,-0.85) {Observer};
-  \node[umlbox] (domain) at (6,-0.85) {Domain};
-  \draw[umldep] (controller) -- (view);
-  \draw[umldep] (controller) -- (service);
-  \draw[umldep] (controller.south west) --
-    node[pos=0.5,left,fill=white,inner sep=1pt,font=\tiny]{调用模型}
-    (model.north east);
-  \draw[umldep] (view) --
-    node[midway,left,fill=white,inner sep=1pt,font=\tiny]{读取/订阅}
-    (model);
-  \draw[umldep] (model) --
-    node[midway,above,fill=white,inner sep=1pt,font=\tiny]{通知}
-    (observer);
-  \draw[umldep] (observer.north west) --
-    node[pos=0.5,left,fill=white,inner sep=1pt,font=\tiny]{更新}
-    (view.south east);
-  \draw[umldep] (service) -- (domain);
-  \draw[umldep] (service.south west) --
+  \node[font=\small\bfseries] at (3.2,2.55) {正例};
+  \node[umlbox] (controller) at (3.2,1.85) {SaleController};
+  \node[umlbox] (view) at (0.4,0.75) {SaleView};
+  \node[umlbox] (model) at (3.2,0.75) {SaleModel};
+  \node[umlbox] (service) at (6,0.75) {SaleService};
+  \node[umlbox] (observer) at (3.2,-0.45) {Observer};
+  \node[umlbox] (domain) at (6,-0.45) {Domain};
+  \draw[umldep] (controller.west) -- (0.4,1.85) -- (view.north);
+  \draw[umldep] (controller.east) --
+    node[midway,above,fill=white,inner sep=1pt,font=\tiny]{调用服务}
+    (service.west);
+  \draw[umldep] (controller.south) --
+    node[midway,right,fill=white,inner sep=1pt,font=\tiny]{调用模型}
+    (model.north);
+  \draw[umldep] (view.east) --
+    node[midway,above,fill=white,inner sep=1pt,font=\tiny]{读取/订阅}
+    (model.west);
+  \draw[umldep] (model.south) --
+    node[midway,right,fill=white,inner sep=1pt,font=\tiny]{通知}
+    (observer.north);
+  \draw[umldep] (observer.west) -- (0.4,-0.45) -- (view.south)
+    node[pos=0.35,below,fill=white,inner sep=1pt,font=\tiny]{更新};
+  \draw[umldep] (service.west) --
     node[midway,above,fill=white,inner sep=1pt,font=\tiny]{更新状态}
-    (model.north east);
+    (model.east);
+  \draw[umldep] (service.south) -- (domain.north);
   \begin{scope}[on background layer]
     \node[draw=black!35,dashed,rounded corners=2pt,inner sep=6pt,
       fit=(panel)(calc)(db)(views)] {};

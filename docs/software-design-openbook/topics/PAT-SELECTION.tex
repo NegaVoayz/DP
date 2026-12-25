@@ -34,8 +34,8 @@
   \node[selbox] (b) at (10.8,-0.3) {ConcreteB};
   \draw[umldep] (client.east) --
     node[sel label,above]{uses} (abstraction.west);
-  \draw[umlrealize] (a.west) -- (abstraction.east);
-  \draw[umlrealize] (b.west) -- (abstraction.east);
+  \draw[umlrealize] (a.west) -- (abstraction.north east);
+  \draw[umlrealize] (b.west) -- (abstraction.south east);
 
   \node[selbox] (context) at (0,-2.6) {Context};
   \node[selbox] (strategy) at (5.4,-2.6) {Strategy};
@@ -45,8 +45,8 @@
     node[sel label,pos=0.12,above]{1}
     node[sel label,pos=0.88,above]{0..1}
     node[sel label,midway,below]{strategy} (strategy.west);
-  \draw[umlrealize] (sa.west) -- (strategy.east);
-  \draw[umlrealize] (sb.west) -- (strategy.east);
+  \draw[umlrealize] (sa.west) -- (strategy.north east);
+  \draw[umlrealize] (sb.west) -- (strategy.south east);
 \end{tikzpicture}
 \end{center}
 

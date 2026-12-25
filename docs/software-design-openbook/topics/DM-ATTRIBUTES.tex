@@ -22,11 +22,11 @@
 \begin{tikzpicture}
   \node[umlclass,font=\ttfamily\scriptsize] (repair) at (0,0) {
     报修单\nodepart{two}数量\\故障内容\\评分\\状态};
-  \node[umlclass,font=\ttfamily\scriptsize] (worker) at (0,-2.9) {
+  \node[umlclass,font=\ttfamily\scriptsize] (worker) at (3.7,-2.9) {
     维修工\nodepart{two}工号\\姓名};
   \node[umlclass,font=\ttfamily\scriptsize] (dispatch) at (3.7,0) {
     调度记录\nodepart{two}调度时间\\状态};
-  \node[umlclass,font=\ttfamily\scriptsize] (money) at (3.7,-2.9) {
+  \node[umlclass,font=\ttfamily\scriptsize] (money) at (0,-2.9) {
     金额\nodepart{two}数值\\币种};
   \node[umlclass,font=\ttfamily\scriptsize] (activity) at (7.4,0) {
     维修活动\nodepart{two}开始\\结束\\处理内容};
@@ -37,20 +37,20 @@
     node[pos=0.5,above,fill=white,inner sep=1pt,font=\scriptsize]{经历}
     node[pos=0.8,above,fill=white,inner sep=1pt,font=\scriptsize]{0..*}
     (dispatch.west);
-  \draw[umlassoc] (dispatch.south east) to[bend right=18]
+  \draw[umlassoc] (dispatch.south) --
     node[pos=0.2,above,fill=white,inner sep=1pt,font=\scriptsize]{1}
     node[pos=0.5,above,fill=white,inner sep=1pt,font=\scriptsize]{派工}
     node[pos=0.8,above,fill=white,inner sep=1pt,font=\scriptsize]{0..*}
-    (worker.north east);
+    (worker.north);
   \draw[umlassoc] (dispatch) --
     node[pos=0.5,above,fill=white,inner sep=1pt,font=\scriptsize]{分解为}
     node[pos=0.22,below,fill=white,inner sep=1pt,font=\scriptsize]{1}
     node[pos=0.78,below,fill=white,inner sep=1pt,font=\scriptsize]{0..*}
     (activity);
-  \draw[umlassoc] (repair.south east) to[bend right=22]
+  \draw[umlassoc] (repair.south) --
     node[pos=0.25,right,fill=white,inner sep=1pt,font=\scriptsize]{0..1}
     node[pos=0.5,right,fill=white,inner sep=1pt,font=\scriptsize]{费用}
-    (money.north west);
+    (money.north);
   \draw[umlassoc] (activity) --
     node[pos=0.5,right,fill=white,inner sep=1pt,font=\scriptsize]{使用}
     (period);

@@ -34,12 +34,12 @@
   \node[umlbox] (app) at (1,1.15) {Application};
   \node[umlbox] (dom) at (1,0.3) {Domain};
   \node[umlbox] (repo) at (3.7,0.3) {<<interface>>\\Repository};
-  \node[umlbox] (tech) at (3.7,-0.6) {TechService};
+  \node[umlbox] (tech) at (1,-0.6) {TechService};
   \node[umlbox] (jdbc) at (7.1,0.3) {JdbcRepository};
   \draw[umldep] (ui) -- (app);
   \draw[umldep] (app) -- (dom);
   \draw[umldep] (dom) -- (repo);
-  \draw[umldep] (dom) -- (tech);
+  \draw[umldep] (dom.south) -- (tech.north);
   \draw[umlrealize] (jdbc) -- (repo);
 \end{tikzpicture}
 \end{center}

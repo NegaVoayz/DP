@@ -20,6 +20,8 @@
 \subsection*{最小反例与正例}
 \begin{center}
 \begin{tikzpicture}[font=\scriptsize,node distance=0.6cm]
+  \node[font=\scriptsize\bfseries] at (-4.5,3.0) {反例：类型分支};
+  \node[font=\scriptsize\bfseries] at (2.6,3.0) {正例：统一抽象};
   \node[umlbox] (bad) at (-6,1.4) {BadCanvas};
   \node[umlbox] (bc) at (-3,2.1) {Circle};
   \node[umlbox] (bs) at (-3,0.7) {Square};
@@ -37,6 +39,8 @@
   \draw[umlherit] (circle) -- (shape);
   \draw[umlherit] (square) -- (shape);
 
+  \node[font=\scriptsize\bfseries,anchor=west] at (-6,-0.55)
+    {正例：能力接口与组合};
   \node[umlbox] (shop) at (-6,-1.6) {ShoppingSimulator};
   \node[umlbox] (ican) at (-1.9,-1.6) {«interface»\\ICanShopping};
   \node[umlbox] (girl) at (0.8,-0.6) {Girl};
@@ -45,9 +49,9 @@
   \node[umlbox] (person) at (4,-0.6) {Person};
   \draw[umldep] (shop) --
     node[above,fill=white,inner sep=2pt]{shop()} (ican);
-  \draw[umlrealize] (girl.west) -- (ican.east);
+  \draw[umlrealize] (girl.west) -- (ican.north east);
   \draw[umlrealize] (boy.west) -- (ican.east);
-  \draw[umlrealize] (dog.west) -- (ican.east);
+  \draw[umlrealize] (dog.west) -- (ican.south east);
   \draw[umlassoc] (girl) --
     node[above,fill=white,inner sep=2pt]{关联} (person);
 \end{tikzpicture}

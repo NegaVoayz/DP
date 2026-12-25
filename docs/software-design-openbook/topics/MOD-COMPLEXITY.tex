@@ -26,6 +26,8 @@ pp.8--17、19--24、26--42、44--50、52--65。
 \subsection*{最小反例与正例}
 \begin{center}
 \begin{tikzpicture}[font=\scriptsize,node distance=0.45cm]
+  \node[font=\scriptsize\bfseries,anchor=west] at (-0.7,1.15)
+    {反例：浅模块与格式知识泄露};
   \node[umlbox] (caller) at (0,0) {Caller};
   \node[umlbox] (a) at (2.0,0) {A};
   \node[umlbox] (b) at (4.0,0) {B};
@@ -39,6 +41,8 @@ pp.8--17、19--24、26--42、44--50、52--65。
   \draw[umldep] (parser.east) -- (6.1,-0.65) -- (format.215)
     node[midway,below,fill=white,inner sep=1pt]{解析};
 
+  \node[font=\scriptsize\bfseries,anchor=west] at (-0.7,-1.25)
+    {正例：深模块隐藏内部实现};
   \node[umlbox] (client) at (0,-2.3) {Caller};
   \node[umlclass] (http) at (2.7,-2.3) {
     HttpRequest\nodepart{two}+get(url)};

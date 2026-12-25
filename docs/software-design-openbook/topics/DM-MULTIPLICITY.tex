@@ -86,22 +86,22 @@
     minimum width=1.6cm,minimum height=0.7cm},
   tag/.style={fill=white,inner sep=2pt,outer sep=1pt,
     font=\scriptsize}]
-  \node[class] (repair) at (0,1.4) {报修单};
-  \node[class] (complaint) at (4.6,1.4) {投诉};
-  \node[class] (dispatch) at (0,-0.6) {调度记录};
-  \node[class] (activity) at (4.6,-0.6) {维修活动};
-  \node[class] (worker) at (-4.6,-0.6) {维修工};
-  \node[class] (category) at (-4.6,-2.2) {故障类别};
-  \draw[umlassoc] (repair.south) --
-    node[pos=0.16,right,tag]{1}
-    node[pos=0.5,right,tag]{调度历史}
-    node[pos=0.84,right,tag]{0..*}
-    (dispatch.north);
-  \draw[umlassoc] (repair.south east) to[bend right=22]
-    node[pos=0.18,below,tag]{1}
-    node[pos=0.5,below,tag]{当前调度}
-    node[pos=0.82,below,tag]{0..1}
-    (dispatch.south west);
+  \node[class] (repair) at (0,2.0) {报修单};
+  \node[class] (complaint) at (5.0,2.0) {投诉};
+  \node[class] (dispatch) at (0,0) {调度记录};
+  \node[class] (activity) at (5.0,0) {维修活动};
+  \node[class] (worker) at (-5.0,0) {维修工};
+  \node[class] (category) at (-5.0,-1.8) {故障类别};
+  \draw[umlassoc] (repair.south west) to[bend right=18]
+    node[pos=0.18,left,tag]{1}
+    node[pos=0.5,left,tag]{调度历史}
+    node[pos=0.82,left,tag]{0..*}
+    (dispatch.north west);
+  \draw[umlassoc] (repair.south east) to[bend left=18]
+    node[pos=0.18,right,tag]{1}
+    node[pos=0.5,right,tag]{当前调度}
+    node[pos=0.82,right,tag]{0..1}
+    (dispatch.north east);
   \draw[umlassoc] (dispatch.east) --
     node[pos=0.18,above,tag]{1}
     node[pos=0.5,above,tag]{执行历史}

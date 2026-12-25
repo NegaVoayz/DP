@@ -59,16 +59,16 @@
     font=\scriptsize}]
   \node[class] (repair) at (0,1.4) {报修单};
   \node[class] (category) at (8.8,1.4) {故障类别};
-  \node[class] (dispatch) at (0,0) {调度记录};
-  \node[class] (activity) at (4.4,0) {维修活动};
-  \node[class] (dispatcher) at (0,-1.4) {调度员};
+  \node[class] (activity) at (0,0) {维修活动};
+  \node[class] (dispatch) at (4.4,0) {调度记录};
+  \node[class] (dispatcher) at (4.4,-1.4) {调度员};
   \node[class] (worker) at (8.8,-1.4) {维修工};
   \draw[umlassoc] (category.west) --
     node[pos=0.5,above,tag]{分类} (repair.east);
-  \draw[umlassoc] (repair.south east) --
-    node[pos=0.5,above,tag]{包含} (activity.north west);
-  \draw[umlassoc] (dispatch.east) --
-    node[pos=0.5,above,tag]{分解为} (activity.west);
+  \draw[umlassoc] (repair.south) --
+    node[pos=0.5,right,tag]{包含} (activity.north);
+  \draw[umlassoc] (dispatch.west) --
+    node[pos=0.5,above,tag]{分解为} (activity.east);
   \draw[umlassoc] (dispatcher.north) --
     node[pos=0.5,right,tag]{执行} (dispatch.south);
   \draw[umlassoc] (worker.north) --
@@ -114,16 +114,16 @@
 
   \node[class,minimum height=1.2cm] (flight) at (9.2,1) {航班};
   \node[class,minimum height=1.2cm] (airport) at (13.2,1) {机场};
-  \draw[umlassoc] (flight.east) to[bend left=24]
+  \draw[umlassoc] (flight.north east) to[bend left=24]
     node[pos=0.18,above,tag]{1}
     node[pos=0.5,above,tag]{出发}
     node[pos=0.82,above,tag]{*}
-    (airport.west);
-  \draw[umlassoc] (flight.east) to[bend right=24]
-    node[pos=0.18,above,tag]{1}
-    node[pos=0.5,above,tag]{抵达}
-    node[pos=0.82,above,tag]{*}
-    (airport.west);
+    (airport.north west);
+  \draw[umlassoc] (flight.south east) to[bend right=24]
+    node[pos=0.18,below,tag]{1}
+    node[pos=0.5,below,tag]{抵达}
+    node[pos=0.82,below,tag]{*}
+    (airport.south west);
 \end{tikzpicture}
 \end{center}
 
