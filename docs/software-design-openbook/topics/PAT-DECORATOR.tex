@@ -35,18 +35,18 @@ Decorator 在运行时给\Term{单个对象动态叠加职责}。Component 定�
   \draw[umldep] (client) --
     node[above,inner sep=2pt,
       font=\scriptsize]{使用} (component);
-  \draw[umlherit] (concrete.north) -- (component.south);
+  \draw[umlrealize] (concrete.north) -- (component.south);
   \draw[umlrealize] (decorator.north west)
     to[out=120,in=60] node[above,inner sep=2pt,
       font=\scriptsize]{实现} (component.north east);
   \draw[umlherit] (cd.north) -- (decorator.south);
   \draw[umlassoc] (decorator.west) --
     node[above,pos=0.18,inner sep=2pt,
-      font=\scriptsize]{1}
+      font=\scriptsize]{0..*}
     node[below,pos=0.5,inner sep=2pt,
       font=\scriptsize]{component}
     node[above,pos=0.82,inner sep=2pt,
-      font=\scriptsize]{0..1} (component.east);
+      font=\scriptsize]{1} (component.east);
 \end{tikzpicture}
 \end{center}
 

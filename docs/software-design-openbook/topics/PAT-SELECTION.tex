@@ -42,8 +42,8 @@
   \node[selbox] (sa) at (10.8,-1.6) {ConcreteStrategyA};
   \node[selbox] (sb) at (10.8,-3.6) {ConcreteStrategyB};
   \draw[umlassoc] (context.east) --
-    node[sel label,pos=0.12,above]{1}
-    node[sel label,pos=0.88,above]{0..1}
+    node[sel label,pos=0.12,above]{0..*}
+    node[sel label,pos=0.88,above]{1}
     node[sel label,midway,below]{strategy} (strategy.west);
   \draw[umlrealize] (sa.west) -- (strategy.north east);
   \draw[umlrealize] (sb.west) -- (strategy.south east);

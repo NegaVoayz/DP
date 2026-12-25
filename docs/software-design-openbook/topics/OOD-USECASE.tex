@@ -80,7 +80,7 @@
 范围：物业报修系统。级别：用户目标。主参与者：业主或代录入的调度员。前置：报修人可被识别。成功保证：报修已登记并可被调度。
 \end{answerbox}
 \begin{enumerate}
-  \item 报修人描述故障，系统登记报修时间、内容、来源和报修人。
+  \item 报修人描述故障，调度员录入报修时间、内容、来源和报修人。
   \item 调度员确定故障类别，系统推荐能处理该类的维修工。
   \item 调度员选择工人并提交调度，系统建立活动调度并通知工人。
   \item 工人开始并完成维修，系统记录每次活动的起止和处理内容。
@@ -125,42 +125,21 @@
 
 \subsection*{用户故事速记}
 \begin{center}
-\begin{tikzpicture}[font=\scriptsize,
-  include/.style={-{Latex[length=3mm]},dashed,thick,rounded corners=2mm,shorten >=2pt}]
-  \node[umlbox] (owner) at (0,1.2) {业主};
-  \node[umlbox] (worker) at (0,0) {维修工};
-  \node[umlbox] (dispatcher) at (0,-1.2) {调度员};
-  \node[draw,rectangle,minimum width=8.2cm,minimum height=5.0cm,
-    label={[anchor=north west]north west:物业报修系统}]
-    (boundary) at (5.2,-0.3) {};
-  \node[draw,rounded corners=9pt,minimum width=2.1cm,
-    minimum height=0.52cm] (register) at (3.2,1.2) {登记报修};
-  \node[draw,rounded corners=9pt,minimum width=2.1cm,
-    minimum height=0.52cm] (execute) at (3.2,0) {执行维修};
-  \node[draw,rounded corners=9pt,minimum width=2.1cm,
-    minimum height=0.52cm] (assign) at (3.2,-1.2) {安排维修};
-  \node[draw,rounded corners=9pt,minimum width=2.1cm,
-    minimum height=0.52cm] (process) at (6.6,0) {处理报修};
-  \node[draw,rounded corners=9pt,minimum width=2.1cm,
-    minimum height=0.52cm] (rate) at (6.6,-2.0) {提交评价};
-  \draw[umlassoc] (owner.east) -- (register.west);
-  \draw[umlassoc] (worker.east) -- (execute.west);
+\begin{tikzpicture}[font=\scriptsize]
+  \draw (1.5,2.4) rectangle (7,-2.7);
+  \node at (4.25,2.05) {物业报修系统};
+  \node[umlbox] (dispatcher) at (0,0.95) {调度员};
+  \node[umlbox] (worker) at (0,-0.7) {维修工};
+  \node[umlbox] (owner) at (0,-1.8) {报修人};
+  \foreach \id/\y/\title in {register/1.45/登记报修,assign/0.45/安排维修,
+    execute/-0.7/记录维修活动,rate/-1.8/提交评价}{
+    \node[draw,rounded corners=9pt,minimum width=2.8cm,
+      minimum height=0.6cm] (\id) at (4.25,\y) {\title};
+  }
+  \draw[umlassoc] (dispatcher.east) -- (register.west);
   \draw[umlassoc] (dispatcher.east) -- (assign.west);
-  \draw[umlassoc,rounded corners=2mm]
-    (owner.north) -- (0,2.7) -- (8.7,2.7)
-    -- (8.7,-2.0) -- (rate.east);
-  \draw[include]
-    (process.north) -- (6.6,1.2) -- (register.east)
-    node[pos=0.5,above=3pt,inner sep=1.5pt,
-      font=\scriptsize]{<<include>>};
-  \draw[include]
-    (process.west) -- (execute.east)
-    node[pos=0.5,above=3pt,inner sep=1.5pt,
-      font=\scriptsize]{<<include>>};
-  \draw[include]
-    (process.south) -- (6.6,-1.2) -- (assign.east)
-    node[pos=0.5,below=3pt,inner sep=1.5pt,
-      font=\scriptsize]{<<include>>};
+  \draw[umlassoc] (worker.east) -- (execute.west);
+  \draw[umlassoc] (owner.east) -- (rate.west);
 \end{tikzpicture}
 \end{center}
 \subsection*{用户故事的用法}
