@@ -98,7 +98,7 @@
     node[pos=0.82,left,tag]{0..*}
     (dispatch.north west);
   \draw[umlassoc] (repair.south east) to[bend left=18]
-    node[pos=0.18,right,tag]{1}
+    node[pos=0.18,right,tag]{0..1}
     node[pos=0.5,right,tag]{当前调度}
     node[pos=0.82,right,tag]{0..1}
     (dispatch.north east);
@@ -110,7 +110,7 @@
   \draw[umlassoc] (worker.east) --
     node[pos=0.16,above,tag]{0..*}
     node[pos=0.5,above,tag]{能处理}
-    node[pos=0.84,above,tag]{0..*}
+    node[pos=0.84,above,tag]{1..*}
     (category.west);
   \draw[umlassoc] (repair.east) --
     node[pos=0.18,above,tag]{1}

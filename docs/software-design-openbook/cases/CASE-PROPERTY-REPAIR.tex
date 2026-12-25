@@ -35,20 +35,20 @@
   \node[umlclass,font=\ttfamily\scriptsize,inner sep=3pt]
     (activity) at (3.2,-2.5) { 维修活动\nodepart{two}开始时间\\结束时间\\处理内容};
   \node[umlclass,font=\ttfamily\scriptsize,inner sep=3pt]
-    (complaint) at (6.4,-2.5) { 投诉\nodepart{two}投诉文字\\状态};
+    (complaint) at (6.4,-2.5) { 投诉\nodepart{two}投诉文字\\发起时间\\状态\\处理情况\\关闭时间};
   \node[umlclass,font=\ttfamily\scriptsize,inner sep=3pt]
     (statement) at (9.6,-2.5) { 情况说明\nodepart{two}说明内容\\提交时间};
   \node[umlclass,font=\ttfamily\scriptsize,inner sep=3pt]
     (review) at (12.8,-2.5) { 评价\nodepart{two}响应评分\\态度评分\\结果评分};
   \node[umlclass,font=\ttfamily\scriptsize,inner sep=3pt]
-    (participant) at (6.4,-5) { 投诉参与人\nodepart{two}参与角色}; \end{tikzpicture}
+    (participant) at (6.4,-4.25) { 投诉参与人\nodepart{two}参与角色}; \end{tikzpicture}
 \end{center}
 
 \subsection*{核心 UML 骨架}
 
 \begin{center} \begin{tikzpicture}
   \begin{scope}[xshift=-0.4cm]
-  \node[font=\small\bfseries] at (3.6,3.8) {调度与维修};
+  \node[font=\small\bfseries] at (3.6,4.2) {调度与维修};
   \node[umlclass,font=\ttfamily\normalsize,inner sep=4pt] (repair) at (0,0) {
     报修单\nodepart{two}~}; \node[umlclass,font=\ttfamily\normalsize,inner sep=4pt]
     (dispatch) at (3.6,0) { 调度记录\nodepart{two}~};
@@ -64,21 +64,21 @@
     node[midway,above,inner sep=1pt,font=\small]{经历}
     node[pos=0.88,above,inner sep=1pt,font=\small]{0..*}
     (dispatch.north west); \draw[umlassoc] (repair.south east) to[bend right=22]
-    node[pos=0.12,below,inner sep=1pt,font=\small]{1}
-    node[midway,below,inner sep=1pt,font=\small]{当前调度}
+    node[pos=0.12,below,inner sep=1pt,font=\small]{0..1}
+    node[midway,below=5pt,inner sep=1pt,font=\small]{当前调度}
     node[pos=0.88,below,inner sep=1pt,font=\small]{0..1}
     (dispatch.south west); \draw[umlassoc] (dispatcher.south) --
     node[pos=0.5,right,inner sep=1pt,font=\small]{执行}
     node[pos=0.15,left,inner sep=1pt,font=\small]{1}
     node[pos=0.85,left,inner sep=1pt,font=\small]{0..*}
     (dispatch.north); \draw[umlassoc] (dispatch.east) --
-    node[pos=0.12,below,inner sep=1pt,font=\small]{1}
+    node[pos=0.12,below,inner sep=1pt,font=\small]{0..*}
     node[midway,above,inner sep=1pt,font=\small]{承接}
-    node[pos=0.88,below,inner sep=1pt,font=\small]{0..*}
+    node[pos=0.88,below,inner sep=1pt,font=\small]{1}
     (worker.west); \draw[umlassoc] (worker.north) --
     node[pos=0.5,right,inner sep=1pt,font=\small]{能处理}
-    node[pos=0.15,left,inner sep=1pt,font=\small]{1..*}
-    node[pos=0.85,left,inner sep=1pt,font=\small]{0..*}
+    node[pos=0.15,left,inner sep=1pt,font=\small]{0..*}
+    node[pos=0.85,left,inner sep=1pt,font=\small]{1..*}
     (category.south); \draw[umlassoc,rounded corners=2mm]
     (category.north) -- (7.2,3.25)
     -- node[pos=0.15,above,inner sep=1pt,font=\small]{1}
@@ -97,8 +97,8 @@
     (activity.north);
 
   \end{scope}
-  \begin{scope}[xshift=10.2cm,scale=0.95]
-  \node[font=\small\bfseries] at (1.8,4.5) {投诉与评价};
+  \begin{scope}[xshift=10.2cm,scale=0.95,yscale=0.84]
+  \node[font=\small\bfseries] at (1.8,4.65) {投诉与评价};
     \node[umlclass,font=\ttfamily\normalsize,inner sep=4pt] (repair2) at (0,0) {
       报修单\nodepart{two}~};
     \node[umlclass,font=\ttfamily\normalsize,inner sep=4pt]
@@ -106,15 +106,15 @@
     \node[umlclass,font=\ttfamily\normalsize,inner sep=4pt]
       (complaint) at (0,-2.2) { 投诉\nodepart{two}~};
     \node[umlclass,font=\ttfamily\normalsize,inner sep=4pt]
-      (statement) at (3.6,-2.2) { 情况说明\nodepart{two}~};
+      (statement) at (0,-6.7) { 情况说明\nodepart{two}~};
     \node[umlclass,font=\ttfamily\normalsize,inner sep=4pt]
       (owner2) at (0,2.6) { 报修人\nodepart{two}~};
     \node[umlclass,font=\ttfamily\normalsize,inner sep=4pt]
       (manager) at (3.6,2.6) { 物业经理\nodepart{two}~};
     \node[umlclass,font=\ttfamily\normalsize,inner sep=4pt]
-      (participant) at (3.6,-4.5) { 投诉参与人\nodepart{two}参与角色};
+      (person) at (3.6,-4.5) { 人员\nodepart{two}工号};
     \node[umlclass,font=\ttfamily\normalsize,inner sep=4pt]
-      (party) at (0,-4.5) { 人员\nodepart{two}~}; \draw[umlassoc]
+      (participant) at (0,-4.5) { 投诉参与人\nodepart{two}参与角色}; \draw[umlassoc]
       (repair2.east) --
       node[pos=0.12,below,inner sep=1pt,font=\small]{1}
       node[midway,above,inner sep=1pt,font=\small]{获得}
@@ -123,11 +123,7 @@
       node[pos=0.5,left,inner sep=1pt,font=\small]{收到}
       node[pos=0.15,right,inner sep=1pt,font=\small]{1}
       node[pos=0.85,right,inner sep=1pt,font=\small]{0..*}
-      (complaint.north); \draw[umlassoc] (complaint.east) --
-      node[pos=0.12,below,inner sep=1pt,font=\small]{1}
-      node[midway,above,inner sep=1pt,font=\small]{要求}
-      node[pos=0.88,below,inner sep=1pt,font=\small]{0..*}
-      (statement.west); \draw[umlassoc] (owner2.south) --
+      (complaint.north); \draw[umlassoc] (owner2.south) --
       node[pos=0.5,right,inner sep=1pt,font=\small]{提交}
       node[pos=0.15,left,inner sep=1pt,font=\small]{1}
       node[pos=0.85,right,inner sep=1pt,font=\small]{0..*}
@@ -139,20 +135,22 @@
     \draw[umlassoc,rounded corners=2mm]
       (manager.north) -- (3.6,3.8) -- (-1.6,3.8) -- (-1.6,-2.2)
       -- (complaint.west);
-    \node[above=3pt,inner sep=1pt,font=\small] at (2.8,3.8) {0..*};
-    \node[right=5pt,inner sep=1pt,font=\small] at (-1.6,0.2) {处理};
-    \node[below=3pt,inner sep=1pt,font=\small] at (-0.8,-2.2) {0..1};
-    \draw[umlassoc] (complaint.south) -- (party.north)
-      node[pos=0.15,right,inner sep=1pt,font=\small]{1..*}
-      node[pos=0.5,left,inner sep=1pt,font=\small]{涉及}
+    \node[above=3pt,inner sep=1pt,font=\small] at (2.8,3.8) {0..1};
+    \node[right=5pt,inner sep=1pt,font=\small] at (-1.6,-0.55) {处理};
+    \node[below=3pt,inner sep=1pt,font=\small] at (-1.15,-2.2) {0..*};
+    \draw[umlassoc] (complaint.south) -- (participant.north)
+      node[pos=0.15,right,inner sep=1pt,font=\small]{1}
+      node[midway,left,inner sep=1pt,font=\small]{涉及}
       node[pos=0.85,right,inner sep=1pt,font=\small]{0..*};
-    \draw[dashed] (complaint.east) -- (participant.west);
-    \node[anchor=west,font=\small] at (1.5,-3.0) {关联类};
-    \draw[umlassoc] (participant.north) --
-      node[pos=0.5,right,inner sep=1pt,font=\small]{提交}
-      node[pos=0.15,left=4pt,inner sep=1pt,font=\small]{0..1}
-      node[pos=0.85,left=4pt,inner sep=1pt,font=\small]{1}
-      (statement.south); \end{scope} \end{tikzpicture} \end{center}
+    \draw[umlassoc] (participant.east) -- (person.west)
+      node[pos=0.12,above,font=\small]{0..*}
+      node[midway,below,font=\small]{对应}
+      node[pos=0.88,above,font=\small]{1};
+    \draw[umlassoc] (participant.south) -- (statement.north)
+      node[pos=0.24,right,font=\small]{1}
+      node[midway,left,font=\small]{提交}
+      node[pos=0.76,right,font=\small]{0..1};
+  \end{scope} \end{tikzpicture} \end{center}
 
 \section*{物业报修：流程、不变量与操作契约} \markboth{物业报修：流程与约束}{物业报修：流程与约束}
 
@@ -179,7 +177,9 @@
 \subsection*{投诉闭环} \begin{enumerate} \item 报修人可对同一报修发起多次投诉。
   \item 截至投诉发起时，参与处理的维修工和该报修调度员收到投诉。 \item 每位应说明人员提交情况说明，记录提交人和时间。
   \item 物业经理在全部应说明者提交后处理投诉，记录处理情况并关闭。 \end{enumerate}
-不变量：投诉关闭前，所有应提交情况说明的人员均已提交；关闭后处理结果和说明仍可查询。投诉参与人记录“当时参与过处理的维修工和该报修调度员”这一角色快照；情况说明记录实际提交人，经理处理关联记录实际处理人，不能用当前人员表反推历史责任。
+不变量：投诉关闭前，所有应提交情况说明的人员均已提交；关闭后处理结果和说明仍可查询。
+每份投诉按发起时的工号和角色冻结应说明名单，每人一条参与记录，未提交时对应零条说明。
+人员包括维修工和调度员。后续改派不改变既有名单，关闭时须关联一名实际处理经理。
 
 \subsection*{并发、失败原子性与幂等检查}
 \begin{itemize}

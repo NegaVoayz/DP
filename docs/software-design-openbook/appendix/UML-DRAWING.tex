@@ -128,7 +128,7 @@ Subject 应依赖 Observer 抽象。通知方法写在 Subject 中，
   \item 每个对象先画方框，再向下画虚线生命线。
   \item 消息从上到下表示时间顺序；实线箭头表示调用，
   虚线箭头表示返回。
-  \item 循环、条件用虚线片段框住，并标 \texttt{loop} 或 \texttt{alt}。
+  \item 循环、条件用实线组合片段框住，并标 \texttt{loop} 或 \texttt{alt}。
 \end{enumerate}
 
 \begin{center}
@@ -142,17 +142,19 @@ Subject 应依赖 Observer 抽象。通知方法写在 Subject 中，
     (7,-1.0);
   \draw[ret] (7,-1.8) -- node[midway,above,
     inner sep=1pt,font=\scriptsize]{dispatchResult} (0,-1.8);
-  \draw[dashed] (-0.35,-2.45) rectangle (7.35,-5.65);
-  \node[anchor=south west,inner sep=1pt,font=\scriptsize]
-    at (0.35,-2.35) {loop [每个维修活动]};
-  \draw[msg] (0,-3.0) -- node[midway,above,
+  \node[font=\small] (worker) at (14,0) {维修工};
+  \draw[life] (worker.south) -- (14,-6.0);
+  \draw (6.65,-2.1) rectangle (14.35,-5.65);
+  \node[anchor=north west,inner sep=1pt,font=\scriptsize]
+    at (7.2,-2.1) {loop [每个维修活动]};
+  \draw[msg] (14,-3.0) -- node[midway,above,
     inner sep=1pt,font=\scriptsize]{startActivity(dispatchId)} (7,-3.0);
   \draw[ret] (7,-3.65) -- node[midway,above,
-    inner sep=1pt,font=\scriptsize]{activityId} (0,-3.65);
-  \draw[msg] (0,-4.35) -- node[midway,above,
-    inner sep=1pt,font=\scriptsize]{finishActivity(activityId)} (7,-4.35);
+    inner sep=1pt,font=\scriptsize]{activityId} (14,-3.65);
+  \draw[msg] (14,-4.35) -- node[midway,above,
+    inner sep=1pt,font=\scriptsize]{finishActivity(activityId, result)} (7,-4.35);
   \draw[ret] (7,-5.0) -- node[midway,above,
-    inner sep=1pt,font=\scriptsize]{finishResult} (0,-5.0);
+    inner sep=1pt,font=\scriptsize]{finishResult} (14,-5.0);
 \end{tikzpicture}
 \end{center}
 \noindent\textit{图注：loop 的每次迭代均返回一个新的 activityId。}

@@ -38,9 +38,9 @@
     node[pos=0.8,above,inner sep=1pt,font=\scriptsize]{0..*}
     (dispatch.west);
   \draw[umlassoc] (dispatch.south) --
-    node[pos=0.2,right=4pt,inner sep=1pt,font=\scriptsize]{1}
+    node[pos=0.2,right=4pt,inner sep=1pt,font=\scriptsize]{0..*}
     node[pos=0.5,right=4pt,inner sep=1pt,font=\scriptsize]{派工}
-    node[pos=0.8,right=4pt,inner sep=1pt,font=\scriptsize]{0..*}
+    node[pos=0.8,right=4pt,inner sep=1pt,font=\scriptsize]{1}
     (worker.north);
   \draw[umlassoc] (dispatch) --
     node[pos=0.5,above,inner sep=1pt,font=\scriptsize]{分解为}

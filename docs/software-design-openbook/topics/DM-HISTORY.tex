@@ -33,7 +33,7 @@
     node[pos=0.8,above,inner sep=1pt,font=\scriptsize]{0..*}
     (dispatch);
   \draw[umlassoc] (repair.south east) to[bend right=24]
-    node[pos=0.22,below,inner sep=1pt,font=\scriptsize]{1}
+    node[pos=0.22,below,inner sep=1pt,font=\scriptsize]{0..1}
     node[pos=0.5,below,inner sep=1pt,font=\scriptsize]{当前调度}
     node[pos=0.78,below,inner sep=1pt,font=\scriptsize]{0..1}
     (dispatch.south west);
@@ -56,7 +56,7 @@
 
 \subsection*{不变量写法}
 \begin{answerbox}{不变量}
-一个报修单在同一时刻至多有一个“活动中”的调度记录。一次维修活动有且只有一次开始和结束记录。投诉关闭前，所有应提交情况说明的人员均已提交。
+一个报修单在同一时刻至多有一个“活动中”的调度记录。当前调度须属于本单历史，已结束的调度不再是任何报修单的当前调度。维修活动开始时结束时间可空，完成后须有结束时间。投诉关闭前，所有应提交情况说明的人员均已提交。
 \end{answerbox}
 
 \subsection*{物流记录类}

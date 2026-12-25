@@ -65,8 +65,8 @@ final class Cart {
   \node[umlclass] (hour) at (4.8,-1.0) {PerHourStrategy};
   \node[umlclass] (cart) at (-5.2,0) {Cart\nodepart{two}
     -strategy : PricingStrategy\\+checkout(order)};
-  \draw[umlherit] (task.west) -- (strategy.north east);
-  \draw[umlherit] (hour.west) -- (strategy.south east);
+  \draw[umlrealize] (task.west) -- (strategy.north east);
+  \draw[umlrealize] (hour.west) -- (strategy.south east);
   \draw[umlassoc] (cart.east) --
     node[midway,above=2pt,inner sep=2pt,font=\tiny]{strategy}
     (strategy.west);
