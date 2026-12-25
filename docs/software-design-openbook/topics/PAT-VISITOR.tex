@@ -71,7 +71,7 @@ class ConcreteElement implements Element {
 \end{warnbox}
 
 
-\subsection*{补充：accept 的遍历职责与双分派全过程}
+\subsection*{accept 的遍历职责与双分派全过程}
 元素本身决定如何暴露自己的孩子，因此递归遍历可以由聚合元素的 \texttt{accept} 承担。以文档节点为例，\texttt{Document.accept(v)} 先让访问者处理当前节点，再对每个子节点调用 \texttt{child.accept(v)}；到达文本、图片等叶子时结束递归。这样遍历结构留在对象结构内部，客户端不必知道节点如何存储。若让访问者自己遍历，则必须把子节点暴露给访问者，封装边界随之改变；两种方式都是合法变体，但责任必须明确，不能两边各遍历一半。
 
 \begin{lstlisting}
@@ -104,7 +104,7 @@ class Text extends Node {
   \texttt{visit(Leaf)}。
 \end{enumerate}
 
-\subsection*{补充：root.accept 与 visitor.visit 的输出差异}
+\subsection*{root.accept 与 visitor.visit 的输出差异}
 \begin{center}
 \begin{tabular}{lll}
 \toprule
@@ -117,7 +117,7 @@ class Text extends Node {
 \end{center}
 例如文档根节点含一个文本子节点，\texttt{root.accept(v)} 会依次访问根节点和文本节点；直接调用 \texttt{v.visit(root)} 不会自动进入子节点，因而缺少文本节点的内容。若直接调用时只存在 \texttt{visit(Node)}，连元素类型分派也消失了。这个区别也是遍历责任归属的直接证据。
 
-\subsection*{补充：封装代价与常见变体}
+\subsection*{封装代价与常见变体}
 \begin{itemize}
   \item 元素必须知道 \texttt{Visitor} 协议，形成“元素接口 $\rightarrow$ Visitor 接口”的双向概念依赖；把
   Visitor 放进独立包可减轻编译耦合，却不能消除协议依赖。

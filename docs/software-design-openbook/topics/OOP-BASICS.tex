@@ -89,7 +89,7 @@ Canvas 对 Shape 调用 draw，运行时选择实际实现；购物能力用接�
 \IndexLink{solid-lsp}{里氏替换}；\IndexLink{mod-complexity}{深模块}。
 
 
-\subsection*{补充：向上转型、override 与 overload}
+\subsection*{向上转型、override 与 overload}
 向上转型是把子类引用赋给父类或父接口类型的变量。它只改变“通过哪个静态类型看对象”，不创建新对象，也不削减对象实际拥有的行为；调用被重写的方法时，仍执行实际对象的实现。
 
 \begin{lstlisting}
@@ -122,7 +122,7 @@ Student copy = (Student) person;  // 向下转型，需要运行时检查
 重载不是多态替换的替代品。若父类型有 \texttt{draw(Shape)}，子类只新增 \texttt{draw(Circle)}，客户端通过父类型引用调用
 \texttt{draw(Shape)} 时不会自动选择新增方法。静态类型还决定哪些重载可见，因此“方法名相同”不足以证明发生了重写。
 
-\subsection*{补充：is-a 与 is-like-a}
+\subsection*{is-a 与 is-like-a}
 \Term{is-a} 表示子类型在父类型客户看来可以替换，不只是日常语言中的分类。List 的 ArrayList 与 LinkedList 都是 List，因为实现 List 承诺的操作；父类型客户不需要知道底层是数组还是链表。
 
 \Term{is-like-a} 表示对象只在部分能力或概念上相似，并不满足完整替换契约。例如会飞并不是所有鸟类的稳定能力，若 Bird 承诺

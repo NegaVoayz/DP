@@ -73,14 +73,14 @@ class Adapter implements Target {
 \end{warnbox}
 
 
-\subsection*{补充：语义适配与有损适配}
+\subsection*{语义适配与有损适配}
 Adapter 不只是把 \texttt{specificRequest} 改名为 \texttt{request}。客户端依赖的是 Target 的完整语义，包括成功条件、异常含义、数据有效性和副作用。例如旧库的 \texttt{send()} 只把消息放入本地缓冲区，而 Target 的
 \texttt{send()} 承诺“服务端已接收”，简单转发就会把“已缓冲”冒充“已送达”。适配器必须补上确认、重试或结果转换；无法兑现时，应重新协商
 Target 契约，而不是只在考试图上画一条委托线。
 
 有损适配发生在 Adaptee 无法提供 Target 所需的全部信息时。例如旧接口只有订单号和金额，新界面却要求显示收货人姓名；Adapter 不能凭空恢复丢失的数据。可选处理方式是提供默认值、把缺失信息显式标记为未知、抛出带业务含义的异常，或把 Target 收窄为旧系统确实能完成的职责。禁止静默伪造成功。
 
-\subsection*{补充：Target 按客户端职责拆分}
+\subsection*{Target 按客户端职责拆分}
 一个庞大的 Target 会迫使所有 Adapter 实现无关方法，也会让只需查询的客户端依赖写入能力。应让不同客户端只依赖各自需要的契约：
 \begin{itemize}
   \item 报表模块依赖只读 \texttt{ReportSource.read()}。
@@ -89,7 +89,7 @@ Target 契约，而不是只在考试图上画一条委托线。
 \end{itemize}
 拆分后，一个 Adapter 可以实现多个小接口，也可以由多个 Adapter 分别包装不同旧系统。判断标准是客户端是否真的需要全部能力，而不是每个业务动作都必须生成一个接口。不要把相互关联、必须一起完成的操作机械拆开。
 
-\subsection*{补充：类适配与对象适配的能力差异}
+\subsection*{类适配与对象适配的能力差异}
 \begin{center}
 \begin{tabular}{p{2.2cm}p{5.2cm}p{5.2cm}}
 \toprule

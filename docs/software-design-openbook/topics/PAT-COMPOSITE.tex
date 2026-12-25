@@ -79,7 +79,7 @@ class Composite extends Component {
 \end{warnbox}
 
 
-\subsection*{补充：使用 Composite 的三条判据}
+\subsection*{使用 Composite 的三条判据}
 同时满足以下三条，组合模式才有清晰依据：
 \begin{enumerate}
   \item \Term{部分--整体层次}：存在真实树形结构，容器由同类组件组成，且可以多层嵌套。
@@ -90,7 +90,7 @@ class Composite extends Component {
 文件夹与文件满足三条：文件是叶子，文件夹包含文件或文件夹，客户端统一计算大小。普通“订单头与订单行”如果只是固定字段组合、没有递归容器语义，则不必强行使用
 Composite。若一个组件既可能是叶子又可能是容器，才体现“容器也能作为组件使用”的关键性质。
 
-\subsection*{补充：Leaf 的 add/remove 与透明式设计}
+\subsection*{Leaf 的 add/remove 与透明式设计}
 透明式把 \texttt{add/remove} 放到 Component，客户端无需判断就能统一调用。代价是 Leaf 没有孩子，只能明确拒绝：
 \begin{lstlisting}
 class Leaf extends Component {
@@ -105,7 +105,7 @@ class Leaf extends Component {
 抛异常比静默成功更安全，因为静默忽略会让客户端误以为组件树已经改变。若客户端经常对叶子调用子管理，应重新检查职责，而不是到处捕获该异常。安全式把子管理移到
 Composite，Leaf 不再暴露无意义方法，但客户端必须判断当前节点是否为容器；这牺牲了完全统一的接口，却换来了更准确的类型契约。
 
-\subsection*{补充：环路、多父节点与重复添加约束}
+\subsection*{环路、多父节点与重复添加约束}
 若把 Composite 直接或间接加入自己的后代，就会形成环。递归执行 \texttt{operation()} 将无限循环，最终栈溢出。add 前应沿候选父节点向上检查：若发现候选节点就是当前组件，或当前组件已经出现在其祖先链中，就拒绝添加。也可以对深树设置明确的操作深度限制，但这只能降低风险，不能替代结构约束。
 
 \begin{itemize}

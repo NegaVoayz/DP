@@ -87,7 +87,7 @@ abstract class Decorator implements Component {
 \end{warnbox}
 
 
-\subsection*{补充：Border(Scroll(Text)) 的委托顺序}
+\subsection*{Border(Scroll(Text)) 的委托顺序}
 设 Text 负责绘制文本，Scroll 负责建立可滚动视口，Border 负责绘制外框。构造 \texttt{Border(Scroll(Text))} 后，最外层 Border 持有一个 Scroll，Scroll 再持有一个 Text。客户端调用 Component 的 \texttt{draw()} 时，调用链为：
 
 \begin{center}
@@ -97,7 +97,7 @@ Text.draw}
 
 返回方向相反：Text 先绘制，Scroll 再加入视口裁剪与滚动条，Border 最后包住已经带滚动能力的组件。若需要“边框固定、内部内容滚动”，这个顺序正确。反过来，\texttt{Scroll(Border(Text))} 会让滚动区域包住边框，滚动时边框也随之移动；两者语义不同。装饰器的组合顺序就是行为顺序，不能只列“用了两个装饰器”而不画嵌套关系。
 
-\subsection*{补充：透明性的含义与限制}
+\subsection*{透明性的含义与限制}
 透明性指客户端可以只依赖 Component，不必知道当前是最内层对象还是哪层包装。它不意味着包装对象与原始对象在所有 Java 语言层面完全相同：
 \begin{itemize}
   \item \texttt{instanceof} 和 \texttt{getClass()} 能看到实际装饰类型；若客户端依赖具体类，就破坏封装。
@@ -108,7 +108,7 @@ Text.draw}
 \end{itemize}
 因此应坚持“客户端依赖 Component 的统一操作”，把必要的装饰器特有能力作为显式扩展对待，而不是把透明性理解为可随意使用所有具体方法。
 
-\subsection*{补充：Component 接口应保持轻量}
+\subsection*{Component 接口应保持轻量}
 每个 ConcreteDecorator 都要实现 Component 的全部方法，即使某些功能与它无关。如果 Component 包含绘制、布局、输入、序列化、无障碍等大量方法，增加一个简单装饰器就会被迫实现或转发全部内容，包装成本急剧上升。
 
 轻量 Component 只保留客户端真正需要、被装饰者与装饰者共同承担的稳定操作。若绘制与导出确实是两组独立能力，可以定义两个小接口，让 Text 同时实现，装饰器只装饰自己支持的接口；未装饰的功能需明确如何获取。不要为了透明性制造一个无所不包的大接口，也不要把装饰器内部状态暴露到 Component。接口大小应与共同职责匹配，而不是机械地越少越好。

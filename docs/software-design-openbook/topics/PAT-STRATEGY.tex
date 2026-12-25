@@ -75,7 +75,7 @@ class Cart {
 \end{warnbox}
 
 
-\subsection*{补充：Comparator 与 Strategy 的映射}
+\subsection*{Comparator 与 Strategy 的映射}
 排序是最典型的策略实例。\texttt{java.util.Comparator<T>} 对应 \Term{Strategy}，其
 \texttt{compare} 对应算法接口；具体比较器对应 \Term{ConcreteStrategy}；调用排序的客户端对应 \Term{Context}。数组或集合本身通常只是被处理的数据，不必为了套模式再造一个 Context。注意返回值是负数、零、正数，不是只能返回
 -1、0、1。
@@ -92,7 +92,7 @@ students.sort((a, b) -> a.name().compareTo(b.name()));
 
 比较器应表达“按什么规则比较”，排序算法本身仍由 \texttt{sort} 负责。若业务算法还要执行完整排序，才需要把 \texttt{SortService} 明确建模为 Context。
 
-\subsection*{补充：具名类、匿名类与 lambda}
+\subsection*{具名类、匿名类与 lambda}
 \begin{itemize}
   \item \Term{具名类}：独立定义 \texttt{DiscountStrategy} 实现，适合有名称、状态、复杂规则、复用和单独测试的算法。
   \item \Term{匿名类}：在装配处创建实现，适合局部且仍需实例字段或辅助方法的策略；通常比具名类更难复用。
@@ -100,7 +100,7 @@ students.sort((a, b) -> a.name().compareTo(b.name()));
 \end{itemize}
 三者只是具体策略的声明形式，不改变 Context 依赖 Strategy 的关系。若算法需要被配置系统、序列化或监控系统按名称识别，具名类通常更清晰。
 
-\subsection*{补充：多个变化轴对应多个 Strategy}
+\subsection*{多个变化轴对应多个 Strategy}
 “有多个 if”不意味着要把所有分支塞进一个 Strategy。先识别彼此独立的变化轴，再分别抽象。例如结算流程可能同时变化“折扣算法”和“配送算法”：折扣不影响运费计算，运费也不应迫使折扣类增加分支。
 
 \begin{center}
@@ -116,7 +116,7 @@ students.sort((a, b) -> a.name().compareTo(b.name()));
 \end{center}
 Checkout 可持有三个策略并依次委托。每个新增算法只落在对应策略族中。若两个变化轴总是成对出现、必须共享同一生命周期，也可以先组合为一个复合策略；是否合并取决于能否独立变化和独立测试，而不是取决于分支数量。
 
-\subsection*{补充：把策略作为方法参数}
+\subsection*{把策略作为方法参数}
 策略不必永久存入 Context。需要单次调用时，可以让调用方显式传入策略：
 \begin{lstlisting}
 double checkout(double amount, DiscountStrategy discount) {
@@ -129,7 +129,7 @@ void sortStudents(List<Student> students,
 \end{lstlisting}
 方法参数传递适合一次性选择，也能让调用方看到算法差异；字段持有适合对象生命周期内的稳定策略，或需要运行时切换的场景。两种方式都保留“调用方选择、实现类负责算法”的责任。
 
-\subsection*{补充：9--12 点分段计费算例}
+\subsection*{9--12 点分段计费算例}
 设时薪基数为 60 元，把 9--12 点拆成三个各 1 小时的时间段：9--10、10--11、11--12。若三段都按正常时薪计算，则
 $3\times60=180$ 元；若只计算前两个正常时段，则 $2\times60=120$ 元。若第三小时是三倍工资，则加班时段为
 $3\times60=180$ 元，完整合计为 $120+180=300$ 元。
