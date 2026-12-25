@@ -64,7 +64,7 @@ class ConcreteElement implements Element {
 \begin{itemize}
   \item 新增 ConcreteElement 时，所有 ConcreteVisitor 都要补对应重载。
   \item Visitor 可能迫使元素暴露内部细节，削弱封装。
-  \item 只画 \texttt{Element --> Visitor} 不能说明双分派；必须体现 \texttt{accept} 内的
+  \item 只画 \texttt{Element} $\rightarrow$ \texttt{Visitor} 不能说明双分派；必须体现 \texttt{accept} 内的
     \texttt{visit(this)}。
   \item 元素类型经常变化时，不应优先选择 Visitor。
 \end{itemize}
