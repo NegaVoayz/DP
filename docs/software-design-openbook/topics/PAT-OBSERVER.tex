@@ -8,13 +8,6 @@ Observer 用于\Term{一个对象状态变化时，自动通知并更新一组�
   Subject 读取状态。Subject 不依赖具体观察者，因此可以独立增加视图或监听模块。
 \end{answerbox}
 
-\subsection*{题干识别词}
-\begin{itemize}
-  \item 一个 Model 变化，多个 View、进度条或统计模块同步更新。
-  \item 订阅/退订、发布/订阅、事件驱动 UI、MVC。
-  \item 通知对象集合在运行时变化，Subject 不应知道具体接收者。
-\end{itemize}
-
 \subsection*{角色与结构}
 \begin{itemize}
   \item \Term{Subject}：维护 Observer 集合，提供挂接、摘除和通知。

@@ -8,13 +8,6 @@ Iterator 把\Term{遍历职责从聚合对象中分离}，让客户端只依赖�
   按需或并行遍历；斐波那契等按需数列甚至可以没有 Aggregate。
 \end{answerbox}
 
-\subsection*{题干识别词}
-\begin{itemize}
-  \item 不暴露集合内部结构，却要统一遍历。
-  \item 同一集合需要正序、逆序、指定起点或八方向遍历。
-  \item 按需生成元素、遍历无限数列，而不是预先存入容器。
-\end{itemize}
-
 \subsection*{角色与结构}
 \begin{itemize}
   \item \Term{Iterator}：声明 \texttt{hasNext()} 与 \texttt{next()}。

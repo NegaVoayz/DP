@@ -8,13 +8,6 @@ Strategy 适用于\Term{同一目标拥有多种可替换算法}的场景。Cont
   则不必过度设计。
 \end{answerbox}
 
-\subsection*{题干识别词}
-\begin{itemize}
-  \item 多种计费、折扣、排序、解码或路径规则可随时切换。
-  \item 新增一种规则不想修改主体类，也不想扩充继承体系。
-  \item 算法需要独立命名、复用、测试；可用具名类或 lambda。
-\end{itemize}
-
 \subsection*{角色与结构}
 \begin{itemize}
   \item \Term{Context}：维持对 Strategy 的引用，向客户端提供稳定接口。

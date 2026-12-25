@@ -8,13 +8,6 @@ Visitor 适用于\Term{对象结构稳定、对元素的操作经常增加}的�
   \texttt{visit} 重载。新增统计、导出或校验操作时增加 Visitor，而不改元素结构；代价是新增元素类型会迫使所有 Visitor 修改。
 \end{answerbox}
 
-\subsection*{题干识别词}
-\begin{itemize}
-  \item AST、文档树、审批对象结构；元素类型相对固定。
-  \item 新增导出、统计、校验、格式检查等多种操作。
-  \item 要求把遍历与类型相关处理分离，避免 \texttt{instanceof}。
-\end{itemize}
-
 \subsection*{角色与结构}
 \begin{itemize}
   \item \Term{Element}：声明 \texttt{accept(Visitor)}，代表稳定结构。

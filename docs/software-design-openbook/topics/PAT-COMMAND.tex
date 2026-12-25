@@ -8,13 +8,6 @@ Command 把请求封装成对象，使请求可以\Term{存储、传递、排队
   Receiver 完成业务。撤销/重做由命令历史栈配合 \texttt{execute/undo} 实现，而不是把业务写进按钮。
 \end{answerbox}
 
-\subsection*{题干识别词}
-\begin{itemize}
-  \item 撤销、重做、操作历史、宏命令、任务队列或延迟执行。
-  \item 同一保存/删除动作来自按钮、菜单、命令行等不同入口。
-  \item 发出请求与执行请求分离，请求需要成为可保存的数据。
-\end{itemize}
-
 \subsection*{角色与结构}
 \begin{itemize}
   \item \Term{Client}：创建 Receiver 与 ConcreteCommand，设置接收者并装配入口。
