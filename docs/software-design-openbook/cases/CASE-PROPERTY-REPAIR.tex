@@ -132,11 +132,10 @@
       node[pos=0.15,left,inner sep=1pt,font=\small]{1}
       node[pos=0.85,right,inner sep=1pt,font=\small]{0..*}
       (repair2.north);
-    \draw[umlassoc,rounded corners=2mm]
-      (owner2.east) -- (1.8,2.6) -- (1.8,0.35) -- (review.north);
-    \node[above=2pt,inner sep=1pt,font=\small] at (0.9,2.6) {1};
-    \node[right=3pt,inner sep=1pt,font=\small] at (1.8,1.4) {评价};
-    \node[above=2pt,inner sep=1pt,font=\small] at (2.7,0.35) {0..*};
+    \draw[umlassoc] (owner2.south east) -- (review.north west)
+      node[pos=0.12,below=3pt,inner sep=1pt,font=\small]{1}
+      node[pos=0.5,below=6pt,inner sep=1pt,font=\small]{评价}
+      node[pos=0.88,above=3pt,inner sep=1pt,font=\small]{0..*};
     \draw[umlassoc,rounded corners=2mm]
       (manager.north) -- (3.6,3.8) -- (-1.6,3.8) -- (-1.6,-2.2)
       -- (complaint.west);
