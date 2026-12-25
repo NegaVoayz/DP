@@ -27,8 +27,7 @@
   \node[font=\bfseries,above=0.35cm of fat.north]
     {反例：FatDoor 接口过胖};
   \node[umlbox] (ordinary) at (0,-2.4) {OrdinaryDoor};
-  \draw[umlrealize] (ordinary.north) --
-    node[right,pos=0.5,fill=white,inner sep=2pt]{实现} (fat.south);
+  \draw[umlrealize] (ordinary.north) -- (fat.south);
   \node[align=left,font=\scriptsize] at (3.4,-0.8) {
     普通门被迫实现\\startTimer() / timeout()};
 

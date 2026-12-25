@@ -77,8 +77,7 @@ class Cart {
 
 \subsection*{补充：Comparator 与 Strategy 的映射}
 排序是最典型的策略实例。\texttt{java.util.Comparator<T>} 对应 \Term{Strategy}，其
-\texttt{compare} 对应算法接口；具体比较器对应 \Term{ConcreteStrategy}；调用排序的客户端对应 %
-\Term{Context}。数组或集合本身通常只是被处理的数据，不必为了套模式再造一个 Context。注意返回值是负数、零、正数，不是只能返回
+\texttt{compare} 对应算法接口；具体比较器对应 \Term{ConcreteStrategy}；调用排序的客户端对应 \Term{Context}。数组或集合本身通常只是被处理的数据，不必为了套模式再造一个 Context。注意返回值是负数、零、正数，不是只能返回
 -1、0、1。
 
 \begin{lstlisting}
@@ -91,8 +90,7 @@ students.sort(byId);
 students.sort((a, b) -> a.name().compareTo(b.name()));
 \end{lstlisting}
 
-比较器应表达“按什么规则比较”，排序算法本身仍由 \texttt{sort} 负责。若业务算法还要执行完整排序，才需要把 %
-\texttt{SortService} 明确建模为 Context。
+比较器应表达“按什么规则比较”，排序算法本身仍由 \texttt{sort} 负责。若业务算法还要执行完整排序，才需要把 \texttt{SortService} 明确建模为 Context。
 
 \subsection*{补充：具名类、匿名类与 lambda}
 \begin{itemize}
@@ -103,8 +101,7 @@ students.sort((a, b) -> a.name().compareTo(b.name()));
 三者只是具体策略的声明形式，不改变 Context 依赖 Strategy 的关系。若算法需要被配置系统、序列化或监控系统按名称识别，具名类通常更清晰。
 
 \subsection*{补充：多个变化轴对应多个 Strategy}
-“有多个 if”不意味着要把所有分支塞进一个 Strategy。先识别彼此独立的变化轴，再分别抽象。例如结算流程可能同时变化“折扣算法”和“配送算法”：折扣不%
-影响运费计算，运费也不应迫使折扣类增加分支。
+“有多个 if”不意味着要把所有分支塞进一个 Strategy。先识别彼此独立的变化轴，再分别抽象。例如结算流程可能同时变化“折扣算法”和“配送算法”：折扣不影响运费计算，运费也不应迫使折扣类增加分支。
 
 \begin{center}
 \begin{tabular}{lll}
@@ -117,8 +114,7 @@ students.sort((a, b) -> a.name().compareTo(b.name()));
 \bottomrule
 \end{tabular}
 \end{center}
-Checkout 可持有三个策略并依次委托。每个新增算法只落在对应策略族中。若两个变化轴总是成对出现、必须共享同一生命周期，也可以先组合为一个复合策略；是否合%
-并取决于能否独立变化和独立测试，而不是取决于分支数量。
+Checkout 可持有三个策略并依次委托。每个新增算法只落在对应策略族中。若两个变化轴总是成对出现、必须共享同一生命周期，也可以先组合为一个复合策略；是否合并取决于能否独立变化和独立测试，而不是取决于分支数量。
 
 \subsection*{补充：把策略作为方法参数}
 策略不必永久存入 Context。需要单次调用时，可以让调用方显式传入策略：
@@ -131,8 +127,7 @@ void sortStudents(List<Student> students,
     students.sort(comparator);
 }
 \end{lstlisting}
-方法参数传递适合一次性选择，也能让调用方看到算法差异；字段持有适合对象生命周期内的稳定策略，或需要运行时切换的场景。两种方式都保留“调用方选择、实现类负责算法%
-”的责任。
+方法参数传递适合一次性选择，也能让调用方看到算法差异；字段持有适合对象生命周期内的稳定策略，或需要运行时切换的场景。两种方式都保留“调用方选择、实现类负责算法”的责任。
 
 \subsection*{补充：9--12 点分段计费算例}
 设时薪基数为 60 元，把 9--12 点拆成三个各 1 小时的时间段：9--10、10--11、11--12。若三段都按正常时薪计算，则
@@ -151,8 +146,6 @@ $3\times60=180$ 元，完整合计为 $120+180=300$ 元。
 \end{tabular}
 \end{center}
 
-NormalPay 与 OvertimePay 是两个 ConcreteStrategy。分段器负责给出(start, end, hours)，策略只根据该段%
-的小时数和基数计算工资。常见错误是先把 3 小时按 60 算成 180，再重复加第三小时的 180；正确做法是各段只计一次，最后求和。另一种错误是把三倍规则应%
-用到全部 3 小时，得到 $3\times3\times60=540$ 元，这同样不符合题设。
+NormalPay 与 OvertimePay 是两个 ConcreteStrategy。分段器负责给出(start, end, hours)，策略只根据该段的小时数和基数计算工资。常见错误是先把 3 小时按 60 算成 180，再重复加第三小时的 180；正确做法是各段只计一次，最后求和。另一种错误是把三倍规则应用到全部 3 小时，得到 $3\times3\times60=540$ 元，这同样不符合题设。
 
 \end{compact}

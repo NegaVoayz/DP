@@ -28,9 +28,7 @@ $\rightarrow$ Sale.addLineItem(lineItem)。
 需要小计时由 SalesLineItem.getSubtotal 计算 quantity $\times$ price；
 需要合计时由 Sale.getTotal 汇总各明细小计。
 \end{answerbox}
-控制器只把系统事件输入转交领域层；Sale 掌握本次销售的明细集合，SalesLineItem 掌握数量和产品规格，ProductSpecification %
-掌握单价。若让 UI 直接 new SalesLineItem、维护 Sale 集合并计算合计，就会把领域职责泄漏到表示层，并增加 UI 与领域类变化的耦合。%
-交互图中的每条消息还要求接收者具有对应方法；临时传入的 ProductSpecification 是使用依赖，Sale 长期持有的明细集合则进入设计类图。
+控制器只把系统事件输入转交领域层；Sale 掌握本次销售的明细集合，SalesLineItem 掌握数量和产品规格，ProductSpecification 掌握单价。若让 UI 直接 new SalesLineItem、维护 Sale 集合并计算合计，就会把领域职责泄漏到表示层，并增加 UI 与领域类变化的耦合。交互图中的每条消息还要求接收者具有对应方法；临时传入的 ProductSpecification 是使用依赖，Sale 长期持有的明细集合则进入设计类图。
 
 \subsection*{物业报修：assignWorker 协作}
 \begin{center}

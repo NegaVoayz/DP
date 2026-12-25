@@ -84,8 +84,7 @@ double calcPrice(Order o) {
     return total;
 }
 \end{lstlisting}
-\textbf{第一步：Extract Method。}先隔离折扣算法，保持 \texttt{calcPrice} 的调用与结果不变；此时消除的是“长方法中意%
-图混杂”，还没有引入模式。
+\textbf{第一步：Extract Method。}先隔离折扣算法，保持 \texttt{calcPrice} 的调用与结果不变；此时消除的是“长方法中意图混杂”，还没有引入模式。
 \begin{lstlisting}[language=Java]
 double calcPrice(Order o) {
     return discount(o.raw(), o.type());
@@ -96,8 +95,7 @@ double discount(double raw, String type) {
     return raw;
 }
 \end{lstlisting}
-\textbf{第二步：Strategy。}当折扣规则成为反复出现的变化轴时，把分支移到各自策略；\texttt{VipStrategy}、%
-\texttt{FestStrategy}、\texttt{RegularStrategy} 分别承担一种算法，调用方不再修改类型分支。
+\textbf{第二步：Strategy。}当折扣规则成为反复出现的变化轴时，把分支移到各自策略；\texttt{VipStrategy}、\texttt{FestStrategy}、\texttt{RegularStrategy} 分别承担一种算法，调用方不再修改类型分支。
 \textbf{第三步：DI。}策略对象由外部装配并注入，业务类只依赖接口；测试可注入固定策略，生产环境在组合根选择具体实现。
 \begin{lstlisting}[language=Java]
 interface PricingStrategy {
@@ -119,8 +117,7 @@ final class PriceService {
 }
 // 组合根：new PriceService(new VipStrategy());
 \end{lstlisting}
-\textbf{验证与停止条件：}用 VIP、节日、普通订单的旧断言逐步保护；如果只有两三行固定分支，做到 Extract Method 即可，不必强行增加策%
-略和注入层。
+\textbf{验证与停止条件：}用 VIP、节日、普通订单的旧断言逐步保护；如果只有两三行固定分支，做到 Extract Method 即可，不必强行增加策略和注入层。
 
 \subsection*{答题句式}
 “这里的坏味道是 $\times\times$，证据是 $\times\times$，导致 $\times\times$ 变化扩散。引入

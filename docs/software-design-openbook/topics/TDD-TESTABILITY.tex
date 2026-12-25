@@ -161,8 +161,7 @@ final class OrderController {
 \end{lstlisting}
 测试用内存 \texttt{FakeRepo} 和记录调用的 \texttt{RecordingPayment}：给定订单金额 100，调用
 \texttt{pay("1")} 后断言只扣款一次、保存的是已支付订单，并验证
-\texttt{load $\rightarrow$ charge $\rightarrow$ save} 的顺序。再测扣款抛异常时不保存、不产生已支付状态。%
-这样单元测试不连接数据库、不真实扣款；真实事务与支付渠道仍由少量集成测试验证。
+\texttt{load $\rightarrow$ charge $\rightarrow$ save} 的顺序。再测扣款抛异常时不保存、不产生已支付状态。这样单元测试不连接数据库、不真实扣款；真实事务与支付渠道仍由少量集成测试验证。
 
 \textbf{评分点：}每条不可测点标明是输入、输出还是依赖获取问题；给出接口、注入点、生产实现与测试替身；说明返回值/断言出口，不只写“加 Mock”。
 

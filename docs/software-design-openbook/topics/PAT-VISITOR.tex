@@ -72,10 +72,7 @@ class ConcreteElement implements Element {
 
 
 \subsection*{补充：accept 的遍历职责与双分派全过程}
-元素本身决定如何暴露自己的孩子，因此递归遍历可以由聚合元素的 \texttt{accept} 承担。以文档节点为例，%
-\texttt{Document.accept(v)} 先让访问者处理当前节点，再对每个子节点调用 \texttt{child.accept(v)}；到达文%
-本、图片等叶子时结束递归。这样遍历结构留在对象结构内部，客户端不必知道节点如何存储。若让访问者自己遍历，则必须把子节点暴露给访问者，封装边界随之改变；两种方式%
-都是合法变体，但责任必须明确，不能两边各遍历一半。
+元素本身决定如何暴露自己的孩子，因此递归遍历可以由聚合元素的 \texttt{accept} 承担。以文档节点为例，\texttt{Document.accept(v)} 先让访问者处理当前节点，再对每个子节点调用 \texttt{child.accept(v)}；到达文本、图片等叶子时结束递归。这样遍历结构留在对象结构内部，客户端不必知道节点如何存储。若让访问者自己遍历，则必须把子节点暴露给访问者，封装边界随之改变；两种方式都是合法变体，但责任必须明确，不能两边各遍历一半。
 
 \begin{lstlisting}
 abstract class Node {
@@ -102,8 +99,7 @@ class Text extends Node {
   \item \texttt{Group.accept} 中的 \texttt{this} 静态类型仍是 \texttt{Node}。执行
   \texttt{v.visit(this)} 时，编译器按声明类型 \texttt{Node} 选择重载；运行时再按 \texttt{Group} 选择
   \texttt{visit(Group)}。这是第一重分派，确定元素类型。
-  \item 进入 \texttt{visit(Group)} 后，方法体由 \texttt{v} 的实际类型 \texttt{ExportVisitor}%
-   决定。这是第二重分派，确定访问者算法。
+  \item 进入 \texttt{visit(Group)} 后，方法体由 \texttt{v} 的实际类型 \texttt{ExportVisitor}   决定。这是第二重分派，确定访问者算法。
   \item 若 \texttt{Group.accept} 负责遍历，它随后让每个子节点重复上述过程；叶子只执行对应的
   \texttt{visit(Leaf)}。
 \end{enumerate}
@@ -119,9 +115,7 @@ class Text extends Node {
 \bottomrule
 \end{tabular}
 \end{center}
-例如文档根节点含一个文本子节点，\texttt{root.accept(v)} 会依次访问根节点和文本节点；直接调用 %
-\texttt{v.visit(root)} 不会自动进入子节点，因而缺少文本节点的内容。若直接调用时只存在 \texttt{visit(Node)}，连元素%
-类型分派也消失了。这个区别也是遍历责任归属的直接证据。
+例如文档根节点含一个文本子节点，\texttt{root.accept(v)} 会依次访问根节点和文本节点；直接调用 \texttt{v.visit(root)} 不会自动进入子节点，因而缺少文本节点的内容。若直接调用时只存在 \texttt{visit(Node)}，连元素类型分派也消失了。这个区别也是遍历责任归属的直接证据。
 
 \subsection*{补充：封装代价与常见变体}
 \begin{itemize}
@@ -130,8 +124,7 @@ class Text extends Node {
   \item 增加元素类型时，Visitor 接口及其全部实现都要增加对应重载。即使某个操作对新元素无意义，也必须显式处理，不能静默漏掉。
   \item \texttt{accept} 公开了“可被访问”的入口，并可能暴露遍历顺序、是否重复访问等可观察行为；这些也属于对象结构契约。
   \item 访问者若保存累计状态，重复调用 \texttt{accept} 可能重复计数。应明确状态是一次遍历一份，还是在访问者内部重置。
-  \item 变体包括“元素 accept 内部遍历”“访问者持有遍历器外部遍历”“迭代器提供孩子而访问者只处理当前节点”。选择依据是遍历结构是否稳定、是否%
-  需要复用遍历方式，而非固定套路。
+  \item 变体包括“元素 accept 内部遍历”“访问者持有遍历器外部遍历”“迭代器提供孩子而访问者只处理当前节点”。选择依据是遍历结构是否稳定、是否  需要复用遍历方式，而非固定套路。
   \item 对存在环路的图不能直接套用树形递归；需要 visited 集合或改为带访问标记的遍历算法。
 \end{itemize}
 

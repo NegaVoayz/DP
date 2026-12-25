@@ -30,8 +30,7 @@
 关联类 Association Class 是关联的一种细化：当关系本身需要属性、状态或历史时，用关联类表示，而不是再把它算成另一种基本关系。
 
 \subsection*{Company--Person 的 Employer / Employee 角色}
-同一条 Company--Person 关联可以从两个方向命名：Company 是 Employer（雇主），Person 是 Employee（雇员）。角色%
-名说明“这一端在关系中做什么”，不是新的类。
+同一条 Company--Person 关联可以从两个方向命名：Company 是 Employer（雇主），Person 是 Employee（雇员）。角色名说明“这一端在关系中做什么”，不是新的类。
 \begin{center}
 \begin{tikzpicture}[
   class/.style={umlclass,font=\ttfamily\scriptsize,inner sep=3pt,
@@ -49,8 +48,7 @@
     (person);
 \end{tikzpicture}
 \end{center}
-若雇佣关系需要入职日期、离职日期、职位、合同状态，或同一个人与同一家公司可以有多段雇佣，则提升为 Employment（或 Accountability）类；%
-否则保留普通关联即可。
+若雇佣关系需要入职日期、离职日期、职位、合同状态，或同一个人与同一家公司可以有多段雇佣，则提升为 Employment（或 Accountability）类；否则保留普通关联即可。
 \subsection*{常见关联类型}
 
 \begin{center}

@@ -69,8 +69,7 @@
 
 
 \subsection*{例题一：播放器支持多种解码器}
-需求：播放器可播放不同格式，新增解码格式时不应修改播放器主流程，也不能用巨大的格式 switch。主要变化轴是“解码算法”，应选 %
-\Term{Strategy}。
+需求：播放器可播放不同格式，新增解码格式时不应修改播放器主流程，也不能用巨大的格式 switch。主要变化轴是“解码算法”，应选 \Term{Strategy}。
 
 \begin{center}
 \begin{tabular}{lll}
@@ -86,16 +85,12 @@ Mp3Decoder、AacDecoder & ConcreteStrategy & 各自完成一种格式解码 \\
 \end{tabular}
 \end{center}
 
-播放器只依赖 Decoder，不依赖 Mp3Decoder 或 AAC 库。新增格式时增加一个 ConcreteStrategy，并在装配处注册选择规则；主播%
-放流程无需修改。若某个第三方解码库已经是“已有且不能修改”的接口，可以在对应 ConcreteStrategy 内部用 Adapter 转换它，但题目主要解决%
-的是多算法切换，答案仍应以 Strategy 为主，不能只写 Adapter。
+播放器只依赖 Decoder，不依赖 Mp3Decoder 或 AAC 库。新增格式时增加一个 ConcreteStrategy，并在装配处注册选择规则；主播放流程无需修改。若某个第三方解码库已经是“已有且不能修改”的接口，可以在对应 ConcreteStrategy 内部用 Adapter 转换它，但题目主要解决的是多算法切换，答案仍应以 Strategy 为主，不能只写 Adapter。
 
-若还允许解码参数、输出采样率独立变化，可识别为另一个 Strategy；不要把“格式选择”和“采样策略”塞进同一个巨型 Decoder 接口。选择规则若依赖文%
-件扩展名，也应由独立选择器负责，Player 只消费最终装配好的 Decoder。
+若还允许解码参数、输出采样率独立变化，可识别为另一个 Strategy；不要把“格式选择”和“采样策略”塞进同一个巨型 Decoder 接口。选择规则若依赖文件扩展名，也应由独立选择器负责，Player 只消费最终装配好的 Decoder。
 
 \subsection*{例题二：文本编辑器撤销与重做}
-需求：文本编辑器要记录插入、删除、格式修改，并支持撤销、重做和宏操作；按钮、菜单、快捷键都可能发起同一请求。主要变化轴是“请求需要成为可存储、可回放的对象”，%
-应选 \Term{Command}。
+需求：文本编辑器要记录插入、删除、格式修改，并支持撤销、重做和宏操作；按钮、菜单、快捷键都可能发起同一请求。主要变化轴是“请求需要成为可存储、可回放的对象”，应选 \Term{Command}。
 
 \begin{center}
 \begin{tabular}{lll}
@@ -116,7 +111,6 @@ MacroCommand & ConcreteCommand & 组合多个子命令并逆序撤销 \\
 InsertCommand 保存插入位置与字符，并在执行前记录恢复所需状态；DeleteCommand 保存被删除文本与位置。History 在 execute
 后压入 undo 栈，在 undo 后移入 redo 栈。新增格式修改命令时，只需增加具体命令及相应 Invoker 装配，Editor 不必知道按钮来源。
 
-这个例题不应选 Strategy：插入、删除、格式修改是不同的请求，不只是同一目标的可替换算法；也不应选 Observer：重点是历史与请求封装，而非一个状态%
-变化后广播给多个观察者。若同时存在“状态变化自动刷新统计”，才考虑额外组合 Observer。
+这个例题不应选 Strategy：插入、删除、格式修改是不同的请求，不只是同一目标的可替换算法；也不应选 Observer：重点是历史与请求封装，而非一个状态变化后广播给多个观察者。若同时存在“状态变化自动刷新统计”，才考虑额外组合 Observer。
 
 \end{compact}

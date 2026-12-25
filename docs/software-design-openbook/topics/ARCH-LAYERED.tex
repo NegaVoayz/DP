@@ -122,8 +122,7 @@ Foundation & Core Services、Base Services、Low-level Technical Services /
 Infrastructure、基础层 & 提供通用技术工具与低层机制。 & 集合、线程、数学、文件、网络和数据库 I/O。 \\
 \bottomrule
 \end{longtable}
-Business Infrastructure 与 Technical Services 的区分标准是“业务通用性”，不是“是否访问数据库”：货币换算接近业务%
-语义，JDBC 连接管理则是纯技术机制。MySQL、LDAP、Kafka broker 是物理资源或产品，不直接充当领域层依赖的抽象。
+Business Infrastructure 与 Technical Services 的区分标准是“业务通用性”，不是“是否访问数据库”：货币换算接近业务语义，JDBC 连接管理则是纯技术机制。MySQL、LDAP、Kafka broker 是物理资源或产品，不直接充当领域层依赖的抽象。
 
 \subsection*{三种领域逻辑模式对比}
 \begin{longtable}%
@@ -144,8 +143,7 @@ Domain Model & 由具有数据与行为的对象协作，聚合内部维护不�
 和持久化成本较高；贫血模型只是把字段搬进对象，不能获得该模式的收益。 \\
 \bottomrule
 \end{longtable}
-选择依据是业务复杂度和变化方式，而不是项目大小或框架名称。简单系统使用 Transaction Script 可以避免过度设计；同一系统也可让简单用例采用过程%
-脚本，让复杂子域采用 Domain Model，但应明确边界并避免复制规则。
+选择依据是业务复杂度和变化方式，而不是项目大小或框架名称。简单系统使用 Transaction Script 可以避免过度设计；同一系统也可让简单用例采用过程脚本，让复杂子域采用 Domain Model，但应明确边界并避免复制规则。
 
 \subsection*{NextGen POS：需求到设计决定}
 \begin{longtable}%
@@ -170,20 +168,15 @@ Domain Model & 由具有数据与行为的对象协作，聚合内部维护不�
 \bottomrule
 \end{longtable}
 一个可辩护的处理流程是：Application 先开启短事务，Domain 校验业务规则，并可靠保存销售及“待处理”状态后提交；随后 Technical
-Services 中的税务适配器在数据库事务之外执行外部调用。成功则通过新事务完成销售，失败则保持待处理，并由重试或对账继续处理。这里的关键不是持有数据库长事%
-务等待远程调用，而是明确哪些状态已持久化、哪些外部动作可能已发生、如何识别重复。
+Services 中的税务适配器在数据库事务之外执行外部调用。成功则通过新事务完成销售，失败则保持待处理，并由重试或对账继续处理。这里的关键不是持有数据库长事务等待远程调用，而是明确哪些状态已持久化、哪些外部动作可能已发生、如何识别重复。
 
 \subsection*{领域模型与设计模型：以 Payment 为例}
-领域模型中的 \Term{Payment} 是利益相关者理解的“一笔支付”概念，回答业务上存在什么、发生什么；设计模型中的 \Term{Payment} 是软%
-件类，包含属性、操作及与 Sale、Repository、支付网关的协作。二者可以同名，却不是同一个东西。把领域概念转化为软件类时，还要补充标识、持久化映射、%
-事务、异常、并发和外部服务交互，因此通常不是一对一映射。
+领域模型中的 \Term{Payment} 是利益相关者理解的“一笔支付”概念，回答业务上存在什么、发生什么；设计模型中的 \Term{Payment} 是软件类，包含属性、操作及与 Sale、Repository、支付网关的协作。二者可以同名，却不是同一个东西。把领域概念转化为软件类时，还要补充标识、持久化映射、事务、异常、并发和外部服务交互，因此通常不是一对一映射。
 
-保持概念名称和关系可以缩小 \Term{representational gap}（表示鸿沟），让代码使用者仍能用业务语言推理；但缩小鸿沟不等于抹平领域层与数%
-据库模型、领域概念与软件类之间的差别。领域模型是理解问题的视图，设计模型是构造解决方案的视图。
+保持概念名称和关系可以缩小 \Term{representational gap}（表示鸿沟），让代码使用者仍能用业务语言推理；但缩小鸿沟不等于抹平领域层与数据库模型、领域概念与软件类之间的差别。领域模型是理解问题的视图，设计模型是构造解决方案的视图。
 
 SSD 把系统视为黑盒，只描述 Actor 与 System 之间的系统操作，例如 \texttt{enterItem}、\texttt{endSale} 和
-\texttt{makePayment}。在实现中，一个系统操作通常展开为跨层调用：UI 接收输入，Application 协调用例和事务，Domain 维护%
-规则，Business / Technical Infrastructure 提供适配能力。因此，SSD 的系统操作对应跨层业务操作序列的入口，而不是
+\texttt{makePayment}。在实现中，一个系统操作通常展开为跨层调用：UI 接收输入，Application 协调用例和事务，Domain 维护规则，Business / Technical Infrastructure 提供适配能力。因此，SSD 的系统操作对应跨层业务操作序列的入口，而不是
 Controller 里的一段完整算法；设计时可用顺序图展开这条被 SSD 隐藏的调用链。
 
 \subsection*{DDD 边界与分布式可靠性}
@@ -202,8 +195,7 @@ Controller 里的一段完整算法；设计时可用顺序图展开这条被 SS
 聚合 / 聚合根 & 聚合是必须一起保持一致的对象簇，聚合根是外部访问和持久化入口；一次事务原则上只修改一个聚合，跨聚合约束靠最终一致性。 \\
 \bottomrule
 \end{longtable}
-微服务拆分边界首先由业务能力、限界上下文和不变量决定，不能按层、数据表或 Controller 数量机械拆分。Sales、Payments、Taxes 可以成%
-为候选边界，但是否独立部署还要评估一致性、延迟、运维成本和团队所有权。一个限界上下文可包含多个层，一个部署服务也不应简单等同于一张表。
+微服务拆分边界首先由业务能力、限界上下文和不变量决定，不能按层、数据表或 Controller 数量机械拆分。Sales、Payments、Taxes 可以成为候选边界，但是否独立部署还要评估一致性、延迟、运维成本和团队所有权。一个限界上下文可包含多个层，一个部署服务也不应简单等同于一张表。
 
 跨进程调用会引入超时：请求可能已经执行，但响应丢失。支付、库存或税务状态因此可能暂时不一致。常见可靠性组合是：
 \begin{itemize}
@@ -233,8 +225,7 @@ Docker & 容器化打包与运行环境，固定依赖并支持部署编排。 &
 
 \subsection*{每一层提供不同抽象}
 UI 提供“用户要完成什么”的交互抽象，Application 提供“一个用例如何完成”的流程抽象，Domain 提供“业务概念与规则”的抽象，Business
-Infrastructure 提供可复用的低层业务能力，Technical Services 提供与技术机制有关的契约，Foundation 提供通用操作工%
-具。上层不应随意穿透到下层细节；下层也不应为了适配某个界面改变自己的抽象。
+Infrastructure 提供可复用的低层业务能力，Technical Services 提供与技术机制有关的契约，Foundation 提供通用操作工具。上层不应随意穿透到下层细节；下层也不应为了适配某个界面改变自己的抽象。
 
 \subsection*{易错点}
 \begin{warnbox}{不要这样答}

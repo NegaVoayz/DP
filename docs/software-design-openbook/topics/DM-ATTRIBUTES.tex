@@ -73,13 +73,10 @@ UML 中属性名前加 \texttt{/} 表示导出属性，即由其他数据计算�
     (line);
 \end{tikzpicture}
 \end{center}
-其计算规则可写为：\texttt{total = sum(line.quantity × line.unitPrice)}，并按 Money 的币种和精度规则%
-汇总。只有明确需要优化查询或保存历史快照时，才把导出值另存为物理字段；此时必须定义同步时机和不变量，避免与明细不一致。
+其计算规则可写为：\texttt{total = sum(line.quantity × line.unitPrice)}，并按 Money 的币种和精度规则汇总。只有明确需要优化查询或保存历史快照时，才把导出值另存为物理字段；此时必须定义同步时机和不变量，避免与明细不一致。
 
 \subsection*{共享属性放在共同父类}
-Person 与 Company 都需要名称、地址、电话、邮箱时，可把这些共同逻辑数据提升到 Party；Person 保留出生日期等个人属性，Company%
- 保留成立日期、统一社会信用代码等组织属性。不要让 Person 和 Company 各自复制一套地址、电话和邮箱，也不要把子类特有属性硬塞进父类。%
-Address、Phone、Email 若需要结构或校验，可进一步作为值对象。
+Person 与 Company 都需要名称、地址、电话、邮箱时，可把这些共同逻辑数据提升到 Party；Person 保留出生日期等个人属性，Company 保留成立日期、统一社会信用代码等组织属性。不要让 Person 和 Company 各自复制一套地址、电话和邮箱，也不要把子类特有属性硬塞进父类。Address、Phone、Email 若需要结构或校验，可进一步作为值对象。
 \subsection*{何时扩充基本数据类型}
 \begin{itemize}
   \item 可以拆成有意义的部分，如地址、人名、电话号码。

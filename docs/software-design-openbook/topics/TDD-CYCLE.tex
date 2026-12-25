@@ -83,8 +83,7 @@ void distinguishesGeneralImplementation() {
 \end{longtable}
 }
 \end{center}
-V 模型本意是“写完再验”；TDD 把详细设计层的验证提前到实现之前，BDD 把需求层的验收场景提前。二者是同一“规格即验证”思想在不同高度的应用，不是互相替%
-代。
+V 模型本意是“写完再验”；TDD 把详细设计层的验证提前到实现之前，BDD 把需求层的验收场景提前。二者是同一“规格即验证”思想在不同高度的应用，不是互相替代。
 
 \subsection*{TDD 的优点}
 \begin{itemize}
@@ -96,16 +95,12 @@ V 模型本意是“写完再验”；TDD 把详细设计层的验证提前到�
 \end{itemize}
 
 \subsection*{JUnit 与 TestRunner}
-JUnit/xUnit 框架主要提供四部分：\textbf{断言}、\textbf{测试类与测试集}、\textbf{测试运行}、\textbf{结果报告}。%
-JUnit 5 测试通常用 \texttt{@Test} 标记，不继承 \texttt{TestCase}；断言放在
+JUnit/xUnit 框架主要提供四部分：\textbf{断言}、\textbf{测试类与测试集}、\textbf{测试运行}、\textbf{结果报告}。JUnit 5 测试通常用 \texttt{@Test} 标记，不继承 \texttt{TestCase}；断言放在
 \texttt{org.junit.jupiter.api.Assertions}。
-TestRunner 是发现并执行测试的入口：命令行文本运行器轻量快速；IDE 集成运行与高亮结果；Maven 的 \texttt{mvn test} 可在本%
-地和 CI 批量执行；Swing 图形运行器属于历史产物。报告中的 \texttt{Tests run / Failures / Errors} 要区分断言失%
-败与环境或代码错误。
+TestRunner 是发现并执行测试的入口：命令行文本运行器轻量快速；IDE 集成运行与高亮结果；Maven 的 \texttt{mvn test} 可在本地和 CI 批量执行；Swing 图形运行器属于历史产物。报告中的 \texttt{Tests run / Failures / Errors} 要区分断言失败与环境或代码错误。
 
 \subsection*{每次触碰代码都测试}
-“Test each time you touch code”意味着修改、修 bug、重构后都运行相关测试。修 bug 时先写能复现它的失败测试，再修实现；不%
-可测时先抽出可测子程序或接缝。与 AI 协作时，先给失败测试作为验收标准，避免先改实现再照抄输出，写出永远通过的无效测试。
+“Test each time you touch code”意味着修改、修 bug、重构后都运行相关测试。修 bug 时先写能复现它的失败测试，再修实现；不可测时先抽出可测子程序或接缝。与 AI 协作时，先给失败测试作为验收标准，避免先改实现再照抄输出，写出永远通过的无效测试。
 
 \textbf{评分点：}写清 Red 是“期望失败”，不是任意报错；Green 只做最小实现，Refactor 不新增行为；能给出失败诊断、
   回退和保留回归测试的动作。

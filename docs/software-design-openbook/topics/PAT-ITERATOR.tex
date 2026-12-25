@@ -99,13 +99,10 @@ Client & 增强 for 或直接调用迭代器 & 只通过迭代接口访问元素
 \bottomrule
 \end{tabular}
 \end{center}
-\texttt{Iterable} 表示“可提供迭代器”，\texttt{Iterator} 表示“一次具体遍历”。二者不能互换：实现 Iterable 的集%
-合可以被反复遍历，每次通常得到新的 Iterator；一个 Iterator 本身记录当前这次遍历的位置。
+\texttt{Iterable} 表示“可提供迭代器”，\texttt{Iterator} 表示“一次具体遍历”。二者不能互换：实现 Iterable 的集合可以被反复遍历，每次通常得到新的 Iterator；一个 Iterator 本身记录当前这次遍历的位置。
 
 \subsection*{补充：预取式 hasNext 不消费元素}
-预取式迭代器可以在创建或调用 \texttt{hasNext()} 时读取下一元素并缓存。此时 \texttt{hasNext()} 只检查缓存是否为空，不返%
-回元素，也不把元素交给客户端；只有 \texttt{next()} 才取走缓存并推进游标。因此连续调用两次 \texttt{hasNext()} 不应让元素消%
-失。
+预取式迭代器可以在创建或调用 \texttt{hasNext()} 时读取下一元素并缓存。此时 \texttt{hasNext()} 只检查缓存是否为空，不返回元素，也不把元素交给客户端；只有 \texttt{next()} 才取走缓存并推进游标。因此连续调用两次 \texttt{hasNext()} 不应让元素消失。
 
 \begin{lstlisting}
 class LookaheadIterator<T> implements Iterator<T> {
@@ -133,21 +130,17 @@ class LookaheadIterator<T> implements Iterator<T> {
 }
 \end{lstlisting}
 
-这个实现虽然提前从底层读取，但业务元素只在 \texttt{next()} 时交付一次。若底层数据在预取后发生变化，缓存可能变旧；是否允许预取取决于数据源的一%
-致性要求。
+这个实现虽然提前从底层读取，但业务元素只在 \texttt{next()} 时交付一次。若底层数据在预取后发生变化，缓存可能变旧；是否允许预取取决于数据源的一致性要求。
 
 \subsection*{补充：next 耗尽与循环数组}
 Java \texttt{Iterator.next()} 的约定是：还有元素时返回下一个元素；耗尽时抛
-\texttt{NoSuchElementException}。不能返回 \texttt{null} 冒充结束，因为集合允许包含 \texttt{null}；%
-也不能静默重复最后一个元素。循环访问应使用 \texttt{while (it.hasNext())}，或在支持语法的场景使用增强 for。
+\texttt{NoSuchElementException}。不能返回 \texttt{null} 冒充结束，因为集合允许包含 \texttt{null}；也不能静默重复最后一个元素。循环访问应使用 \texttt{while (it.hasNext())}，或在支持语法的场景使用增强 for。
 
 容量为 $capacity$、有效元素数为 $size$ 的循环数组，可从 \texttt{head} 开始依次映射逻辑下标 $k$：
 \[
 index = (head + k) \bmod capacity,\qquad 0\le k<size.
 \]
-例如容量 5、head 为 3，依次访问实际下标 $3,4,0,1,2$，无需在每次遍历时搬移整个数组。具体迭代器保存 \texttt{head}、%
-\texttt{size}、\texttt{capacity} 和已读数量，不能只保存一个无法区分环绕阶段的普通数组下标。删除元素时还要维护元素间的相对顺序；%
-扩容时则需按逻辑顺序重排到新数组。
+例如容量 5、head 为 3，依次访问实际下标 $3,4,0,1,2$，无需在每次遍历时搬移整个数组。具体迭代器保存 \texttt{head}、\texttt{size}、\texttt{capacity} 和已读数量，不能只保存一个无法区分环绕阶段的普通数组下标。删除元素时还要维护元素间的相对顺序；扩容时则需按逻辑顺序重排到新数组。
 
 \subsection*{补充：并发修改}
 迭代过程中由另一线程或同一线程的其他代码增删集合，可能让游标失效。Java 许多 fail-fast 迭代器用 modCount 记录结构修改次数，发现变化后抛

@@ -51,10 +51,7 @@ EmailSender、Logger \\
 }
 
 \subsection*{God Class 拆分示例}
-\texttt{UserService} 同时校验输入、访问数据库、发送邮件和记录日志时，证据不是“方法多”，而是校验规则、持久化方式、邮件模板和日志格式会分%
-别变化。可拆为 \texttt{Validator}（校验）、\texttt{Repository}（持久化）、\texttt{EmailSender}（邮%
-件）、\texttt{Logger}（日志）；若外部只需一个注册用例，可由薄的应用服务编排这些协作者。拆分后每类应有真实职责，避免把 God Class 变成%
-一堆空壳类。
+\texttt{UserService} 同时校验输入、访问数据库、发送邮件和记录日志时，证据不是“方法多”，而是校验规则、持久化方式、邮件模板和日志格式会分别变化。可拆为 \texttt{Validator}（校验）、\texttt{Repository}（持久化）、\texttt{EmailSender}（邮件）、\texttt{Logger}（日志）；若外部只需一个注册用例，可由薄的应用服务编排这些协作者。拆分后每类应有真实职责，避免把 God Class 变成一堆空壳类。
 
 \subsection*{最小诊断示例}
 \begin{lstlisting}[language=Java]

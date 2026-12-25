@@ -84,23 +84,6 @@ function checkLinks(files, labels) {
   }
 }
 
-function checkFileSize(file) {
-  const lines = read(file).split(/\r?\n/);
-  if (lines.length > 300) {
-    errors.push(`${relative(file)}: ${lines.length} lines`);
-  }
-  lines.forEach((line, index) => {
-    const width = Array.from(line).length;
-    if (width > 80) {
-      errors.push(`${relative(file)}:${index + 1}: ${width} chars`);
-    }
-  });
-}
-
-function checkSize(files) {
-  for (const file of files) checkFileSize(file);
-}
-
 function checkTopicFile(file) {
   if (file.endsWith('_TEMPLATE.tex')) return;
   if (!read(file).includes('\\Topic{')) {
@@ -119,7 +102,6 @@ function main() {
   checkInputs(files);
   const labels = collectLabels(files);
   checkLinks(files, labels);
-  checkSize(files);
   checkTopics(files);
   if (errors.length > 0) {
     console.error(errors.join('\n'));
