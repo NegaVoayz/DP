@@ -10,7 +10,6 @@
 \usepackage{tcolorbox}
 \usepackage{listings}
 \usepackage{tikz}
-\usepackage{needspace}
 \usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds,shapes.multipart}
 \tikzset{
   umlbox/.style={draw,rectangle,align=left,font=\ttfamily\small,inner sep=5pt},
@@ -93,7 +92,6 @@
 \newcommand{\Priority}[1]{}
 \newcommand{\Topic}[5]{%
   \par
-  \needspace{0.20\textheight}
   \section*{#2}
   \markboth{#2}{#2}
   \label{#3}
