@@ -26,49 +26,23 @@
 需求是什么；涉及哪些类和关联；如何从模型查到关键信息；状态如何变化；体现什么不变量；缺少哪个类或关联会导致什么失败。
 \end{answerbox}
 
-\subsection*{物业报修三个必验场景}
-
-\begin{center}
-\begin{tikzpicture}
-  \node[umlclass,font=\ttfamily\scriptsize] (repair) at (0,0) {报修单};
-  \node[umlclass,font=\ttfamily\scriptsize] (dispatch) at (4,0) {调度记录};
-  \node[umlclass,font=\ttfamily\scriptsize] (activity) at (8,0) {维修活动};
-  \node[umlclass,font=\ttfamily\scriptsize] (complaint) at (0,-2.6) {投诉};
-  \node[umlclass,font=\ttfamily\scriptsize] (statement) at (4,-2.6) {
-    情况说明};
-  \node[font=\scriptsize\bfseries] at (2,0.9) {A 多次调度};
-  \node[font=\scriptsize\bfseries] at (6,0.9) {B 多次维修};
-  \node[font=\scriptsize\bfseries] at (2,-3.4) {C 投诉闭环};
-  \draw[umlassoc] (repair) --
-    node[pos=0.2,above,inner sep=1pt,font=\scriptsize]{1}
-    node[pos=0.5,above,inner sep=1pt,font=\scriptsize]{经历}
-    node[pos=0.8,above,inner sep=1pt,font=\scriptsize]{0..*}
-    (dispatch);
-  \draw[umlassoc] (dispatch) --
-    node[pos=0.2,above,inner sep=1pt,font=\scriptsize]{1}
-    node[pos=0.5,above,inner sep=1pt,font=\scriptsize]{分解为}
-    node[pos=0.8,above,inner sep=1pt,font=\scriptsize]{0..*}
-    (activity);
-  \draw[umlassoc] (repair) --
-    node[pos=0.5,left,inner sep=1pt,font=\scriptsize]{收到}
-    node[pos=0.25,right,inner sep=1pt,font=\scriptsize]{1}
-    node[pos=0.75,right,inner sep=1pt,font=\scriptsize]{0..*}
-    (complaint);
-  \draw[umlassoc] (complaint) --
-    node[pos=0.2,above,inner sep=1pt,font=\scriptsize]{1}
-    node[pos=0.5,above,inner sep=1pt,font=\scriptsize]{要求}
-    node[pos=0.8,above,inner sep=1pt,font=\scriptsize]{0..*}
-    (statement);
-\end{tikzpicture}
-\end{center}
-
+\subsection*{物业报修：找多画、漏画和错误约束}
+\begin{itemize}
+  \item 先按题干核对原 Lab 的流程，再圈出新增和改变的约束。
+  \item 对多画的类、关联或字段，说明超出了哪条需求，或重复记录了什么。
+  \item 对漏画和错画的部分，给出题干允许、该图却无法表达的实例，
+  或给出该图允许、题干却明确禁止的实例。
+  \item 标出改动的类、关联、两端多重性和文字不变量，重新走一次反例。
+\end{itemize}
+对照 \PageLink{case-property-repair}{基准模型} 与
+\PageLink{case-property-repair-debug}{带错图、反例和修正图的练习}。
 
 \subsection*{审图缺陷 $\rightarrow$ 修复}
 \begin{itemize}
   \item 只有“当前工人” $\rightarrow$ 增加调度记录，保留每次工人和状态。
   \item 维修活动没有开始时间 $\rightarrow$ 无法计算工时，补起止时间。
   \item 投诉只关联报修单 $\rightarrow$ 补参与人员、情况说明和处理结果。
-  \item 多对多没有记录类 $\rightarrow$ 补 Enrollment、Dispatch 等业务记录。
+  \item 多对多关系有独立历史或业务属性却没有记录类 $\rightarrow$ 补 Enrollment、Dispatch 等业务记录。
   \item 数字写 $1..*$ 但允许空单 $\rightarrow$ 按流程改为 $0..*$。
 \end{itemize}
 

@@ -109,8 +109,6 @@ POS 销售中，ProductSpecification 表示“某型号商品的共用说明”�
     node[pos=0.5,above,tag]{发起} (activity.west);
   \draw[umlassoc] (activity.east) --
     node[pos=0.5,above,tag]{执行} (worker.west);
-  \draw[umlassoc] (repair.south) --
-    node[pos=0.5,right,tag]{支付} (external.north);
   \draw[umlassoc] (activity.south) --
     node[pos=0.5,right,tag]{使用} (period.north);
 
@@ -122,7 +120,7 @@ POS 销售中，ProductSpecification 表示“某型号商品的共用说明”�
   \item \textbf{概念类}：报修单、调度记录、维修活动、投诉。
   \item \textbf{值对象}：金额、时间段、地址；按值相等，重点是可拆分或带校验。
   \item \textbf{属性}：数量、故障内容、评分、简单状态枚举。
-  \item \textbf{外部系统}：只画系统边界和依赖，不展开对方内部对象。
+  \item \textbf{外部系统}：支付系统是范围外的候选项；有跨系统交互需求时，在边界视图中画外部依赖。
 \end{itemize}
 
 

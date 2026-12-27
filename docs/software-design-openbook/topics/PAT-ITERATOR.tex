@@ -14,7 +14,7 @@ Iterator 把\Term{遍历职责从聚合对象中分离}，让客户端只依赖�
   \item \Term{ConcreteIterator}：保存当前位置、起点、方向等遍历状态。
   \item \Term{Aggregate}：声明创建迭代器的接口，如 \texttt{iterator()}。
   \item \Term{ConcreteAggregate}：实现数据源，创建具体迭代器。
-  \item \Term{Client}：只使用 Iterator，不知道聚合的内部表示。
+  \item \Term{Client}：可从 Aggregate 取得 Iterator，并通过 Iterator 遍历。
 \end{itemize}
 
 \begin{center}
@@ -33,11 +33,13 @@ Iterator 把\Term{遍历职责从聚合对象中分离}，让客户端只依赖�
   \node[iterateclass,text width=3.3cm] (ci) at (6.6,0)
     {ConcreteIterator<T>\nodepart{two}-index : int
       \nodepart{three}+hasNext()\\+next()};
-  \node[umlbox] (client) at (2.2,1.75) {Client};
+  \node[umlbox] (client) at (-2.2,1.75) {Client};
   \draw[umlrealize] (ca.west) -- (aggregate.east);
   \draw[umlrealize] (ci.west) -- (iterator.east);
-  \draw[umldep] (client.south) --
-    node[iterate label,right]{使用} (iterator.north);
+  \draw[umldep] (client.west) -|
+    node[iterate label,pos=0.25,above]{获取迭代器} (aggregate.north);
+  \draw[umldep] (client.east) -|
+    node[iterate label,pos=0.25,above]{遍历} (iterator.north);
   \draw[umldep] (ca.south east) -- ++(0,-0.5) -| (ci.south west);
   \node[iterate label,below] at
     ($(ca.south east)!0.5!(ci.south west)+(0,-0.62)$) {创建};
@@ -52,7 +54,7 @@ Iterator 把\Term{遍历职责从聚合对象中分离}，让客户端只依赖�
   \item 明确必须隐藏的内部表示，以及需要哪些遍历方式。
   \item 将 \texttt{hasNext/next} 放进 Iterator，将遍历状态放进 ConcreteIterator。
   \item 让 ConcreteAggregate 创建并返回 ConcreteIterator。
-  \item 画出 Client 只依赖 Iterator 的关系，避免客户端直接访问数据容器。
+  \item 画出 Client 通过 Aggregate 取得 Iterator，再用 Iterator 遍历。
   \item 若为按需数列，说明 \texttt{next()} 如何计算，无需强造 Aggregate。
 \end{enumerate}
 
@@ -141,7 +143,7 @@ index = (head + k) \bmod capacity,\qquad 0\le k<size.
 
 \begin{itemize}
   \item 需要遍历期间修改时，可在迭代器上调用受支持的 \texttt{remove()}，或先收集再统一修改。
-  \item 需要弱一致视图时，可选用快照式迭代器；需要强一致且允许并发读写时，应使用并发集合。
+  \item 快照式迭代器读固定版本；弱一致迭代器可能看见部分并发更新。若整个遍历需要同一视图，应在锁保护下遍历或取得快照。
   \item 多个迭代器各有自己的游标，但共享同一数据源；一个迭代器 \texttt{next()} 不会推进另一个迭代器。
   \item 并发修改的策略必须写进契约，因为“不抛异常”也可能意味着遍历看不到某些新元素。
 \end{itemize}

@@ -1,5 +1,6 @@
 % Shared layout and commands for the print master.
-\usepackage[a4paper,margin=15mm,headheight=14pt]{geometry}
+\usepackage[a4paper,margin=15mm,headheight=14pt,
+  headsep=12pt,footskip=24pt]{geometry}
 \usepackage{xcolor}
 \usepackage{enumitem}
 \usepackage{array}
@@ -21,7 +22,7 @@
   umlrealize/.style={-{Triangle[length=3mm,open=true]},dashed,thick},
   umlaggregate/.style={-{Diamond[length=3mm,open=true]},thick},
   umlcomposite/.style={-{Diamond[length=3mm]},thick},
-  umldep/.style={-{Latex[length=2mm]},dashed},
+  umldep/.style={-{Straight Barb[length=2mm]},dashed},
   umlassoc/.style={thick},
   life/.style={dashed,thick},
   msg/.style={-{Latex[length=2mm]}},
@@ -47,7 +48,9 @@
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\small 软件设计开卷资料集}
-\fancyhead[R]{\small\nouppercase{\leftmark}}
+\newcommand{\PrintHeader}{纸面索引}
+\newcommand{\PrintPart}[1]{\clearpage\renewcommand{\PrintHeader}{#1}}
+\fancyhead[R]{\small\PrintHeader}
 \fancyfoot[C]{\small\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 
@@ -93,8 +96,7 @@
 \newcommand{\Topic}[5]{%
   \par
   \section*{#2}
-  \markboth{#2}{#2}
-  \label{#3}
+  \phantomsection\label{#3}
   \Priority{#4}
   \Source{#5}
 }

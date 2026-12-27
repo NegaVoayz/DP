@@ -31,7 +31,7 @@ Visitor 适用于\Term{对象结构稳定、对元素的操作经常增加}的�
   \draw[umlrealize] (ce) -- (element);
   \draw[umlrealize] (cv) -- (visitor);
   \draw[umldep] (ce.east) --
-    node[visit label,midway,above]{v.visit(this)} (visitor.west);
+    node[visit label,midway,sloped,above=1pt]{v.visit(this)} (visitor.west);
 \end{tikzpicture}
 \end{center}
 
@@ -39,7 +39,7 @@ Visitor 适用于\Term{对象结构稳定、对元素的操作经常增加}的�
 \begin{enumerate}
   \item 指出结构中哪些节点类型稳定，哪些操作会继续增加。
   \item 将节点映射为 Element/ConcreteElement，将操作映射为 Visitor。
-  \item 画全两类继承关系，以及 ConcreteElement 到 Visitor 的调用。
+  \item 画出元素和访问者的实现关系，以及 ConcreteElement 到 Visitor 的调用。
   \item 写清双分派：先按元素实际类型选 \texttt{accept}，再按访问者实际类型选 \texttt{visit}。
   \item 用“新增一个操作类”说明收益，用“新增元素修改所有 Visitor”说明代价。
 \end{enumerate}
@@ -68,6 +68,8 @@ class ConcreteElement implements Element {
 元素本身决定如何暴露自己的孩子，因此递归遍历可以由聚合元素的 \texttt{accept} 承担。以文档节点为例，\texttt{Document.accept(v)} 先让访问者处理当前节点，再对每个子节点调用 \texttt{child.accept(v)}；到达文本、图片等叶子时结束递归。这样遍历结构留在对象结构内部，客户端不必知道节点如何存储。若让访问者自己遍历，则必须把子节点暴露给访问者，封装边界随之改变；两种方式都是合法变体，但责任必须明确，不能两边各遍历一半。
 
 \begin{lstlisting}
+interface Visitor { void visit(Group g); void visit(Text t); }
+
 abstract class Node {
     abstract void accept(Visitor v);
 }
@@ -83,32 +85,31 @@ class Text extends Node {
 }
 \end{lstlisting}
 
-“双分派”不是调用两次 \texttt{visit}，而是一次调用由两个对象的运行时类型共同决定最终方法。设 \texttt{root} 的声明类型是
-\texttt{Node}，实际类型是 \texttt{Group}，\texttt{v} 的声明类型是 \texttt{Visitor}，实际类型是
-\texttt{ExportVisitor}，过程如下：
+\begin{samepage}
+设 \texttt{root} 声明为 \texttt{Node}、实际类型为 \texttt{Group}，\texttt{v} 声明为 \texttt{Visitor}、实际类型为
+\texttt{ExportVisitor}。访问一个节点涉及两次动态分派和一次编译期重载选择。
 \begin{enumerate}
-  \item 客户端调用 \texttt{root.accept(v)}。方法签名由 \texttt{Node} 决定，但实际执行
-  \texttt{Group.accept}。
-  \item \texttt{Group.accept} 中的 \texttt{this} 静态类型仍是 \texttt{Node}。执行
-  \texttt{v.visit(this)} 时，编译器按声明类型 \texttt{Node} 选择重载；运行时再按 \texttt{Group} 选择
-  \texttt{visit(Group)}。这是第一重分派，确定元素类型。
-  \item 进入 \texttt{visit(Group)} 后，方法体由 \texttt{v} 的实际类型 \texttt{ExportVisitor}   决定。这是第二重分派，确定访问者算法。
-  \item 若 \texttt{Group.accept} 负责遍历，它随后让每个子节点重复上述过程；叶子只执行对应的
-  \texttt{visit(Leaf)}。
+  \item 第一次动态分派：\texttt{root.accept(v)} 按元素的实际类型执行 \texttt{Group.accept(v)}。
+  \item 编译期重载选择：在 \texttt{Group.accept} 内，\texttt{this} 的静态类型为 \texttt{Group}，所以
+  \texttt{v.visit(this)} 绑定到 \texttt{Visitor.visit(Group)}。
+  \item 第二次动态分派：按 \texttt{v} 的实际类型执行 \texttt{ExportVisitor.visit(Group)}。
+  \item \texttt{Group.accept} 随后让子节点重复该过程，\texttt{Text} 则调用 \texttt{visit(Text)} 后结束。
 \end{enumerate}
+
+\end{samepage}
 
 \subsection*{root.accept 与 visitor.visit 的输出差异}
 \begin{center}
 \begin{tabular}{lll}
 \toprule
-调用入口 & 处理范围 & 典型输出 \\
+调用入口（由 accept 遍历时） & 处理范围 & 典型输出 \\
 \midrule
-\texttt{root.accept(visitor)} & 当前节点及按 accept 规则可达的子节点 & 整棵文档的完整导出 \\
-\texttt{visitor.visit(root)} & 只处理传入对象的一个节点 & 仅容器节点自身的信息 \\
+\texttt{root.accept(v)} & 当前节点及按 accept 规则可达的子节点 & 整棵文档的导出 \\
+\texttt{v.visit(group)} & 只处理传入的 Group 节点 & 根节点自身的信息 \\
 \bottomrule
 \end{tabular}
 \end{center}
-例如文档根节点含一个文本子节点，\texttt{root.accept(v)} 会依次访问根节点和文本节点；直接调用 \texttt{v.visit(root)} 不会自动进入子节点，因而缺少文本节点的内容。若直接调用时只存在 \texttt{visit(Node)}，连元素类型分派也消失了。这个区别也是遍历责任归属的直接证据。
+表中的 \texttt{group} 声明为 \texttt{Group}。若直接传声明为 \texttt{Node} 的 \texttt{root}，本例无适用的 \texttt{visit} 重载，无法编译。若另加 \texttt{visit(Node)}，则编译期选该签名。
 
 \subsection*{封装代价与常见变体}
 \begin{itemize}

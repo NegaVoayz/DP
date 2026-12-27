@@ -93,7 +93,8 @@ Repository 表达领域所需的数据能力，JDBC 只是可替换实现；物�
   \draw[umldep,shorten <=1pt,shorten >=1pt] (lui) -- (lapp);
   \draw[umldep,shorten <=1pt,shorten >=1pt] (lapp) -- (ldom);
   \draw[umldep,shorten <=1pt,shorten >=1pt] (ldom) -- (lbiz);
-  \draw[umldep,shorten <=1pt,shorten >=1pt] (ldom) -- (ltech);
+  \draw[umldep,shorten <=1pt,shorten >=1pt] (ldom.east)
+    -- ++(1.35,0) |- (ltech.east);
   \draw[umldep,shorten <=1pt,shorten >=1pt] (ltech) -- (lbase);
 \end{tikzpicture}
 \end{center}

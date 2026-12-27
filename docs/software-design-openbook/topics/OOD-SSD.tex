@@ -30,26 +30,29 @@ SSD 针对用例的一个场景，把系统作为黑盒，只画外部 Actor 与
 只把这条场景中跨越系统边界的事件画成 SSD。
 \begin{center}
 \begin{tikzpicture}[x=1cm,y=0.8cm,font=\small]
-  \node[font=\small] (actor) at (0,0) {:Cashier};
-  \node[font=\small] (system) at (9,0) {:System};
+  \node[umlbox,font=\small] (actor) at (0,0) {\underline{:Cashier}};
+  \node[umlbox,font=\small] (system) at (9,0) {\underline{:System}};
   \draw[life] (actor.south) -- (0,-8.35);
   \draw[life] (system.south) -- (9,-8.35);
   \draw[msg] (0,-1.0) -- node[midway,above,
     inner sep=1pt]{makeNewSale()} (9,-1.0);
-  \draw[draw,rounded corners=2pt] (0.6,-1.75) rectangle (8.4,-4.6);
+  \draw (-1.1,-1.75) rectangle (9.8,-4.6);
+  \draw (-1.1,-2.37) -- (-0.32,-2.37) -- (-0.1,-2.14) -- (-0.1,-1.75);
   \node[anchor=north west,font=\scriptsize,inner sep=1pt]
-    at (0.7,-1.9) {loop [还有商品]};
+    at (-1.0,-1.85) {loop};
+  \node[anchor=north west,font=\scriptsize,inner sep=1pt]
+    at (0.65,-1.85) {[还有商品]};
   \draw[msg] (0,-3.1) -- node[midway,above,
     inner sep=1pt]{enterItem(itemID, quantity)} (9,-3.1);
-  \draw[ret] (9,-3.9) -- node[midway,above,
+  \draw[ret] (9,-3.9) -- node[midway,above=1.5pt,
     inner sep=1pt]{description, total} (0,-3.9);
   \draw[msg] (0,-5.3) -- node[midway,above,
     inner sep=1pt]{endSale()} (9,-5.3);
-  \draw[ret] (9,-6.1) -- node[midway,above,
+  \draw[ret] (9,-6.1) -- node[midway,above=1.5pt,
     inner sep=1pt]{totalWithTaxes} (0,-6.1);
   \draw[msg] (0,-6.9) -- node[midway,above,
     inner sep=1pt]{makePayment(amount)} (9,-6.9);
-  \draw[ret] (9,-7.7) -- node[midway,above,
+  \draw[ret] (9,-7.7) -- node[midway,above=1.5pt,
     inner sep=1pt]{changeDue, receipt} (0,-7.7);
 \end{tikzpicture}
 \end{center}
@@ -96,27 +99,30 @@ authorize(paymentInfo)，返回 approved 或 declined。
 \subsection*{物业报修 SSD 示例}
 \noindent\textbf{场景一：登记与派工（外部参与者：调度员）}\par\smallskip
 \begin{center}
-\begin{tikzpicture}[x=1cm,y=0.8cm,font=\small]
+\begin{tikzpicture}[x=1cm,y=0.68cm,font=\small]
   \node[font=\small] (actor) at (0,0) {调度员};
   \node[font=\small] (system) at (10,0) {System};
-  \draw[life] (actor.south) -- (0,-5.0);
-  \draw[life] (system.south) -- (10,-5.0);
+  \draw[life] (actor.south) -- (0,-5.75);
+  \draw[life] (system.south) -- (10,-5.75);
   \draw[msg] (0,-1.0) -- node[midway,above,
     inner sep=1pt]{registerRepair(content, source, reporter)} (10,-1.0);
-  \draw[ret] (10,-1.75) -- node[midway,above,
+  \draw[ret] (10,-1.75) -- node[midway,above=1.5pt,
     inner sep=1pt]{repairId} (0,-1.75);
   \draw[msg] (0,-2.5) -- node[midway,above,
-    inner sep=1pt]{recommendWorkers(repairId, categoryId)} (10,-2.5);
-  \draw[ret] (10,-3.25) -- node[midway,above,
-    inner sep=1pt]{workerList} (0,-3.25);
-  \draw[msg] (0,-4.0) -- node[midway,above,
-    inner sep=1pt]{assignWorker(repairId, workerId)} (10,-4.0);
-  \draw[ret] (10,-4.75) -- node[midway,above,
-    inner sep=1pt]{dispatchResult} (0,-4.75);
+    inner sep=1pt]{classifyRepair(repairId, categoryId)} (10,-2.5);
+  \draw[msg] (0,-3.25) -- node[midway,above,
+    inner sep=1pt]{recommendWorkers(repairId)} (10,-3.25);
+  \draw[ret] (10,-4.0) -- node[midway,above=1.5pt,
+    inner sep=1pt]{workerList} (0,-4.0);
+  \draw[msg] (0,-4.75) -- node[midway,above,
+    inner sep=1pt]{assignWorker(repairId, workerId)} (10,-4.75);
+  \draw[ret] (10,-5.5) -- node[midway,above=1.5pt,
+    inner sep=1pt]{dispatchId} (0,-5.5);
 \end{tikzpicture}
 \end{center}
+已有活动调度且需改派时，调度员提交 reassignWorker(repairId, categoryId, workerId)，由一次操作更正类别并更换调度。
 
-\noindent\textbf{场景二：执行维修（外部参与者：维修工）}\par\smallskip
+\noindent\textbf{场景二：执行维修（维修工已收到调度编号）}\par\smallskip
 \begin{center}
 \begin{tikzpicture}[x=1cm,y=0.8cm,font=\small]
   \node[font=\small] (actor) at (0,0) {维修工};
@@ -125,11 +131,11 @@ authorize(paymentInfo)，返回 approved 或 declined。
   \draw[life] (system.south) -- (10,-3.6);
   \draw[msg] (0,-1.0) -- node[midway,above,
     inner sep=1pt]{startActivity(dispatchId)} (10,-1.0);
-  \draw[ret] (10,-1.75) -- node[midway,above,
+  \draw[ret] (10,-1.75) -- node[midway,above=1.5pt,
     inner sep=1pt]{activityId} (0,-1.75);
   \draw[msg] (0,-2.5) -- node[midway,above,
     inner sep=1pt]{finishActivity(activityId, result)} (10,-2.5);
-  \draw[ret] (10,-3.25) -- node[midway,above,
+  \draw[ret] (10,-3.25) -- node[midway,above=1.5pt,
     inner sep=1pt]{recorded} (0,-3.25);
 \end{tikzpicture}
 \end{center}

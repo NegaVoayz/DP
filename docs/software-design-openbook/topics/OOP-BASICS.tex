@@ -101,7 +101,7 @@ Student copy = (Student) person;  // 向下转型，需要运行时检查
 // 若 person 实际是 Teacher，强转会抛 ClassCastException
 \end{lstlisting}
 
-向上转型安全的原因是子类型应当兑现父类型契约，这正是 LSP 的要求。向下转型之所以危险，是因为父类型引用可能指向任何子类型。应先用
+Java 的子类型关系保证向上转型的类型安全；LSP 另要求子对象兑现父类型的行为契约。向下转型需要确认引用指向目标子类型的实例。可用
 \texttt{instanceof} 或模式匹配检查实际类型，再安全转换；但若业务大量依赖这种判断，也说明抽象层次可能不合理。
 
 \begin{center}

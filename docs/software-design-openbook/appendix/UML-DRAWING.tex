@@ -26,8 +26,8 @@
 \subsection*{类图方框}
 \begin{center}
 \begin{tikzpicture}
-  \node[umlclass] (c) at (0,0) {
-    ClassName\nodepart{two}-attribute : Type\\+operation()};
+  \node[umlclass3] (c) at (0,0) {
+    ClassName\nodepart{two}-attribute : Type\nodepart{three}+operation()};
 \end{tikzpicture}
 \end{center}
 
@@ -37,25 +37,26 @@
 \begin{enumerate}
   \item 找四个角色：Subject、Observer、ConcreteSubject、ConcreteObserver。
   \item Subject 持有 \texttt{List<Observer>}，所以画 Subject 到 Observer 的关联。
-  \item ConcreteSubject 继承 Subject；ConcreteObserver 继承 Observer。
-  \item ConcreteObserver 需要读 Subject 状态时，画一条依赖或关联。
+  \item ConcreteSubject 继承 Subject；ConcreteObserver 实现 Observer。
+  \item 拉模型若长期持有 Subject 引用，用关联表示回读路径。
 \end{enumerate}
 
 \begin{center}
 \begin{tikzpicture}[node distance=1.9cm,scale=1.2,transform shape]
-  \node[umlclass] (subject) {Subject\nodepart{two}
-    -observers : List~Observer~\\+attach(o)\\+detach(o)\\+notify()};
-  \node[umlclass, right=of subject] (observer) {Observer\nodepart{two}
-    +update()};
-  \node[umlclass, below=of subject] (cs) {ConcreteSubject};
-  \node[umlclass, anchor=north] (co) at (observer.south |- cs.north)
+  \node[umlclass3] (subject) {Subject\nodepart{two}
+    -observers : List<Observer>\nodepart{three}+attach(o)\\+detach(o)\\+notify()};
+  \node[umlclass3, right=of subject] (observer)
+    {«interface»\\Observer\nodepart{two}\nodepart{three}+update()};
+  \node[umlbox, below=of subject] (cs) {ConcreteSubject};
+  \node[umlbox, anchor=north] (co) at (observer.south |- cs.north)
     {ConcreteObserver};
   \draw[umlherit] (cs.north) -- (subject.south);
-  \draw[umlherit] (co.north) -- (observer.south);
+  \draw[umlrealize] (co.north) -- (observer.south);
   \draw[umlassoc] (subject.east) --
-    node[above,inner sep=1pt]{observers} (observer.west);
-  \draw[umldep] (co.west) --
-    node[above,inner sep=1pt]{state} (cs.east);
+    node[above,inner sep=1pt]{observers}
+    node[pos=0.84,below,inner sep=1pt]{0..*} (observer.west);
+  \draw[umlassoc] (co.west) --
+    node[above,inner sep=1pt]{subject} (cs.east);
 \end{tikzpicture}
 \end{center}
 
@@ -69,23 +70,24 @@ Subject 应依赖 Observer 抽象。通知方法写在 Subject 中，
 \begin{enumerate}
   \item 先画 Invoker、Command、Receiver 的稳定关系。
   \item Invoker 持有 Command；ConcreteCommand 持有 Receiver。
-  \item Command 是抽象，ConcreteCommand 实现它。
-  \item Client 创建 ConcreteCommand 并设置 Receiver，用依赖表示。
+  \item ConcreteCommand 实现 Command 接口。
+  \item Client 创建绑定 Receiver 的具体命令，并用该命令装配 Invoker。
 \end{enumerate}
 
 \begin{center}
 \begin{tikzpicture}[node distance=1.5cm,scale=1.1,transform shape]
-  \node[umlbox] (client) at (0,2.4) {Client};
-  \node[umlbox] (invoker) at (6.0,2.4) {Invoker};
-  \node[umlclass] (command) at (6.0,0.6) {Command\nodepart{two}
-    +execute()\\+undo()};
-  \node[umlclass] (concrete) at (0,-1.6) {
-    ConcreteCommand\nodepart{two}-receiver : Receiver\\+execute()\\+undo()};
+  \node[umlbox] (client) at (0,2.85) {Client};
+  \node[umlbox] (invoker) at (6.0,2.85) {Invoker};
+  \node[umlclass3] (command) at (6.0,0.6) {«interface»\\Command
+    \nodepart{two}\nodepart{three}+execute()\\+undo()};
+  \node[umlclass3] (concrete) at (0,-1.6) {
+    ConcreteCommand\nodepart{two}-receiver : Receiver
+    \nodepart{three}+execute()\\+undo()};
   \node[umlbox] (receiver) at (0,-4.0) {Receiver};
-  \draw[umldep]
-    (client.south) --
-    node[pos=0.35,right,inner sep=1pt]{创建}
-    node[pos=0.65,right,inner sep=1pt]{装配}
+  \draw[umldep] (client.east) --
+    node[midway,above,inner sep=1pt]{装配} (invoker.west);
+  \draw[umldep] (client.south) --
+    node[midway,right,inner sep=1pt]{创建}
     (concrete.north);
   \draw[umlassoc]
     (invoker.south) --
@@ -104,21 +106,23 @@ Subject 应依赖 Observer 抽象。通知方法写在 Subject 中，
 
 \subsection*{对应的调用顺序}
 \begin{center}
-\begin{tikzpicture}[scale=1.1,transform shape]
-  \node[font=\small] (c) at (0,0) {Client};
-  \node[font=\small] (cc) at (3,0) {cc : ConcreteCommand};
-  \node[font=\small] (r) at (6,0) {Receiver};
-  \node[font=\small] (i) at (9,0) {Invoker};
-  \draw[life] (c.south) -- (0,-5.0);
-  \draw[life] (cc.south) -- (3,-5.0);
-  \draw[life] (r.south) -- (6,-5.0);
-  \draw[life] (i.south) -- (9,-5.0);
-  \draw[msg] (0,-1.0) -- node[midway,above,
-    inner sep=1pt,font=\scriptsize]{1: 创建并设置 Receiver} (3,-1.0);
-  \draw[msg] (9,-2.0) --
-    node[midway,above,inner sep=1pt]{2: execute()} (3,-2.0);
-  \draw[msg] (3,-3.0) --
-    node[midway,above,inner sep=1pt]{3: action()} (6,-3.0);
+\begin{tikzpicture}[x=1cm,y=0.9cm,font=\small]
+  \node[umlbox] (c) at (0,0) {c : Client};
+  \node[umlbox] (cc) at (5.6,-1.05) {cc : ConcreteCommand};
+  \node[umlbox] (r) at (9.1,0) {r : Receiver};
+  \node[umlbox] (i) at (12.4,0) {i : Invoker};
+  \draw[life] (c.south) -- (0,-4.8);
+  \draw[life] (cc.south) -- (5.6,-4.8);
+  \draw[life] (r.south) -- (9.1,-4.8);
+  \draw[life] (i.south) -- (12.4,-4.8);
+  \draw[msg,dashed] (0,-1.05) -- node[midway,above=1pt,
+    inner sep=1pt,font=\scriptsize]{«create» (r)} (cc.west);
+  \draw[msg] (0,-2.1) -- node[pos=0.2,above=1pt,
+    inner sep=1pt]{storeCommand(cc)} (12.4,-2.1);
+  \draw[msg] (12.4,-3.1) -- node[pos=0.27,above=1pt,
+    inner sep=1pt]{execute()} (5.6,-3.1);
+  \draw[msg] (5.6,-4.1) --
+    node[midway,above=1pt,inner sep=1pt]{action()} (9.1,-4.1);
 \end{tikzpicture}
 \end{center}
 
@@ -140,21 +144,27 @@ Subject 应依赖 Observer 抽象。通知方法写在 Subject 中，
   \draw[msg] (0,-1.0) -- node[midway,above,
     inner sep=1pt,font=\scriptsize]{assignWorker(repairId, workerId)}
     (7,-1.0);
-  \draw[ret] (7,-1.8) -- node[midway,above,
-    inner sep=1pt,font=\scriptsize]{dispatchResult} (0,-1.8);
+  \draw[ret] (7,-1.7) -- node[midway,above=2pt,
+    inner sep=1pt,font=\scriptsize]{dispatchId} (0,-1.7);
   \node[font=\small] (worker) at (14,0) {维修工};
   \draw[life] (worker.south) -- (14,-6.0);
-  \draw (6.65,-2.1) rectangle (14.35,-5.65);
+  \draw[msg,-{Latex[length=2mm,open]}] (7,-2.45) --
+    node[midway,above=2pt,inner sep=1pt,font=\scriptsize]
+    {通知维修工(dispatchId)} (14,-2.45);
+  \draw (6.10,-2.82) rectangle (14.35,-5.75);
+  \draw (6.10,-3.28) -- (6.66,-3.28) -- (6.84,-3.09) -- (6.84,-2.82);
   \node[anchor=north west,inner sep=1pt,font=\scriptsize]
-    at (7.2,-2.1) {loop [每个维修活动]};
-  \draw[msg] (14,-3.0) -- node[midway,above,
-    inner sep=1pt,font=\scriptsize]{startActivity(dispatchId)} (7,-3.0);
-  \draw[ret] (7,-3.65) -- node[midway,above,
-    inner sep=1pt,font=\scriptsize]{activityId} (14,-3.65);
-  \draw[msg] (14,-4.35) -- node[midway,above,
-    inner sep=1pt,font=\scriptsize]{finishActivity(activityId, result)} (7,-4.35);
-  \draw[ret] (7,-5.0) -- node[midway,above,
-    inner sep=1pt,font=\scriptsize]{finishResult} (14,-5.0);
+    at (6.16,-2.87) {loop};
+  \node[anchor=north west,inner sep=1pt,font=\scriptsize]
+    at (7.55,-2.87) {[每个维修活动]};
+  \draw[msg] (14,-3.52) -- node[midway,above=2pt,
+    inner sep=1pt,font=\scriptsize]{startActivity(dispatchId)} (7,-3.52);
+  \draw[ret] (7,-4.12) -- node[midway,above=2pt,
+    inner sep=1pt,font=\scriptsize]{activityId} (14,-4.12);
+  \draw[msg] (14,-4.72) -- node[midway,above=2pt,
+    inner sep=1pt,font=\scriptsize]{finishActivity(activityId, result)} (7,-4.72);
+  \draw[ret] (7,-5.32) -- node[midway,above=2pt,
+    inner sep=1pt,font=\scriptsize]{recorded} (14,-5.32);
 \end{tikzpicture}
 \end{center}
 \noindent\textit{图注：loop 的每次迭代均返回一个新的 activityId。}
@@ -199,8 +209,7 @@ SSD 是黑盒系统视图。``检查库存''``创建明细''等内部动作
 \end{center}
 
 \begin{answerbox}{不变量}
-同一报修单在同一时刻至多一个活动中调度；维修活动结束后才允许关闭；
-工人空闲状态和累计工时由维修活动记录推导。
+同一报修单在同一时刻至多有一个活动调度。累计工时由已结束的有效维修活动推导，判断工人空闲同时检查当前调度和未结束活动。
 \end{answerbox}
 
 \subsection*{交卷前检查}

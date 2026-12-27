@@ -1,0 +1,137 @@
+\clearpage
+\Topic{CASE-PROPERTY-REPAIR-DEBUG}{物业报修领域模型审图练习}{case-property-repair-debug}
+  {P0}{lab-ooad §4.2--4.4；自拟扩展题}
+
+\begin{answerbox}{题目：投诉说明名单、截止时间与豁免}
+  这是一道基于物业报修 Lab 自拟的练习。以下条款用于本题。
+  \begin{enumerate}
+    \item 发起投诉时，系统冻结本次投诉的应说明名单。名单包含录入该报修的
+      调度员，以及在投诉发起前曾为该报修开始过维修活动的工人。
+      同一员工只占一个名额。后续改派与活动均不改写这份名单。
+    \item 每人自投诉发起起有 48 小时提交说明。经理可针对仍待说明的一人
+      延期一次，原截止时间须可查。经理也可豁免该人的义务，须记录经理、
+      时间和理由。提交和豁免各至多一次，且不能同时成立。
+    \item 截止后仍待说明者属于逾期。仅当名单中每个人都已提交或获得豁免，
+      经理才可记录处理结果并关闭投诉。
+  \end{enumerate}
+\end{answerbox}
+
+\subsection*{待审概念类图}
+只展示与本题相关的图，沿用 Lab 中已有的报修处理流程。
+
+\begin{center}
+\begin{tikzpicture}
+  \node[umlclass] (repair) at (0,0) {
+    报修单\nodepart{two}当前维修工工号};
+  \node[umlclass] (complaint) at (5.4,0) {
+    投诉\nodepart{two}发起时间\\统一截止时间\\处理结果\\状态};
+  \node[umlclass] (statement) at (11.3,0) {
+    情况说明\nodepart{two}员工工号\\提交时间\\内容};
+  \node[umlclass] (button) at (5.4,-3.1) {
+    关闭按钮\nodepart{two}是否可点击};
+
+  \draw[umlassoc] (repair.east) -- (complaint.west)
+    node[midway,above]{收到}
+    node[pos=0.20,below]{$1$} node[pos=0.80,below]{$0..*$};
+  \draw[umlassoc] (complaint.east) -- (statement.west)
+    node[midway,above]{收集}
+    node[pos=0.20,below]{$1$} node[pos=0.80,below]{$1..*$};
+  \draw[umlassoc] (complaint.south) -- (button.north)
+    node[midway,left]{使用}
+    node[pos=0.19,right]{$1$} node[pos=0.81,right]{$1$};
+\end{tikzpicture}
+\end{center}
+
+\subsection*{作答任务}
+\begin{enumerate}
+  \item 指出给定图里不能表达每条需求的类、属性、关联或多重性，并解释后果。
+  \item 构造一个包含重复维修、后续改派和逾期的实例。用同一个实例验证
+    谁应提交、谁已逾期、经理何时可以关闭投诉。
+  \item 画出修正所需的概念类和两端多重性，把跨关联和时间约束写在图旁。
+\end{enumerate}
+
+\begin{answerbox}{考场写法}
+  每条先写「图上哪里有问题」，再写「哪一个本来合法的场景存不下，
+  或哪一个非法状态存得下」，最后写需要补哪条业务事实。
+\end{answerbox}
+
+\clearpage
+\section*{物业报修领域模型审图练习参考答案}
+\markboth{物业报修审图练习参考答案}{物业报修审图练习参考答案}
+
+\subsection*{反例与验算}
+\begin{itemize}
+  \item 周一 08:00 调度员 D 登记报修。工人 A 的两次维修活动分别为
+    08:30--09:00 和 09:20--09:50。10:00 发起投诉 C，名单冻结为 \{A, D\}，
+    各一项义务。
+    11:00 才改派 B，B 当天到场也不进入 C 的名单。
+  \item 周二经理只为 A 延期至周四 10:00。周三 11:00 两人都没有提交，
+    此时只有 D 逾期。经理周三 12:00 豁免 D，D 从待办中移除，A 仍须说明，
+    C 还不能关闭。A 周三 13:00 提交后，经理可记录处理结果并关闭 C。
+\end{itemize}
+
+\subsection*{最小修正图}
+派工、活动历史和投诉关联的实际关闭经理沿用案例主图。
+
+\begin{center}
+\begin{tikzpicture}
+  \node[umlclass] (repair) at (0,3.1) {报修单};
+  \node[umlclass] (complaint) at (0,0) {
+    投诉\nodepart{two}发起时间\\处理结果\\状态};
+  \node[umlclass] (obligation) at (5.6,0) {
+    说明义务\nodepart{two}原截止\\延期后截止 [0..1]};
+  \node[umlclass] (employee) at (11.6,0) {
+    员工\nodepart{two}工号};
+  \node[umlclass] (statement) at (1.3,-3.0) {
+    情况说明\nodepart{two}提交时间\\内容};
+  \node[umlclass] (waiver) at (5.6,-3.0) {
+    豁免\nodepart{two}批准时间\\理由};
+  \node[umlclass] (manager) at (11.6,-3.0) {物业经理};
+
+  \draw[umlassoc] (repair.south) -- (complaint.north)
+    node[midway,left]{收到}
+    node[pos=0.18,right]{$1$} node[pos=0.82,right]{$0..*$};
+  \draw[umlassoc,rounded corners=2mm]
+    (repair.east) -- node[pos=0.14,below]{$0..*$}
+    node[midway,above]{登记调度员} (11.6,3.1)
+    -- node[pos=0.81,left]{$1$} (employee.north);
+  \draw[umlassoc] (complaint.east) -- (obligation.west)
+    node[midway,above]{冻结}
+    node[pos=0.20,below]{$1$} node[pos=0.80,below]{$1..*$};
+  \draw[umlassoc] (obligation.east) -- (employee.west)
+    node[midway,above]{由其履行}
+    node[pos=0.20,below]{$0..*$} node[pos=0.80,below]{$1$};
+  \coordinate (statement-start) at ([xshift=6mm]obligation.south west);
+  \coordinate (statement-turn) at (1.3,-1.6);
+  \draw[umlassoc,rounded corners=2mm]
+    (statement-start) -- node[pos=0.18,left]{$1$}
+    (statement-start |- statement-turn)
+    -- node[midway,above]{提交} (statement-turn)
+    -- node[pos=0.70,left]{$0..1$} (statement.north);
+  \draw[umlassoc] (obligation.south) -- (waiver.north)
+    node[midway,right]{获准}
+    node[pos=0.18,right]{$1$} node[pos=0.82,right]{$0..1$};
+  \draw[umlassoc] (waiver.east) -- (manager.west)
+    node[midway,above]{由其批准}
+    node[pos=0.20,below]{$0..*$} node[pos=0.80,below]{$1$};
+\end{tikzpicture}
+\end{center}
+
+\subsection*{示范答案}
+\begin{enumerate}
+  \item \textbf{缺名单，且说明下限过高。} 当前工人工号会变为 B，已交说明也
+    无法表示 A 和 D 各自尚未提交。原图的 $1..*$ 甚至排除了 C 刚建立时
+    无人提交的状态。报修单关联实际登记的员工，维修工由报修的活动历史
+    查得。按统一员工身份去重并冻结义务，每个（投诉，员工）组合至多一项，
+    每项有 $0..1$ 份说明。
+  \item \textbf{统一截止无法只延期一人。} 将原截止和可选的延期后截止放在
+    每项义务上。原截止为发起时间加 48 小时，若有延期则以新截止为准。
+    义务尚未提交、尚未豁免且已过有效截止时，才计作逾期。
+  \item \textbf{缺豁免和关闭条件。} 每项义务至多关联一份豁免，每份豁免
+    对应一名批准经理并保留时间和理由。说明与豁免互斥，全部义务均已有
+    说明或豁免才允许关闭。
+  \item \textbf{移除重复信息和界面对象。} 当前工人由报修单的当前活动调度
+    及其承接工人得出。独立维护「当前维修工工号」会使改派后两处值可能
+    不一致。说明人由所属义务确定。关闭按钮属于界面，其可用性由领域的
+    关闭条件决定。
+\end{enumerate}

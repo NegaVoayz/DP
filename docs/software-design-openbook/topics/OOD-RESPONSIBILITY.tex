@@ -35,20 +35,20 @@ $\rightarrow$ Sale.addLineItem(lineItem)。
 \begin{center}
 \begin{tikzpicture}[x=1cm,y=0.75cm,font=\scriptsize]
   \node[umlbox,font=\ttfamily\scriptsize,text width=2.7cm,align=center]
-    (controller) at (0,0) {1 : Repair\\Controller};
+    (controller) at (0,0) {c : Repair\\Controller};
   \node[umlbox,font=\ttfamily\scriptsize,text width=2.7cm,align=center]
-    (rr) at (3.6,0) {r : Repair\\Repository};
+    (rr) at (3.6,0) {rep : Repair\\Repository};
   \node[umlbox,font=\ttfamily\scriptsize,text width=2.7cm,align=center]
     (wr) at (7.2,0) {w : Worker\\Repository};
   \node[umlbox,font=\ttfamily\scriptsize,text width=2.7cm,align=center]
-    (repair) at (10.8,0) {2 : Repair};
+    (repair) at (10.8,0) {r : Repair};
   \node[umlbox,font=\ttfamily\scriptsize,text width=2.7cm,align=center]
-    (dispatch) at (14.4,0) {3 : Dispatch};
-  \draw[life] (controller.south) -- (0,-7.1);
-  \draw[life] (rr.south) -- (3.6,-7.1);
-  \draw[life] (wr.south) -- (7.2,-7.1);
-  \draw[life] (repair.south) -- (10.8,-7.1);
-  \draw[life] (dispatch.south) -- (14.4,-7.1);
+    (dispatch) at (14.4,-5.9) {d : Dispatch};
+  \draw[life] (controller.south) -- (0,-7.7);
+  \draw[life] (rr.south) -- (3.6,-7.7);
+  \draw[life] (wr.south) -- (7.2,-7.7);
+  \draw[life] (repair.south) -- (10.8,-7.7);
+  \draw[life] (dispatch.south) -- (14.4,-7.7);
   \draw[msg] (0,-1.2) -- node[midway,above,
     inner sep=2pt,font=\scriptsize]{find repair} (3.6,-1.2);
   \draw[msg] (0,-2.4) -- node[pos=0.25,above,
@@ -56,25 +56,19 @@ $\rightarrow$ Sale.addLineItem(lineItem)。
   \draw[msg] (0,-3.6) -- node[pos=0.18,above,
     inner sep=2pt,font=\scriptsize,text width=2.8cm,align=center]
     {assign(dispatcher,\\worker)} (10.8,-3.6);
-  \draw[msg] (10.8,-4.0) -- (11.7,-4.0) -- (11.7,-4.25) --
-    (10.8,-4.25);
-  \node[font=\tiny,inner sep=1pt,anchor=west,
-    text width=2.65cm,align=left]
-    at (11.7,-3.45) {checkNoActiveDispatch()};
-  \draw[msg] (10.8,-5.3) -- node[midway,above,
-    inner sep=2pt,font=\scriptsize,text width=2.4cm,align=center]
-    {createDispatch\\(dispatcher,\\worker)} (14.4,-5.3);
-  \draw[ret] (14.4,-5.65) -- node[midway,below,
-    inner sep=2pt,font=\scriptsize]{d} (10.8,-5.65);
-  \draw[msg] (10.8,-6.45) -- (11.7,-6.45) -- (11.7,-6.7) --
-    (10.8,-6.7);
-  \node[font=\tiny,inner sep=1pt,anchor=west,
-    text width=2.6cm,align=left]
-    at (11.7,-6.35) {addDispatch(d)};
+  \draw[msg] (10.8,-4.35) -- (11.65,-4.35) -- (11.65,-4.8)
+    -- (10.8,-4.8);
+  \node[font=\scriptsize,anchor=west,inner sep=1pt]
+    at (11.77,-4.57) {校验派工资格与当前调度};
+  \draw[msg,dashed] (10.8,-5.9) -- node[midway,above=2pt,
+    inner sep=1pt,font=\scriptsize] {«create»} (dispatch.west);
+  \draw[msg] (10.8,-6.8) -- (11.65,-6.8) -- (11.65,-7.24)
+    -- (10.8,-7.24);
+  \node[font=\scriptsize,anchor=west,inner sep=1pt]
+    at (11.77,-7.02) {addDispatch(d)};
 \end{tikzpicture}
 \end{center}
-\noindent\textit{图注：图中省略 find repair、find worker 与 assign 的返回消息（如有）。}
-结果：契约中的新调度、人员关联和活动关系均被落实。
+\noindent\textit{成功路径，省略返回消息。新调度记录调度员、所选工人和派工类别。addDispatch(d) 将它加入历史并设为当前调度。}
 
 \subsection*{谁负责什么}
 \begin{itemize}
