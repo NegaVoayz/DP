@@ -68,16 +68,21 @@
 \subsection*{投诉与评价}
 \begin{center}
 \begin{tikzpicture}[x=1cm,y=1cm]
+  \node[repairclass] (registrar) at (-4.6,0) {调度员\nodepart{two}};
   \node[repairclass] (repair) at (0,0) {报修单\nodepart{two}};
-  \node[repairclass] (review) at (6,0)
+  \node[repairclass] (review) at (5.3,0)
     {评价\nodepart{two}及时度、态度、满意度};
   \node[repairclass] (complaint) at (0,-2.65)
     {投诉\nodepart{two}发起时间、文字、状态\\处理情况、关闭时间};
-  \node[repairclass] (obligation) at (6,-2.65) {说明义务\nodepart{two}};
-  \node[repairclass] (employee) at (12,-2.65) {员工\nodepart{two}};
+  \node[repairclass] (obligation) at (5.3,-2.65) {说明义务\nodepart{two}};
+  \node[repairclass] (employee) at (10.4,-2.65) {员工\nodepart{two}};
   \node[repairclass] (manager) at (0,-5.2) {物业经理\nodepart{two}};
-  \node[repairclass] (statement) at (6,-5.2)
+  \node[repairclass] (statement) at (5.3,-5.2)
     {情况说明\nodepart{two}说明内容、提交时间};
+  \draw[umlassoc] (registrar) --
+    node[card,below,pos=0.18]{1}
+    node[card,above]{录入}
+    node[card,below,pos=0.82]{0..*} (repair);
   \draw[umlassoc] (repair) --
     node[card,below,pos=0.18]{1}
     node[card,above]{获得}
@@ -89,7 +94,7 @@
   \draw[umlassoc] (complaint) --
     node[card,below,pos=0.18]{1}
     node[card,above]{要求}
-    node[card,below,pos=0.82]{0..*} (obligation);
+    node[card,below,pos=0.82]{1..*} (obligation);
   \draw[umlassoc] (obligation) --
     node[card,below,pos=0.18]{0..*}
     node[card,above]{由其说明}
@@ -104,9 +109,8 @@
     node[card,left,near end]{0..1} (statement);
 \end{tikzpicture}
 \end{center}
-本图的报修单与员工沿用上图的同名概念。\par
-从投诉所对应的报修单追溯发起时已参与的维修工及题干指定的调度员，
-按员工身份冻结名单，一人一条义务。说明由对应员工提交，义务都履行后经理才可
-处理并关闭。报修完成后由本单报修人评价。本例采用每单至多一次评价；
+两图的同名类表示同一概念。本例由录入调度员负责该单，首次派工前也须对投诉作出说明。\par
+投诉发起时，将负责调度员与此前参与的维修工按工号去重，逐人建立说明义务并通知本人。后续改派不改变已冻结的名单。所有应说明者各自提交说明后，经理方可处理并关闭投诉。
+报修完成后由本单报修人评价。本例采用每单至多一次评价；
 Lab 明示满意度为 1--5 分，其余评分规则按题设。
 \end{compact}

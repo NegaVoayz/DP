@@ -167,7 +167,7 @@ Subject 应依赖 Observer 抽象。通知方法写在 Subject 中，
     inner sep=1pt,font=\scriptsize]{recorded} (14,-5.32);
 \end{tikzpicture}
 \end{center}
-\noindent\textit{图注：loop 的每次迭代均返回一个新的 activityId。}
+\noindent\textit{每次上门取得新的 activityId。确认修复时，维修工在循环外提交 completeRepair(dispatchId)。}
 
 \begin{warnbox}{SSD 不要画自消息}
 SSD 是黑盒系统视图。``检查库存''``创建明细''等内部动作
@@ -178,7 +178,7 @@ SSD 是黑盒系统视图。``检查库存''``创建明细''等内部动作
 \begin{enumerate}
   \item 类名用业务术语，只写基本属性，不写软件方法。
   \item 先画``报修单--调度记录--维修活动''主干。
-  \item 再补维修工与活动的关联。
+  \item 关联调度与承接工人，沿调度追溯每次活动的执行人。
   \item 标两端多重性，并把``至多一个活动调度''写成文字不变量。
 \end{enumerate}
 
@@ -200,11 +200,10 @@ SSD 是黑盒系统视图。``检查库存''``创建明细''等内部动作
     node[pos=0.15,right=4pt,inner sep=1pt]{1}
     node[pos=0.35,right=6pt,inner sep=1pt]{分解为}
     node[pos=0.75,right=4pt,inner sep=1pt]{0..*} (activity.north);
-  \draw[umlassoc] (worker.east) --
-    node[pos=0.12,above,inner sep=1pt]{1}
-    node[midway,below,inner sep=1pt]{执行}
-    node[pos=0.88,above,inner sep=1pt]{0..*}
-    (activity.west);
+  \draw[umlassoc] (worker.north east) --
+    node[pos=0.15,above,sloped]{1}
+    node[midway,above,sloped]{承接}
+    node[pos=0.85,below,sloped]{0..*} (dispatch.south west);
 \end{tikzpicture}
 \end{center}
 

@@ -23,8 +23,9 @@
   \node[umlclass] (rectangle) at (0,0) {
     Rectangle\nodepart{two}+setWidth(w)\\+setHeight(h)\\+area()};
   \node[font=\bfseries,above=0.45cm of rectangle.north]
-    {反例：两个独立类，无继承关系};
+    {反例：Square 继承 Rectangle};
   \node[umlbox] (square) at (3.3,0) {Square};
+  \draw[umlherit] (square.west) -- (rectangle.east);
   \node[align=left,font=\scriptsize] at (6.6,-0.35) {
     setWidth(5); setHeight(4)\\
     Rectangle: area = 20\\
@@ -42,7 +43,7 @@
     node[above,pos=0.5,inner sep=2pt]{area()} (shape.east);
 \end{tikzpicture}
 \end{center}
-正例只承诺只读面积；可变矩形与正方形的构造约束由各自实现负责。
+反例中 Rectangle 承诺设高时宽度不变，Square 却把宽度也改成 4。正例中 Shape 只承诺查询面积。
 
 \subsection*{诊断步骤}
 \begin{enumerate}

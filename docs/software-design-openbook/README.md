@@ -35,7 +35,8 @@ xelatex -interaction=nonstopmode -halt-on-error main.tex
 node docs/software-design-openbook/tools/validate.mjs
 ```
 
-校验输入文件、稳定 label、交叉链接、文件行数和代码行宽。最终打印文件为 `print/main.pdf`，版式按黑白打印设计。
+脚本检查主文件引用的输入、重复标签、部分交叉引用及考点标记。打印前另核对索引页码和图表排版。最终打印文件为 `print/main.pdf`，版式按黑白打印设计。
+
 ## 契约与不变量
 
 - 2026《考试内容》是范围与分值的最高准据。

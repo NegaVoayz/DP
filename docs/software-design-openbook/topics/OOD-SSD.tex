@@ -120,15 +120,15 @@ authorize(paymentInfo)，返回 approved 或 declined。
     inner sep=1pt]{dispatchId} (0,-5.5);
 \end{tikzpicture}
 \end{center}
-已有活动调度且需改派时，调度员提交 reassignWorker(repairId, categoryId, workerId)，由一次操作更正类别并更换调度。
+定类操作保存类别。工种不符时，调度员提交 endDispatch(dispatchId, categoryId) 结束旧调度并更正类别，再从推荐工人继续。未派成时保持待调度。
 
-\noindent\textbf{场景二：执行维修（维修工已收到调度编号）}\par\smallskip
+\noindent\textbf{场景二：最后一次上门并确认完工（维修工已收到调度编号）}\par\smallskip
 \begin{center}
 \begin{tikzpicture}[x=1cm,y=0.8cm,font=\small]
   \node[font=\small] (actor) at (0,0) {维修工};
   \node[font=\small] (system) at (10,0) {System};
-  \draw[life] (actor.south) -- (0,-3.6);
-  \draw[life] (system.south) -- (10,-3.6);
+  \draw[life] (actor.south) -- (0,-4.9);
+  \draw[life] (system.south) -- (10,-4.9);
   \draw[msg] (0,-1.0) -- node[midway,above,
     inner sep=1pt]{startActivity(dispatchId)} (10,-1.0);
   \draw[ret] (10,-1.75) -- node[midway,above=1.5pt,
@@ -137,6 +137,10 @@ authorize(paymentInfo)，返回 approved 或 declined。
     inner sep=1pt]{finishActivity(activityId, result)} (10,-2.5);
   \draw[ret] (10,-3.25) -- node[midway,above=1.5pt,
     inner sep=1pt]{recorded} (0,-3.25);
+  \draw[msg] (0,-4.1) -- node[midway,above,
+    inner sep=1pt]{completeRepair(dispatchId)} (10,-4.1);
+  \draw[ret] (10,-4.8) -- node[midway,above,
+    inner sep=1pt]{completed} (0,-4.8);
 \end{tikzpicture}
 \end{center}
 

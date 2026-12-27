@@ -23,8 +23,9 @@
 \begin{answerbox}{一条可复述的调用链}
 UI 的 actionPerformed/onEnterItem
 $\rightarrow$ Register 或 ProcessSaleHandler 接收 enterItem(id, quantity)
-$\rightarrow$ Sale.makeLineItem(quantity)
-$\rightarrow$ 创建 SalesLineItem，并向 ProductSpecification 获取 price
+$\rightarrow$ 按 id 查得商品规格 spec
+$\rightarrow$ Sale.makeLineItem(spec, quantity)
+$\rightarrow$ 创建 SalesLineItem，关联 spec 并取得单价
 $\rightarrow$ Sale.addLineItem(lineItem)。
 需要小计时由 SalesLineItem.getSubtotal 计算 quantity $\times$ price；
 需要合计时由 Sale.getTotal 汇总各明细小计。

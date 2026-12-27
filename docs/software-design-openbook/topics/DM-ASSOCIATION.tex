@@ -115,14 +115,14 @@
   \node[class,minimum height=1.2cm] (flight) at (9.2,1) {航班};
   \node[class,minimum height=1.2cm] (airport) at (13.2,1) {机场};
   \draw[umlassoc] (flight.north east) to[bend left=24]
-    node[pos=0.18,above,tag]{1}
+    node[pos=0.18,above,tag]{*}
     node[pos=0.5,above,tag]{出发}
-    node[pos=0.82,above,tag]{*}
+    node[pos=0.82,above,tag]{1}
     (airport.north west);
   \draw[umlassoc] (flight.south east) to[bend right=24]
-    node[pos=0.18,below,tag]{1}
+    node[pos=0.18,below,tag]{*}
     node[pos=0.5,below,tag]{抵达}
-    node[pos=0.82,below,tag]{*}
+    node[pos=0.82,below,tag]{1}
     (airport.south west);
 \end{tikzpicture}
 \end{center}

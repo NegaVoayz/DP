@@ -140,16 +140,17 @@ self.payment->notEmpty() implies self.isComplete = true
 \subsection*{物业报修：assignWorker 示例}
 \begin{answerbox}{assignWorker(repairId, workerId)}
 交叉引用：处理报修，调度员提交派工。
-前置：报修存在、可调度且已分类；工人存在且能处理该故障类别；
+前置：报修处于待调度状态且已分类；工人存在且能处理该故障类别；
 该报修当前没有活动调度。成功：创建了调度记录 d；
 d 已关联报修、调度员、工人及本次派工类别；调度时间与初始状态已记录；
 该报修的调度历史已包含 d，当前活动调度已指向 d。失败：未创建调度记录，原历史、当前调度及报修状态不变。
 \end{answerbox}
 
-\subsection*{物业报修：改派操作}
-\begin{answerbox}{reassignWorker(repairId, categoryId, workerId)}
-前置：报修有一条当前活动调度，其中没有进行中的维修活动，且新工人能处理指定类别。后置：报修当前类别已按新判断更新；旧调度已结束且保留原类别与人员；新调度已创建，已关联报修、调度员、所选工人和本次派工类别，已加入历史并成为唯一的当前调度。失败：原有类别、当前调度、历史及人员关联均保持不变。
+\subsection*{物业报修：两步改派}
+\begin{answerbox}{endDispatch(dispatchId, categoryId)}
+前置：指定调度仍是本单当前调度，没有进行中的维修活动，已确认正确类别。后置：旧调度已结束，结束时间已记录，原类别和人员保留。本单分类已更正，状态为待调度，当前调度为空。失败时以上事实均不变。
 \end{answerbox}
+选到合适工人后另行调用 \texttt{assignWorker}。新派工失败只回滚本次派工，已结束的旧调度仍留在历史中。
 
 \subsection*{何时需要失败保证}
 当操作可能因无效输入、状态冲突或资源不足而失败时，明确“未创建、未修改、未解除关联”。失败保证能暴露部分完成和脏状态风险。
